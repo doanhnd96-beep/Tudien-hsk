@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dự án 91B – Bảng điều khiển</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1c2433;--mut:#6b7488;--line:#e3e7ef;--pri:#2457d6;--pri2:#e8eefc;--ok:#1a9a5b;--warn:#d98a00;--bad:#d23c3c;--side:#14213d}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+aside{width:232px;background:var(--side);color:#cfd7ea;padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+.brand{color:#fff;font-weight:700;font-size:17px;padding:4px 10px 14px}.brand small{display:block;font-weight:400;color:#8fa0c6;font-size:12px}
+aside a{display:block;padding:9px 12px;border-radius:8px;color:inherit;text-decoration:none;cursor:pointer;margin-bottom:2px}
+aside a:hover{background:#22345e}aside a.on{background:var(--pri);color:#fff}
+aside h6{margin:14px 12px 6px;font-size:11px;letter-spacing:.08em;color:#7f90b8;text-transform:uppercase}
+main{flex:1;min-width:0}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 22px;display:flex;gap:12px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1}
+.search{flex:0 1 380px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+select,input,button{font:inherit}
+select,.in{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.btn{padding:7px 13px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn:hover{filter:brightness(.96)}
+section{display:none;padding:20px 22px}section.on{display:block}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi b{font-size:28px;display:block}.kpi span{color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:20px;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tool{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}.tool .sp{flex:1}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:60vh}
+table{border-collapse:collapse;width:100%;min-width:640px}th{position:sticky;top:0;background:#eef2fa;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#46506a}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}td[contenteditable]:focus{outline:2px solid var(--pri);background:#fffbe8}
+tr:hover td{background:#f8faff}
+.tag{padding:2px 9px;border-radius:12px;font-size:12px;background:var(--pri2);color:var(--pri)}.tag.ok{background:#e1f5ea;color:var(--ok)}.tag.warn{background:#fff1d6;color:var(--warn)}.tag.bad{background:#fde4e4;color:var(--bad)}
+.drop{border:2px dashed #b9c4de;border-radius:12px;padding:22px;text-align:center;color:var(--mut);background:#fafbfe;cursor:pointer}.drop:hover{border-color:var(--pri);color:var(--pri)}
+.files{list-style:none;margin:10px 0 0;padding:0}.files li{display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#fff}
+.note{background:#fff8e6;border:1px solid #f1dca0;border-radius:10px;padding:10px 14px;margin-bottom:14px;color:#6d5600}
+svg text{font-size:11px;fill:#6b7488}
+.hl{background:#fff2a8}
+@media(max-width:800px){body{display:block}aside{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap}aside h6{display:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">Dự án 91B<small>Quản lý fixture · liệu · MU</small></div>
+  <h6>Tổng quan</h6><a data-p="overview" class="on">📊 Trang tổng quan</a>
+  <h6>Dữ liệu</h6>
+  <a data-p="fixture">🔧 Fixture</a><a data-p="material">📦 Material</a><a data-p="mu">📈 Dữ liệu MU</a><a data-p="oef">⚠️ OEF / Escalation</a><a data-p="vendor">👥 Vendor headcount</a>
+  <h6>Tài liệu</h6>
+  <a data-p="sop">📘 SOP</a><a data-p="kho">🏭 Kho</a><a data-p="lesson">💡 Lesson / Big issue</a><a data-p="nti">🎓 NTI training</a>
+</aside>
+<main>
+<header>
+  <h1 id="title">Trang tổng quan</h1>
+  <input class="search" id="gsearch" placeholder="🔍 Tìm máy, mã tài sản, vendor, spare part, vật liệu…">
+  <select id="proj"><option>Tất cả dự án</option><option>KIB (2 chuyền)</option><option>PPT (4 chuyền)</option></select>
+</header>
+
+<!-- TỔNG QUAN -->
+<section id="overview" class="on">
+  <div class="grid g4">
+    <div class="card kpi"><span>Tiến độ MU tổng</span><b id="k1">0%</b><div class="bar"><i id="k1b"></i></div></div>
+    <div class="card kpi"><span>Máy có hạng mục New Soft</span><b id="k2">0</b><span>trên tổng <span id="k2t">0</span> máy</span></div>
+    <div class="card kpi"><span>Downtime tuần này</span><b>312 phút</b><span style="color:var(--bad)">▲ 18% so với tuần trước</span></div>
+    <div class="card kpi"><span>OEF đang mở</span><b>7</b><span>2 cần escalation</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>% MU theo chuyền <span class="tag">6 chuyền = 2 KIB + 4 PPT</span></h3><div id="muBars"></div></div>
+    <div class="card"><h3>Downtime theo tuần (phút)</h3><svg id="dt" viewBox="0 0 420 190" width="100%"></svg></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Danh sách máy có New Soft <span style="font-weight:400;color:var(--mut)">(tự lọc từ Fixture List)</span></h3>
+    <div class="tw"><table id="t-ns"></table></div></div>
+</section>
+
+<!-- FIXTURE -->
+<section id="fixture">
+  <div class="tabs" data-for="fx"><button class="on" data-t="fx-list">Fixture List (nhập tay)</button><button data-t="fx-spare">Spare Part</button><button data-t="fx-cons">Consumable</button><button data-t="fx-bom">BOM</button></div>
+  <div id="fx-list" class="pane"></div>
+  <div id="fx-spare" class="pane" hidden></div>
+  <div id="fx-cons" class="pane" hidden></div>
+  <div id="fx-bom" class="pane" hidden></div>
+</section>
+
+<!-- MATERIAL -->
+<section id="material">
+  <div class="tabs" data-for="mt"><button class="on" data-t="mt-raw">Raw data (upload Excel)</button><button data-t="mt-track">Bảng theo dõi mượn liệu</button><button data-t="mt-sum">Tổng hợp</button><button data-t="mt-scrap">Báo phế</button></div>
+  <div id="mt-raw" class="pane"></div>
+  <div id="mt-track" class="pane" hidden></div>
+  <div id="mt-sum" class="pane" hidden></div>
+  <div id="mt-scrap" class="pane" hidden></div>
+</section>
+
+<!-- MU -->
+<section id="mu">
+  <div class="tabs" data-for="mu"><button class="on" data-t="mu-data">Data list</button><button data-t="mu-prog">Tiến độ</button><button data-t="mu-rej">Reject report</button><button data-t="mu-hc">Nhân lực</button></div>
+  <div id="mu-data" class="pane"></div><div id="mu-prog" class="pane" hidden></div><div id="mu-rej" class="pane" hidden></div><div id="mu-hc" class="pane" hidden></div>
+</section>
+
+<section id="oef"><div class="tabs" data-for="oe"><button class="on" data-t="oe-list">OEF list</button><button data-t="oe-esc">Escalation</button><button data-t="oe-ver">New version</button></div>
+  <div id="oe-list" class="pane"></div><div id="oe-esc" class="pane" hidden></div><div id="oe-ver" class="pane" hidden></div></section>
+<section id="vendor"><div id="vd" class="pane"></div></section>
+<section id="sop"><div id="sop-p" class="pane"></div></section>
+<section id="kho"><div class="note">Phần Kho đang chờ bảng riêng của kho – tạm để khung nhập tay / upload Excel.</div><div id="kho-p" class="pane"></div></section>
+<section id="lesson"><div id="ls" class="pane"></div></section>
+<section id="nti"><div id="nt" class="pane"></div></section>
+</main>
+
+<script>
+/* ===== Dữ liệu mẫu (sau này thay bằng API/server) ===== */
+const S={
+ fx:[["KIB-1","ST10","Laser marking","FX-0012","Vendor A","120kg","Cổng cấp liệu","Đổi kích thước 16 inch","Đã nhận","Đang lắp"],
+     ["KIB-1","ST20","Dispenser","FX-0013","Vendor B","85kg","—","","",""],
+     ["KIB-2","ST10","Press unit","FX-0021","Vendor C","240kg","Jig định vị","Khác pitch 14 inch","Chờ vendor","Chậm"],
+     ["PPT-1","ST30","AOI","FX-0101","Vendor A","60kg","Camera","Thay lens","","Đang lắp"],
+     ["PPT-2","ST30","AOI","FX-0102","Vendor A","60kg","—","","","Xong"],
+     ["PPT-3","ST15","Alignment","FX-0111","Vendor D","150kg","Cylinder + sensor","Hành trình dài hơn","Đã đặt","Đang lắp"],
+     ["PPT-4","ST40","Packing","FX-0131","Vendor B","95kg","—","","","Xong"]],
+ sp:[["SP-1001","Cylinder Ø20","Vendor D","6","2","FX-0111"],["SP-1002","Sensor E3Z","Vendor A","12","4","FX-0101"],["SP-1003","Belt GT2","Vendor C","8","3","FX-0021"]],
+ cons:[["CS-2001","Găng tay ESD","Hộp","40","10"],["CS-2002","Cồn IPA","Chai","25","8"],["CS-2003","Keo dán","Tuýp","60","20"]],
+ bom:[["BOM-01","FX-0111","Cylinder Ø20","2","Vendor D"],["BOM-02","FX-0111","Sensor E3Z","3","Vendor A"],["BOM-03","FX-0021","Belt GT2","4","Vendor C"]],
+ raw:[["16 inch","PPT","PN-16-001","Panel A","1200","TFT"],["16 inch","PPT","PN-16-002","Panel B","800","DHA"],["14 inch","KIB","PN-14-001","Panel C","600","EPA"]],
+ track:[["2026-12-10","TFT","PN-16-001","Mượn","120","An"],["2026-12-10","DHA","PN-16-002","Mượn","80","Bình"],["2026-12-11","Housing","PN-14-001","Trả","40","Chi"]],
+ scrap:[["2026-12-09","PN-16-001","Panel A","15","Vỡ cạnh","Đã duyệt"],["2026-12-10","PN-14-001","Panel C","6","Trầy","Chờ duyệt"]],
+ mudata:[["KIB-1","Lô 1","1200","1020","85%"],["KIB-2","Lô 1","1200","900","75%"],["PPT-1","Lô 2","2000","1700","85%"],["PPT-2","Lô 2","2000","1500","75%"],["PPT-3","Lô 3","2000","1200","60%"],["PPT-4","Lô 3","2000","1100","55%"]],
+ prog:[["Lắp fixture KIB-1","Xong","100%","10/12"],["Chạy thử PPT-3","Đang làm","60%","15/12"],["Đào tạo vận hành","Chưa bắt đầu","0%","20/12"]],
+ rej:[["2026-12-10","PPT-3","Xước","24","Alignment"],["2026-12-10","KIB-2","Lệch","11","Press unit"],["2026-12-11","PPT-1","Bụi","8","AOI"]],
+ hc:[["TFT","12","10","2"],["DHA","8","8","0"],["EPA","6","5","1"],["Housing","5","5","0"],["Robot","4","3","1"],["R&E","7","7","0"]],
+ oef:[["OEF-101","Mất tín hiệu sensor","PPT-3","Cao","Đang xử lý"],["OEF-102","Rung fixture","KIB-2","TB","Mở"]],
+ esc:[["ESC-01","Vendor D chậm giao cylinder","Vendor D","Quản lý dự án","Mở"]],
+ ver:[["Ver 1.2","2026-12-01","Đổi chương trình AOI","An"],["Ver 1.3","2026-12-08","Cập nhật pitch 16 inch","Bình"]],
+ vd:[["Vendor A","6","6","12/12"],["Vendor B","4","3","12/12"],["Vendor C","5","5","11/12"],["Vendor D","3","2","11/12"]],
+ ls:[["2026-12-05","Môi trường","Độ ẩm cao làm lệch dán","Big issue","Chi"],["2026-12-07","KIB","Quy trình thay jig","Lesson","An"]],
+ nt:[["Vận hành AOI","2026-12-14","12","10"],["An toàn máy ép","2026-12-16","15","0"]],
+  kho:[["MT-001","Panel A","1200","Kệ A1"],["MT-002","Panel B","800","Kệ A2"]],
+ dt:[["T47",180],["T48",240],["T49",265],["T50",312]]
+};
+const LS="p91b_";
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(LS+k))||null}catch(e){return null}};
+const save=(k,v)=>localStorage.setItem(LS+k,JSON.stringify(v));
+Object.keys(S).forEach(k=>{const v=load(k);if(v)S[k]=v});
+
+/* ===== Bảng tái sử dụng: nhập tay / upload Excel / tìm kiếm ===== */
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function badge(v){const m={"Xong":"ok","Đã nhận":"ok","Đã duyệt":"ok","Đang lắp":"","Đang xử lý":"warn","Chờ vendor":"warn","Chờ duyệt":"warn","Chậm":"bad","Cao":"bad","Mở":"bad"};return m[v]!==undefined?`<span class="tag ${m[v]}">${esc(v)}</span>`:esc(v)}
+function dataTable(host,key,cols,opts={}){
+ const el=document.getElementById(host);
+ el.innerHTML=`<div class="tool"><input class="in" placeholder="🔍 Tìm trong bảng này…" data-q>
+ <span class="sp"></span>${opts.noadd?"":'<button class="btn" data-add>＋ Thêm dòng</button>'}
+ <button class="btn" data-up>⬆ Upload Excel</button><button class="btn" data-dl>⬇ Xuất CSV</button><input type="file" hidden accept=".xlsx,.xls,.csv"></div>
+ ${opts.note?`<div class="note">${opts.note}</div>`:""}
+ <div class="tw"><table></table></div>`;
+ const tb=el.querySelector("table"),q=el.querySelector("[data-q]");
+ function draw(){
+  const t=q.value.toLowerCase();
+  tb.innerHTML="<thead><tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"<th></th></tr></thead><tbody>"+
+   S[key].map((r,i)=>({r,i})).filter(o=>!t||o.r.join(" ").toLowerCase().includes(t)).map(o=>
+    "<tr>"+cols.map((c,j)=>`<td ${opts.fixedEdit===false?"":"contenteditable"} data-i="${o.i}" data-j="${j}">${esc(o.r[j])}</td>`).join("")+`<td><button class="btn" data-del="${o.i}">✕</button></td></tr>`).join("")+"</tbody>";
+ }
+ draw();q.oninput=draw;
+ tb.addEventListener("focusout",e=>{const d=e.target.dataset;if(d.i===undefined)return;S[key][d.i][d.j]=e.target.textContent;save(key,S[key])});
+ tb.addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined&&confirm("Xóa dòng này?")){S[key].splice(i,1);save(key,S[key]);draw()}});
+ const add=el.querySelector("[data-add]");if(add)add.onclick=()=>{S[key].push(cols.map(()=>""));save(key,S[key]);draw()};
+ const f=el.querySelector("input[type=file]");
+ el.querySelector("[data-up]").onclick=()=>f.click();
+ f.onchange=async()=>{const file=f.files[0];if(!file)return;const rows=await readSheet(file);
+  if(!rows.length)return alert("Không đọc được dữ liệu.");S[key]=rows.slice(1).map(r=>cols.map((_,j)=>r[j]??""));save(key,S[key]);draw();f.value=""};
+ el.querySelector("[data-dl]").onclick=()=>{const csv=[cols,...S[key]].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=key+".csv";a.click()};
+ el._redraw=draw;
+}
+async function readSheet(file){
+ if(/\.csv$/i.test(file.name)){const t=await file.text();return t.split(/\r?\n/).filter(Boolean).map(l=>l.split(",").map(c=>c.replace(/^"|"$/g,"")))}
+ if(!window.XLSX){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no();document.head.appendChild(s)}).catch(()=>alert("Chưa tải được thư viện đọc Excel (cần mạng). Hãy thử file .csv."));}
+ if(!window.XLSX)return[];
+ const wb=XLSX.read(await file.arrayBuffer());return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});
+}
+/* Khung upload file (SOP, PPT, Word, ảnh...) */
+function uploader(host,key,note,accept){
+ const el=document.getElementById(host);const list=load("f_"+key)||[];
+ el.innerHTML=`${note?`<div class="note">${note}</div>`:""}<div class="drop">⬆ Bấm để chọn hoặc kéo thả file (${accept})<input type="file" multiple hidden></div><ul class="files"></ul>`;
+ const ul=el.querySelector("ul"),inp=el.querySelector("input");
+ const draw=()=>ul.innerHTML=list.map((f,i)=>`<li><span>📄 ${esc(f.n)} <small style="color:var(--mut)">· ${esc(f.d)} · ${esc(f.s)}</small></span><button class="btn" data-x="${i}">Xóa</button></li>`).join("")||'<li style="color:var(--mut)">Chưa có file nào</li>';
+ draw();el.querySelector(".drop").onclick=()=>inp.click();
+ inp.onchange=()=>{[...inp.files].forEach(f=>list.push({n:f.name,d:new Date().toLocaleDateString("vi-VN"),s:(f.size/1024).toFixed(0)+" KB"}));save("f_"+key,list);draw()};
+ ul.onclick=e=>{const i=e.target.dataset.x;if(i!==undefined){list.splice(i,1);save("f_"+key,list);draw()}};
+}
+
+/* ===== Dựng các trang ===== */
+const FXC=["Chuyền","Sắp (station)","Tên máy","Mã tài sản","Vendor","Cân nặng","New Soft item","New Soft reason","Remark","Tiến độ"];
+dataTable("fx-list","fx",FXC,{note:"Danh sách máy & danh mục fixture: <b>nhập tay</b>. Cột “New Soft” sẽ tự đưa lên Trang tổng quan."});
+dataTable("fx-spare","sp",["Mã","Tên spare part","Vendor","Tồn kho","Tối thiểu","Dùng cho máy"],{note:"Gửi file Excel lên – hệ thống hiển thị dạng bảng, tìm kiếm được."});
+dataTable("fx-cons","cons",["Mã","Tên vật tư","Đơn vị","Tồn kho","Tối thiểu"]);
+dataTable("fx-bom","bom",["Mã BOM","Mã máy","Linh kiện","SL","Vendor"]);
+dataTable("mt-raw","raw",["Kích thước","Dự án","Mã liệu","Mô tả","SL nhận","Team"],{note:"Raw data nhập bằng Excel (mẫu 16 inch, 14 inch…). Lưu lại làm mẫu để người sau biết cách xin liệu."});
+dataTable("mt-track","track",["Ngày","Team (TFT/DHA/EPA/Housing/Robot/R&E)","Mã liệu","Mượn/Trả","SL","Người thực hiện"],{note:"Anh em điền tay, cập nhật theo ngày."});
+document.getElementById("mt-sum").innerHTML=`<div class="grid g4" id="sumk"></div><div class="card" style="margin-top:14px"><h3>Tổng hợp theo team (từ bảng theo dõi)</h3><div class="tw"><table id="sumt"></table></div></div>`;
+dataTable("mt-scrap","scrap",["Ngày","Mã liệu","Mô tả","SL phế","Lý do","Trạng thái"],{note:"Quy trình báo phế xem tại SOP. Bảng cuối cùng là tổng hợp."});
+dataTable("mu-data","mudata",["Chuyền","Lô","Kế hoạch","Thực tế","% MU"]);
+dataTable("mu-prog","prog",["Hạng mục","Trạng thái","%","Hạn"]);
+dataTable("mu-rej","rej",["Ngày","Chuyền","Lỗi","SL","Công đoạn"],{note:"Reject report: tạo mẫu sẵn, điền tay hoặc upload Excel."});
+dataTable("mu-hc","hc",["Team","Kế hoạch","Có mặt","Thiếu"]);
+dataTable("oe-list","oef",["Mã OEF","Mô tả","Chuyền","Mức độ","Trạng thái"]);
+dataTable("oe-esc","esc",["Mã","Nội dung","Vendor","Cấp escalate","Trạng thái"]);
+dataTable("oe-ver","ver",["Version","Ngày","Nội dung thay đổi","Người cập nhật"]);
+dataTable("vd","vd",["Vendor","Headcount KH","Thực tế","Cập nhật"]);
+uploader("sop-p","sop","SOP: upload file Excel hoặc PPT.",".xlsx .pptx .docx .pdf");
+dataTable("kho-p","kho",["Mã","Tên","SL","Vị trí"],{});
+dataTable("ls","ls",["Ngày","Nhóm","Nội dung","Loại","Người nhập"],{note:"Lesson record / Big issue (vd. môi trường): nhập tay hoặc chèn Excel/PPT/Word/ảnh."});
+dataTable("nt","nt",["Khóa training","Ngày","Số người đăng ký","Đã hoàn thành"]);
+
+/* ===== Tổng quan ===== */
+function overview(){
+ const fx=S.fx,ns=fx.filter(r=>(r[6]||"").trim()&&r[6]!=="—");
+ document.getElementById("k2").textContent=ns.length;document.getElementById("k2t").textContent=fx.length;
+ const mu=S.mudata.map(r=>parseFloat(r[4])||0),avg=mu.length?Math.round(mu.reduce((a,b)=>a+b,0)/mu.length):0;
+ k1.textContent=avg+"%";k1b.style.width=avg+"%";
+ muBars.innerHTML=S.mudata.map(r=>{const p=parseFloat(r[4])||0,c=p>=80?"var(--ok)":p>=65?"var(--warn)":"var(--bad)";
+  return `<div style="margin:9px 0"><div style="display:flex;justify-content:space-between"><b>${esc(r[0])}</b><span>${esc(r[4])}</span></div><div class="bar"><i style="width:${p}%;background:${c}"></i></div></div>`}).join("");
+ const mx=Math.max(...S.dt.map(d=>d[1]))*1.15;
+ dt.innerHTML=S.dt.map((d,i)=>{const h=d[1]/mx*140,x=30+i*95;return `<rect x="${x}" y="${160-h}" width="55" height="${h}" rx="5" fill="#2457d6"/><text x="${x+27}" y="${154-h}" text-anchor="middle">${d[1]}</text><text x="${x+27}" y="178" text-anchor="middle">${d[0]}</text>`}).join("")+`<line x1="20" x2="410" y1="160" y2="160" stroke="#e3e7ef"/>`;
+ document.getElementById("t-ns").innerHTML="<thead><tr><th>Chuyền</th><th>Sắp</th><th>Tên máy</th><th>Mã TS</th><th>Vendor</th><th>New Soft item</th><th>Lý do</th><th>Tiến độ</th></tr></thead><tbody>"+
+  ns.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><b>${esc(r[6])}</b></td><td>${esc(r[7])}</td><td>${badge(r[9])}</td></tr>`).join("")+"</tbody>";
+}
+function summary(){
+ const by={};S.track.forEach(r=>{const t=r[1];by[t]=by[t]||{m:0,r:0};const n=+r[4]||0;(r[3]==="Trả"?by[t].r+=n:by[t].m+=n)});
+ sumt.innerHTML="<thead><tr><th>Team</th><th>Đã mượn</th><th>Đã trả</th><th>Còn nợ</th></tr></thead><tbody>"+Object.entries(by).map(([t,v])=>`<tr><td>${esc(t)}</td><td>${v.m}</td><td>${v.r}</td><td><b>${v.m-v.r}</b></td></tr>`).join("")+"</tbody>";
+ sumk.innerHTML=`<div class="card kpi"><span>Tổng liệu nhận</span><b>${S.raw.reduce((a,r)=>a+(+r[4]||0),0)}</b></div><div class="card kpi"><span>Tổng mượn</span><b>${Object.values(by).reduce((a,v)=>a+v.m,0)}</b></div><div class="card kpi"><span>Tổng phế</span><b>${S.scrap.reduce((a,r)=>a+(+r[3]||0),0)}</b></div>`;
+}
+/* ===== Điều hướng + tìm kiếm toàn cục ===== */
+const names={overview:"Trang tổng quan",fixture:"Fixture",material:"Material",mu:"Dữ liệu MU",oef:"OEF / Escalation / New version",vendor:"Vendor headcount",sop:"SOP",kho:"Kho",lesson:"Lesson record / Big issue",nti:"NTI training"};
+function go(p){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===p));document.querySelectorAll("aside a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));title.textContent=names[p];if(p==="overview")overview();if(p==="material")summary()}
+document.querySelectorAll("aside a").forEach(a=>a.onclick=()=>go(a.dataset.p));
+document.querySelectorAll(".tabs").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+ t.parentElement.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==b.dataset.t)});
+gsearch.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=gsearch.value.toLowerCase().trim();if(!q)return;
+ const map=[["fx","fixture","fx-list"],["sp","fixture","fx-spare"],["cons","fixture","fx-cons"],["bom","fixture","fx-bom"],["raw","material","mt-raw"],["mudata","mu","mu-data"],["oef","oef","oe-list"]];
+ const hit=map.find(([k])=>S[k].some(r=>r.join(" ").toLowerCase().includes(q)));
+ if(!hit)return alert("Không tìm thấy “"+gsearch.value+"”");
+ go(hit[1]);const sec=document.getElementById(hit[1]);sec.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===hit[2]));
+ sec.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==hit[2]);const pane=document.getElementById(hit[2]);pane.querySelector("[data-q]").value=gsearch.value;pane._redraw()});
+overview();
+</script>
+</body>
+</html>
