@@ -440,8 +440,11 @@ function renderHsk(){
   const cnt=l=>by[l].filter(h=>learned.has(h.s)).length;
   const chips='<div class="chips" role="group" aria-label="Chọn cấp">'+
     '<button class="chip" type="button" data-hl="0" aria-pressed="'+(S.hl===0)+'">Hôm nay<small>'+PER_DAY+' từ</small></button>'+
-    [1,2,3,4,5,6].map(l=>'<button class="chip" type="button" data-hl="'+l+'" aria-pressed="'+(S.hl===l)+'">HSK '+l+'<small>'+cnt(l)+'/'+by[l].length+'</small></button>').join("")+'</div>';
+    [1,2,3,4,5,6].map(l=>'<button class="chip" type="button" data-hl="'+l+'" aria-pressed="'+(S.hl===l)+'">HSK '+l+'<small>'+cnt(l)+'/'+by[l].length+'</small></button>').join("")+'<button class="chip" type="button" data-hl="7" aria-pressed="'+(S.hl===7)+'">Luyện đề<small>mô phỏng</small></button></div>';
   let html='<h1>HSK</h1><div class="sub">Chuẩn HSK 3.0 · cấp 1–6 · '+HSK.length.toLocaleString("vi-VN")+' từ</div>'+chips;
+  if(S.hl===7){
+    el.innerHTML=html+quizView();return;
+  }
   if(S.hl===0){
     const day=Math.max(0,todayIdx()+S.day),words=HSK.slice(day*PER_DAY,day*PER_DAY+PER_DAY),done=words.filter(h=>learned.has(h.s)).length;
     const lv=words.length?[...new Set(words.map(h=>h.l))].join("–"):"";
@@ -455,6 +458,33 @@ function renderHsk(){
   el.innerHTML=html+'<div class="credit">Danh sách HSK 3.0 từ dự án complete-hsk-vocabulary (MIT); nghĩa từ CC-CEDICT (CC BY-SA 4.0).</div>';
 }
 
+/* ---------- Luyện đề HSK ---------- */
+let QB=null,QP=null;const QZ={lv:0,list:[],i:0,sel:null,score:0};
+const qBest=()=>store.get("tudien.quiz",{});
+function quizLoad(){return QP||(QP=fetch("data/quiz.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{QB=j;if(S.tab==="hsk"&&S.hl===7)renderHsk()}).catch(()=>{QP=null}))}
+function quizView(){
+  if(!QB){quizLoad();return '<div class="load"><div class="spin"></div></div>'}
+  const best=qBest();
+  if(!QZ.lv){
+    return '<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">Luyện đề HSK (đề mô phỏng)</div><div class="small">Câu hỏi điền từ / ngữ pháp theo từng cấp, có đáp án và giải thích. Đây là đề do Claude biên soạn mô phỏng dạng bài thi, không phải đề thi chính thức.</div></div>'+
+      '<div class="list">'+[1,2,3,4,5,6].map(l=>{const n=QB.filter(q=>q[0]===l).length,b=best[l];return '<button class="row" type="button" data-qs="'+l+'"><div class="l"><div class="t">HSK '+l+'</div><div class="d">'+n+' câu'+(b!=null?' · điểm cao nhất '+b+'/'+n:'')+'</div></div>'+ICON.chev+'</button>'}).join("")+'</div>';
+  }
+  const n=QZ.list.length;
+  if(QZ.i>=n){
+    const pct=Math.round(QZ.score*100/n);
+    return '<div class="card" style="margin-top:8px;align-items:center;text-align:center"><div class="small">HSK '+QZ.lv+' · kết quả</div><div style="font-size:44px;font-weight:800">'+QZ.score+'/'+n+'</div><div style="font-size:17px">'+pct+'% · '+(pct>=80?"Rất tốt!":pct>=60?"Đạt, hãy ôn thêm những câu sai.":"Cần ôn lại ngữ pháp cấp này.")+'</div></div>'+
+      '<button class="more" type="button" data-qs="'+QZ.lv+'">Làm lại</button><button class="more" type="button" data-qs="0">Chọn cấp khác</button>';
+  }
+  const q=QZ.list[QZ.i],sel=QZ.sel;
+  let h='<div class="card" style="margin-top:8px"><div style="display:flex;justify-content:space-between"><div class="small">HSK '+QZ.lv+' · Câu '+(QZ.i+1)+'/'+n+'</div><button class="link" type="button" data-qs="0" style="min-height:24px">Thoát</button></div><div class="bar2"><i style="width:'+Math.round(QZ.i*100/n)+'%"></i></div><div class="zh" style="font-size:24px;line-height:34px;color:var(--text);margin-top:6px">'+esc(q[1])+'</div></div><div class="list">';
+  q[2].forEach((o,k)=>{
+    let bg="";if(sel!=null){if(k===q[3])bg="background:rgba(52,199,89,.22)";else if(k===sel)bg="background:rgba(255,59,48,.18)"}
+    h+='<button class="row" type="button" data-qa="'+k+'" style="min-height:54px;'+bg+'"'+(sel!=null?" disabled":"")+'><div class="l"><div class="t zh" style="font-size:21px;color:var(--text)">'+"ABCD"[k]+". "+esc(o)+'</div></div>'+(sel!=null&&k===q[3]?'<span style="font-size:20px">✓</span>':sel===k?'<span style="font-size:20px">✗</span>':"")+'</button>';
+  });
+  h+='</div>';
+  if(sel!=null)h+='<div class="card"><div style="font-weight:700">'+(sel===q[3]?"Chính xác":"Chưa đúng")+' — đáp án '+"ABCD"[q[3]]+'</div><div style="font-size:16px;line-height:23px">'+esc(q[4])+'</div></div><button class="more" type="button" data-qn="1">'+(QZ.i+1>=n?"Xem kết quả":"Câu tiếp")+'</button>';
+  return h;
+}
 /* ---------- TOEIC ---------- */
 let TW=null,TP=null,tlearned=new Set(store.get("tudien.tlearned",[]));const T={tp:-1,day:0,more:0};
 function toeicLoad(){return TP||(TP=fetch("data/toeic.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TW=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TP=null;$("#page-toeic").innerHTML='<h1>TOEIC</h1><div class="card">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</div>'}))}
@@ -687,6 +717,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.notif==="test"){(async()=>{if(permState()==="default"){try{await Notification.requestPermission()}catch(_){}}fireReminder();renderHsk()})();return}
   if(t.dataset.learn){const s=t.dataset.learn;learned.has(s)?learned.delete(s):learned.add(s);store.set("tudien.learned",[...learned]);const y=$("#page-hsk").scrollTop;renderHsk();$("#page-hsk").scrollTop=y;return}
   if(t.dataset.hl!=null&&t.dataset.hl!==""){S.hl=+t.dataset.hl;S.hmore=0;renderHsk();$("#page-hsk").scrollTop=0;return}
+  if(t.dataset.qs!=null){const l=+t.dataset.qs;QZ.lv=l;QZ.i=0;QZ.sel=null;QZ.score=0;if(l&&QB){QZ.list=QB.filter(q=>q[0]===l).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}renderHsk();$("#page-hsk").scrollTop=0;return}
+  if(t.dataset.qa!=null&&QZ.sel==null){const k=+t.dataset.qa,q=QZ.list[QZ.i];QZ.sel=k;if(k===q[3])QZ.score++;const y=$("#page-hsk").scrollTop;renderHsk();$("#page-hsk").scrollTop=y;return}
+  if(t.dataset.qn){QZ.i++;QZ.sel=null;if(QZ.i>=QZ.list.length){const b=qBest();if((b[QZ.lv]||0)<QZ.score){b[QZ.lv]=QZ.score;store.set("tudien.quiz",b)}}renderHsk();$("#page-hsk").scrollTop=0;return}
   if(t.dataset.day){S.day+=+t.dataset.day;renderHsk();return}
   if(t.dataset.hmore){S.hmore+=50;const y=$("#page-hsk").scrollTop;renderHsk();$("#page-hsk").scrollTop=y;return}
   if(t.dataset.k==="v")return openDetail({k:"v",w:t.dataset.w});
