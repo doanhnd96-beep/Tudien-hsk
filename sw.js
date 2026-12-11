@@ -1,4 +1,4 @@
-const V="tudien-v13";
+const V="tudien-v14";
 const SHELL=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json","data/grammar.json","data/toeic.json","data/quiz.json","data/toeic_quiz.json","data/strokes/idx.json","lib/hanzi-writer.min.js"];
 self.addEventListener("install",e=>{

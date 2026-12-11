@@ -331,7 +331,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=13;
+const APPV=14;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
@@ -488,25 +488,45 @@ function quizView(){
   return h;
 }
 /* ---------- Luyện đề TOEIC ---------- */
-let TQB=null,TQP=null;const TQ={m:"",list:[],i:0,sel:null,score:0};
+let TQB=null,TQP=null,tqTimer=null;const TQ={m:"",list:[],i:0,sel:null,score:0,timed:false,end:0,ans:[]};
+const TQSEC={p5:30,p6:40,p7:60},TQN={p6:5,p7:6};
+function tqGroups(m){const g=new Map();TQB[m].forEach(q=>{if(!g.has(q[5]))g.set(q[5],[]);g.get(q[5]).push(q)});const a=[...g.values()].map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).slice(0,TQN[m]).map(x=>x[1]);return [].concat(...a)}
 const tqBest=()=>store.get("tudien.tquiz",{});
+const tqKey=()=>TQ.m+(TQ.timed?"t":"");
+const tqFmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+function tqStop(){if(tqTimer){clearInterval(tqTimer);tqTimer=null}}
+function tqFinish(){tqStop();TQ.i=TQ.list.length;TQ.score=TQ.list.reduce((a,q,k)=>a+(TQ.ans[k]===q[3]?1:0),0);const b=tqBest(),k=tqKey();if((b[k]||0)<TQ.score){b[k]=TQ.score;store.set("tudien.tquiz",b)}}
+function tqTick(){const left=Math.max(0,Math.round((TQ.end-Date.now())/1000)),e=document.getElementById("tqt");if(e)e.textContent=tqFmt(left);if(left<=0){tqFinish();if(S.tab==="toeic"&&T.tp===-2)renderToeic()}}
+function tqStart(m){tqStop();TQ.m=m;TQ.i=0;TQ.sel=null;TQ.score=0;TQ.ans=[];if(!m||!TQB){TQ.list=[];return}
+  TQ.list=m==="p5"?TQB.p5.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,TQ.timed?30:20).map(x=>x[1]):tqGroups(m);
+  if(TQ.timed){TQ.end=Date.now()+TQ.list.length*TQSEC[m]*1000;tqTimer=setInterval(tqTick,1000)}}
 function tquizLoad(){return TQP||(TQP=fetch("data/toeic_quiz.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TQB=j;if(S.tab==="toeic"&&T.tp===-2)renderToeic()}).catch(()=>{TQP=null}))}
-const TQL=()=>({p5:"Part 5",p6:"Part 6",p7:"Part 7"})[TQ.m];
+const TQL=()=>({p5:"Part 5",p6:"Part 6",p7:"Part 7"})[TQ.m]+(TQ.timed?" · thi tính giờ":"");
 function tquizView(){
   if(!TQB){tquizLoad();return '<div class="load"><div class="spin"></div></div>'}
   const best=tqBest();
   if(!TQ.m){
-    const row=(k,name,desc)=>'<button class="row" type="button" data-tqs="'+k+'"><div class="l"><div class="t">'+name+'</div><div class="d">'+desc+(best[k]!=null?' · điểm cao nhất '+best[k]:'')+'</div></div>'+ICON.chev+'</button>';
-    return '<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">Luyện đề TOEIC (đề mô phỏng)</div><div class="small">Câu hỏi tự biên soạn theo dạng Part 5 (điền câu), Part 6 (điền đoạn văn) và Part 7 (đọc hiểu), có đáp án và giải thích. Đây không phải đề thi chính thức của ETS.</div></div><div class="list">'+
-      row("p5","Part 5 · Điền vào câu","20 câu ngẫu nhiên từ "+TQB.p5.length+" câu")+row("p6","Part 6 · Điền vào đoạn văn","5 bài · "+TQB.p6.length+" chỗ trống")+row("p7","Part 7 · Đọc hiểu","8 bài · "+TQB.p7.length+" câu hỏi")+'</div>';
+    const sfx=TQ.timed?"t":"";
+    const row=(k,name,desc)=>'<button class="row" type="button" data-tqs="'+k+'"><div class="l"><div class="t">'+name+'</div><div class="d">'+desc+(best[k+sfx]!=null?' · điểm cao nhất '+best[k+sfx]:'')+'</div></div>'+ICON.chev+'</button>';
+    const np7=new Set(TQB.p7.map(q=>q[5])).size,n5=TQ.timed?30:20;
+    return '<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">Luyện đề TOEIC (đề mô phỏng)</div><div class="small">Câu hỏi tự biên soạn theo dạng Part 5, Part 6 và Part 7 (bài đơn, bài đôi, bài ba), có đáp án và giải thích. Đây không phải đề thi chính thức của ETS.</div>'+
+      '<div class="seg" style="margin-top:8px"><button type="button" data-tqt="0" aria-pressed="'+(!TQ.timed)+'">Luyện tập</button><button type="button" data-tqt="1" aria-pressed="'+TQ.timed+'">Thi tính giờ</button></div>'+
+      '<div class="small" style="margin-top:6px">'+(TQ.timed?"Thi tính giờ: có đồng hồ đếm ngược, không hiện đáp án khi làm, xem lại câu sai ở cuối bài.":"Luyện tập: xem đáp án và giải thích ngay sau mỗi câu.")+'</div></div><div class="list">'+
+      row("p5","Part 5 · Điền vào câu",n5+" câu ngẫu nhiên từ "+TQB.p5.length+" câu"+(TQ.timed?" · "+tqFmt(n5*TQSEC.p5):""))+
+      row("p6","Part 6 · Điền vào đoạn văn","5 bài ngẫu nhiên (20 chỗ trống) từ "+TQB.p6.length/4+" bài"+(TQ.timed?" · "+tqFmt(20*TQSEC.p6):""))+
+      row("p7","Part 7 · Đọc hiểu","6 bài ngẫu nhiên từ "+np7+" bài (đơn, đôi, ba)"+(TQ.timed?" · khoảng "+tqFmt(18*TQSEC.p7):""))+'</div>';
   }
   const n=TQ.list.length;
   if(TQ.i>=n){
     const pct=Math.round(TQ.score*100/n);
-    return '<div class="card" style="margin-top:8px;align-items:center;text-align:center"><div class="small">'+TQL()+' · kết quả</div><div style="font-size:44px;font-weight:800">'+TQ.score+'/'+n+'</div><div style="font-size:17px">'+pct+'% · '+(pct>=80?"Rất tốt!":pct>=60?"Khá, hãy xem lại các câu sai.":"Cần ôn lại ngữ pháp và từ vựng.")+'</div></div><button class="more" type="button" data-tqs="'+TQ.m+'">Làm lại</button><button class="more" type="button" data-tqs="">Chọn phần khác</button>';
+    const wr=TQ.list.map((q,k)=>[q,k]).filter(x=>TQ.ans[x[1]]!==x[0][3]);
+    let h='<div class="card" style="margin-top:8px;align-items:center;text-align:center"><div class="small">'+TQL()+' · kết quả</div><div style="font-size:44px;font-weight:800">'+TQ.score+'/'+n+'</div><div style="font-size:17px">'+pct+'% · '+(pct>=80?"Rất tốt!":pct>=60?"Khá, hãy xem lại các câu sai.":"Cần ôn lại ngữ pháp và từ vựng.")+'</div></div><button class="more" type="button" data-tqs="'+TQ.m+'">Làm lại</button><button class="more" type="button" data-tqs="">Chọn phần khác</button>';
+    if(wr.length){h+='<div style="font-size:17px;font-weight:700;margin:14px 4px 4px">Xem lại '+wr.length+' câu sai'+(TQ.timed&&TQ.ans.length<n?' hoặc chưa làm':'')+'</div>';
+      wr.forEach(x=>{const q=x[0],k=x[1],c=TQ.ans[k];h+='<div class="card"><div class="small">Câu '+(k+1)+'</div><div style="font-size:16px;line-height:23px;font-weight:600">'+esc(q[1])+'</div><div style="font-size:15px;color:var(--sub)">Bạn chọn: '+(c==null?"chưa trả lời":"ABCD"[c]+". "+esc(q[2][c]))+'</div><div style="font-size:15px;font-weight:600">Đáp án: '+"ABCD"[q[3]]+". "+esc(q[2][q[3]])+'</div><div style="font-size:15px;line-height:22px">'+esc(q[4])+'</div></div>'})}
+    return h;
   }
   const q=TQ.list[TQ.i],sel=TQ.sel;
-  let h='<div class="card" style="margin-top:8px"><div style="display:flex;justify-content:space-between"><div class="small">'+TQL()+' · Câu '+(TQ.i+1)+'/'+n+(q[0]&&TQ.m==="p5"?' · '+esc(q[0]):'')+'</div><button class="link" type="button" data-tqs="" style="min-height:24px">Thoát</button></div><div class="bar2"><i style="width:'+Math.round(TQ.i*100/n)+'%"></i></div>'+
+  let h='<div class="card" style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="small">'+TQL()+' · Câu '+(TQ.i+1)+'/'+n+(q[0]&&TQ.m==="p5"?' · '+esc(q[0]):'')+'</div>'+(TQ.timed?'<div id="tqt" style="font-weight:800;font-size:18px">'+tqFmt(Math.max(0,Math.round((TQ.end-Date.now())/1000)))+'</div>':'')+'<button class="link" type="button" data-tqs="" style="min-height:24px">Thoát</button></div><div class="bar2"><i style="width:'+Math.round(TQ.i*100/n)+'%"></i></div>'+
     (q[5]?'<div style="white-space:pre-wrap;font-size:16px;line-height:24px;margin-top:6px;padding:10px;background:var(--fill);border-radius:10px">'+esc(q[5])+'</div><div style="font-weight:700;margin-top:6px">'+esc(q[1])+'</div>':'<div style="font-size:19px;line-height:27px;margin-top:6px">'+esc(q[1])+'</div>')+'</div><div class="list">';
   q[2].forEach((o,k)=>{
     let bg="";if(sel!=null){if(k===q[3])bg="background:rgba(52,199,89,.22)";else if(k===sel)bg="background:rgba(255,59,48,.18)"}
@@ -532,7 +552,7 @@ function renderToeic(){
   let html='<h1>TOEIC</h1><div class="sub">Từ vựng TOEIC · '+tp.length+' chủ đề · '+W.length+' từ</div><div class="chips" role="group" aria-label="Chọn chủ đề">'+
     '<button class="chip" type="button" data-tp="-1" aria-pressed="'+(T.tp===-1)+'">Hôm nay<small>'+PER_DAY+' từ</small></button>'+
     tp.map((n,i)=>'<button class="chip" type="button" data-tp="'+i+'" aria-pressed="'+(T.tp===i)+'">'+esc(n)+'<small>'+cnt(i)+'/'+tot(i)+'</small></button>').join("")+'<button class="chip" type="button" data-tp="-2" aria-pressed="'+(T.tp===-2)+'">Luyện đề<small>mô phỏng</small></button></div>';
-  if(T.tp!==-2)html+='<button class="row" type="button" data-tp="-2" style="background:var(--card);border-radius:14px;margin:4px 0 8px;width:100%"><div class="l"><div class="t">Làm đề luyện TOEIC</div><div class="d">Part 5, 6 và 7 · có đáp án và giải thích</div></div>'+ICON.chev+'</button>';
+  if(T.tp!==-2)html+='<button class="row" type="button" data-tp="-2" style="background:var(--card);border-radius:14px;margin:4px 0 8px;width:100%"><div class="l"><div class="t">Làm đề luyện TOEIC</div><div class="d">Part 5, 6, 7 · luyện tập hoặc thi tính giờ</div></div>'+ICON.chev+'</button>';
   if(T.tp===-2){el.innerHTML=html+tquizView();return}
   if(T.tp===-1){
     const day=Math.max(0,todayIdx()+T.day),words=W.slice(day*PER_DAY,day*PER_DAY+PER_DAY),done=words.filter(w=>tlearned.has(w[1])).length;
@@ -732,9 +752,10 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button,a,.bd");if(!t)return;
   if(t.dataset.replay){detailToken++;const tk=detailToken;WR.forEach(w=>{try{w.hideCharacter&&w.hideCharacter()}catch(e){}});playAll(tk);return}
   if(t.dataset.upd){(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()})();return}
-  if(t.dataset.tqs!=null){const m=t.dataset.tqs;TQ.m=m;TQ.i=0;TQ.sel=null;TQ.score=0;if(m&&TQB){TQ.list=m==="p5"?TQB.p5.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,20).map(x=>x[1]):TQB[m]}renderToeic();$("#page-toeic").scrollTop=0;return}
-  if(t.dataset.tqa!=null&&TQ.sel==null){const k=+t.dataset.tqa,q=TQ.list[TQ.i];TQ.sel=k;if(k===q[3])TQ.score++;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
-  if(t.dataset.tqn){TQ.i++;TQ.sel=null;if(TQ.i>=TQ.list.length){const b=tqBest();if((b[TQ.m]||0)<TQ.score){b[TQ.m]=TQ.score;store.set("tudien.tquiz",b)}}renderToeic();$("#page-toeic").scrollTop=0;return}
+  if(t.dataset.tqt!=null){TQ.timed=t.dataset.tqt==="1";renderToeic();return}
+  if(t.dataset.tqs!=null){tqStart(t.dataset.tqs);renderToeic();$("#page-toeic").scrollTop=0;return}
+  if(t.dataset.tqa!=null&&TQ.sel==null){const k=+t.dataset.tqa;TQ.ans[TQ.i]=k;if(TQ.timed){TQ.i++;if(TQ.i>=TQ.list.length)tqFinish();renderToeic();$("#page-toeic").scrollTop=0;return}TQ.sel=k;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
+  if(t.dataset.tqn){TQ.i++;TQ.sel=null;if(TQ.i>=TQ.list.length)tqFinish();renderToeic();$("#page-toeic").scrollTop=0;return}
   if(t.dataset.tp){T.tp=+t.dataset.tp;T.more=0;T.day=0;renderToeic();return}
   if(t.dataset.tday){T.day+=+t.dataset.tday;renderToeic();return}
   if(t.dataset.tmore){T.more+=40;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
