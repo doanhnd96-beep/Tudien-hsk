@@ -153,7 +153,7 @@ const ICON={chev:'<svg class="chev" width="8" height="14" viewBox="0 0 8 14" fil
  star:f=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.9 21.8,9.6 16.6,14.3 18.1,21.2 12,17.6 5.9,21.2 7.4,14.3 2.2,9.6 9.1,8.9"/></svg>',
  spk:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
  back:'<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"/></svg>'};
-let VI=[],ZH=[],PH=[],HSK=[],zhBySimp=new Map(),viByZh=new Map(),viByWord=new Map();
+let HV={},EM={},VI=[],ZH=[],PH=[],HSK=[],zhBySimp=new Map(),viByZh=new Map(),viByWord=new Map();
 let S={scope:"vi",q:"",tab:"search",stack:[],more:0,hl:0,hmore:0,day:0};
 let learned=new Set(store.get("tudien.learned",[]));
 const PER_DAY=15,START=Date.UTC(2026,11,11);
@@ -168,7 +168,8 @@ function addCustomEntry(c){
 }
 function prep(e){e.lw=e.w.toLowerCase();e.k=norm(e.w);e.gl=e.g.flatMap(x=>x[1]).join("\u0001").toLowerCase();return e}
 async function load(){
-  const [v,z,p,hk]=await Promise.all(["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
+  const [v,z,p,hk,hv,em]=await Promise.all(["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
+  HV=hv;EM=em;
   VI=v.map(e=>prep({w:e[0],g:e[1],z:e[2],f:e[3]}));
   ZH=z.map((e,i)=>({s:e[0],t:e[1],p:e[2],d:e[3],f:e[4]||0,dl:e[3].toLowerCase(),pk:norm(e[2]).replace(/[^a-z]/g,"")}));
   HSK=hk.map(e=>({l:e[0],s:e[1],p:e[2],m:e[3],v:e[4]||""}));
@@ -230,16 +231,54 @@ function searchPh(q,scope){
   return out;
 }
 
+/* ---------- Hán Việt + minh họa ---------- */
+const TONEMAP={"ā":"a1","á":"a2","ǎ":"a3","à":"a4","ē":"e1","é":"e2","ě":"e3","è":"e4","ī":"i1","í":"i2","ǐ":"i3","ì":"i4","ō":"o1","ó":"o2","ǒ":"o3","ò":"o4","ū":"u1","ú":"u2","ǔ":"u3","ù":"u4","ǖ":"u:1","ǘ":"u:2","ǚ":"u:3","ǜ":"u:4","ü":"u:"};
+function pyNum(s){
+  let tone="5",o="";
+  for(const ch of s.toLowerCase()){const m=TONEMAP[ch];if(!m){o+=ch;continue}if(/\d$/.test(m)){o+=m.slice(0,-1);tone=m.slice(-1)}else o+=m}
+  return o+tone;
+}
+function hvChar(c,py){
+  const v=HV[c];if(v==null)return "";
+  if(typeof v==="string")return v;
+  if(Array.isArray(v))return v[0];
+  if(v[py])return v[py];
+  if(py.endsWith("5")){for(const t of "1234"){const k=py.slice(0,-1)+t;if(v[k])return v[k]}}
+  const a=Object.values(v);return a[0]||"";
+}
+function hanViet(simp,trad,pinyin){
+  const w=[...(trad||simp)],sy=pinyin.trim().split(/\s+/);
+  if(w.length!==sy.length||!HV)return "";
+  const out=[];
+  for(let i=0;i<w.length;i++){
+    if(!/[\u3400-\u9fff]/.test(w[i]))return "";
+    const r=hvChar(w[i],pyNum(sy[i]));if(!r)return "";out.push(r);
+  }
+  return out.join(" ");
+}
+function hvOf(simp){const i=(zhBySimp.get(simp)||[])[0];if(i==null)return "";const e=ZH[i];return hanViet(e.s,e.t,e.p)}
+const EM_SKIP=new Set("子 员 短 轻 轻松 光明 单 首 总监 首脑 轮 内心 土 金 洋 泡 岸 铃声 道 意思 意见 键 铺 环 字母 论文 恋爱 功课 医学 博士 少儿 朵 册 服 母 足 明星 毛 玻璃 头 线".split(" "));
+function emOf(gloss,simp){
+  if(!gloss||(simp&&EM_SKIP.has(simp)))return "";
+  let g=gloss.trim();if(/^to\s/i.test(g))return "";
+  g=g.replace(/\(.*?\)/g,"").trim().toLowerCase().replace(/^(a|an|the)\s+/,"").trim();
+  return EM[g]||"";
+}
+const emZh=e=>emOf(e.d.split("/")[0],e.s);
+const emVi=e=>{const g=e.g[0];return g&&g[0]==="noun"?emOf(g[1][0]):""};
+const emHsk=h=>emOf(h.m.split(";")[0],h.s);
+const emSpan=(x,n)=>x?'<span aria-hidden="true" style="font-size:'+(n||22)+'px;line-height:1;flex:none">'+x+'</span>':"";
+
 /* ---------- rendering ---------- */
 const firstGloss=e=>{const g=e.g[0]&&e.g[0][1][0]||"";return g};
 function viRow(e){
   const z=e.z[0];
-  return '<button class="row" type="button" data-k="v" data-w="'+esc(e.w)+'"><div class="l"><div class="t">'+esc(e.w)+'</div><div class="d">'+esc(firstGloss(e))+'</div></div>'+
+  return '<button class="row" type="button" data-k="v" data-w="'+esc(e.w)+'"><div class="l"><div class="t">'+esc(e.w)+'</div><div class="d">'+esc(firstGloss(e))+'</div></div>'+emSpan(emVi(e))+
     (z?'<div class="r"><div class="z zh">'+esc(z[0])+'</div><div class="p">'+esc(z[1])+'</div></div>':'')+ICON.chev+'</button>';
 }
 function zhRow(e){
   const vs=(viByZh.get(e.s)||[]).slice(0,2).map(x=>x.w).join(", ");
-  return '<button class="row" type="button" data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"><div class="l"><div class="t zh" style="font-size:22px;line-height:28px">'+esc(e.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(e.p)+'</span></div><div class="d">'+esc(e.d.split("/").slice(0,3).join("; "))+'</div></div>'+
+  return '<button class="row" type="button" data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"><div class="l"><div class="t zh" style="font-size:22px;line-height:28px">'+esc(e.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(e.p)+'</span></div><div class="d">'+esc(e.d.split("/").slice(0,3).join("; "))+'</div>'+(()=>{const h=hanViet(e.s,e.t,e.p);return h?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(h)+'</div>':""})()+'</div>'+emSpan(emZh(e))+
     (vs?'<div class="r"><div class="p" style="font-size:13px">'+esc(vs)+'</div></div>':'')+ICON.chev+'</button>';
 }
 function phRow(p){return '<div class="row" style="cursor:default"><div class="l"><div class="t" style="font-weight:500">'+esc(p.v)+'</div><div class="d">'+esc(p.e)+'</div></div><button class="ib" type="button" data-say="'+esc(p.v)+'" data-lang="vi-VN" aria-label="Đọc to">'+ICON.spk+'</button></div>'}
@@ -281,7 +320,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-function credit(){return '<div class="credit">Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
+function credit(){return '<div class="credit">Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- detail ---------- */
 const key=t=>t.k==="v"?"v:"+t.w:"z:"+t.s;
@@ -291,7 +330,7 @@ function detailHtml(t,canBack){
   if(t.k==="v"){
     const e=viByWord.get(t.w);if(!e)return "";
     title=e.w;
-    body='<div style="display:flex;align-items:center;gap:8px"><div class="big" style="flex:1">'+esc(e.w)+'</div><button class="ib" type="button" data-say="'+esc(e.w)+'" data-lang="vi-VN" aria-label="Đọc to">'+ICON.spk+'</button></div><div class="small" style="margin:-4px 0 16px 0">Tiếng Việt</div>'+
+    body='<div style="display:flex;align-items:center;gap:8px"><div class="big" style="flex:1">'+esc(e.w)+'</div>'+emSpan(emVi(e),30)+'<button class="ib" type="button" data-say="'+esc(e.w)+'" data-lang="vi-VN" aria-label="Đọc to">'+ICON.spk+'</button></div><div class="small" style="margin:-4px 0 16px 0">Tiếng Việt</div>'+
     e.g.map(gr=>'<div class="card"><span class="pos">'+esc(POS[gr[0]]||gr[0])+'</span><ol>'+gr[1].map(g=>'<li>'+esc(g)+'</li>').join("")+'</ol>'+(gr[2]?'<div class="ex"><div>'+esc(gr[2])+'</div><div class="e">'+esc(gr[3]||"")+'</div></div>':"")+'</div>').join("")+
     '<div class="card"><div class="lab">中文简体 (gợi ý)</div>'+
     (e.z.length?'<div class="list" style="background:transparent;margin:0 -16px">'+e.z.map(z=>'<button class="row" type="button" data-k="z" data-s="'+esc(z[0])+'" data-p="'+esc(z[1])+'" style="min-height:56px"><div class="l"><div class="t zh" style="font-size:26px;line-height:32px;font-weight:500">'+esc(z[0])+'</div><div class="d">'+esc(z[1])+'</div></div>'+ICON.chev+'</button>').join("")+'</div><div class="small">Ghép tự động qua nghĩa tiếng Anh, có thể chưa chính xác.</div>':
@@ -300,7 +339,7 @@ function detailHtml(t,canBack){
     const idx=(zhBySimp.get(t.s)||[]);if(!idx.length)return "";
     const list=idx.map(i=>ZH[i]).sort((a,b)=>(b.p===t.p)-(a.p===t.p));
     title=t.s;
-    body=list.map((e,n)=>'<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><div class="hz zh">'+esc(e.s)+'</div>'+(e.t?'<div class="small">Phồn thể: '+esc(e.t)+'</div>':"")+'<div style="font-size:19px;margin-top:2px">'+esc(e.p)+'</div></div><button class="ib" type="button" data-say="'+esc(e.s)+'" data-lang="zh-CN" aria-label="Đọc to">'+ICON.spk+'</button></div><ol>'+e.d.split("/").map(d=>'<li>'+esc(d)+'</li>').join("")+'</ol></div>').join("");
+    body=list.map((e,n)=>'<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><div class="hz zh">'+esc(e.s)+'</div>'+(()=>{const h=hanViet(e.s,e.t,e.p);return h?'<div style="font-size:17px;font-weight:600;margin:2px 0">Hán Việt: '+esc(h)+'</div>':""})()+(e.t?'<div class="small">Phồn thể: '+esc(e.t)+'</div>':"")+'<div style="font-size:19px;margin-top:2px">'+esc(e.p)+'</div></div><span style="flex:none">'+emSpan(n===0?emZh(e):"",30)+'</span><button class="ib" type="button" data-say="'+esc(e.s)+'" data-lang="zh-CN" aria-label="Đọc to">'+ICON.spk+'</button></div><ol>'+e.d.split("/").map(d=>'<li>'+esc(d)+'</li>').join("")+'</ol></div>').join("");
     const vs=viByZh.get(t.s)||[];
     body+='<div class="card" style="margin-top:4px"><div class="lab">Tiếng Việt</div>'+(vs.length?'<div class="list" style="background:transparent;margin:0 -16px">'+vs.slice(0,12).map(viRow).join("")+'</div>':'<div style="font-size:15px;color:var(--sub)">Chưa có từ tiếng Việt khớp.</div><a class="link" target="_blank" rel="noopener" href="https://translate.google.com/?sl=zh-CN&tl=vi&text='+encodeURIComponent(t.s)+'&op=translate">Tra trên Google Dịch</a>')+'</div>';
   }
@@ -324,10 +363,10 @@ function paintKeepScroll(){const sc=$("#detail-pn .scroll"),y=sc?sc.scrollTop:0;
 /* ---------- HSK ---------- */
 function todayIdx(){const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-START)/864e5)}
 function hskRow(h){
-  const vs=h.v,ok=learned.has(h.s);
+  const vs=h.v,ok=learned.has(h.s),hv=hvOf(h.s);
   const open=zhBySimp.has(h.s);
-  const body='<div class="t zh" style="font-size:24px;line-height:30px">'+esc(h.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(h.p)+'</span></div><div class="d">'+esc(vs?vs+" · "+h.m:h.m)+'</div>';
-  return '<div class="row" style="padding-right:4px;gap:4px">'+(open?'<button class="l" type="button" data-k="z" data-s="'+esc(h.s)+'" data-p="">'+body+'</button>':'<div class="l" style="padding:10px 0">'+body+'</div>')+
+  const body='<div class="t zh" style="font-size:24px;line-height:30px">'+esc(h.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(h.p)+'</span></div><div class="d">'+esc(vs?vs+" · "+h.m:h.m)+'</div>'+(hv?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(hv)+'</div>':"");
+  return '<div class="row" style="padding-right:4px;gap:4px">'+(open?'<button class="l" type="button" data-k="z" data-s="'+esc(h.s)+'" data-p="">'+body+'</button>':'<div class="l" style="padding:10px 0">'+body+'</div>')+emSpan(emHsk(h))+
    '<button class="chk" type="button" data-learn="'+esc(h.s)+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(h.s)+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
 }
 function renderHsk(){

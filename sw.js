@@ -1,6 +1,6 @@
-const V="tudien-v4";
+const V="tudien-v5";
 const SHELL=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json"];
+const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json"];
 self.addEventListener("install",e=>{
   e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL);for(const u of DATA){try{await c.add(u)}catch(_){}}self.skipWaiting()})());
 });
