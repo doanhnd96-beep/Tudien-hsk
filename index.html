@@ -442,6 +442,7 @@ function renderHsk(){
     '<button class="chip" type="button" data-hl="0" aria-pressed="'+(S.hl===0)+'">Hôm nay<small>'+PER_DAY+' từ</small></button>'+
     [1,2,3,4,5,6].map(l=>'<button class="chip" type="button" data-hl="'+l+'" aria-pressed="'+(S.hl===l)+'">HSK '+l+'<small>'+cnt(l)+'/'+by[l].length+'</small></button>').join("")+'<button class="chip" type="button" data-hl="7" aria-pressed="'+(S.hl===7)+'">Luyện đề<small>mô phỏng</small></button></div>';
   let html='<h1>HSK</h1><div class="sub">Chuẩn HSK 3.0 · cấp 1–6 · '+HSK.length.toLocaleString("vi-VN")+' từ</div>'+chips;
+  if(S.hl!==7)html+='<button class="row" type="button" data-hl="7" style="background:var(--card);border-radius:14px;margin:4px 0 8px;width:100%"><div class="l"><div class="t">Làm đề luyện HSK 1–6</div><div class="d">107 câu mô phỏng · có đáp án và giải thích</div></div>'+ICON.chev+'</button>';
   if(S.hl===7){
     el.innerHTML=html+quizView();return;
   }
