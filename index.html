@@ -111,6 +111,45 @@ button.l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:1
 .tri{display:flex;flex-direction:column;gap:1px;font-size:15px;line-height:21px}
 .credit{font-size:12px;line-height:17px;color:var(--sub);padding:20px 8px 4px;text-align:center}
 .credit a{color:var(--sub)}
+.thead+h1+.sub{margin-bottom:12px}
+.thead{display:flex;align-items:center;margin-left:-4px;min-height:40px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;color:#fff;background:linear-gradient(135deg,#0a84ff,#5e5ce6 55%,#bf5af2);margin-bottom:14px;box-shadow:0 6px 18px rgba(94,92,230,.28)}
+.hero .hbg{position:absolute;right:-6px;top:-8px;font-size:56px;letter-spacing:6px;opacity:.28;transform:rotate(-8deg);white-space:nowrap}
+.hero .hk{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;opacity:.9}
+.hero .ht{font-size:40px;font-weight:800;line-height:44px}.hero .ht span{color:#ffd60a}
+.hero .hs{font-size:15px;opacity:.92;margin-top:2px}
+.hero.mini{padding:14px 16px 8px}
+.stats{display:flex;gap:8px;margin-top:14px}.stat{flex:1;background:rgba(255,255,255,.2);border-radius:14px;padding:8px 4px;text-align:center}.stat b{display:block;font-size:24px;line-height:28px}.stat small{font-size:12px;opacity:.92}
+.pbar{display:flex;gap:3px;height:56px;margin:10px 0 6px}.pbar button{min-width:22px;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.pbar b{font-size:18px;line-height:20px}.pbar small{font-size:11px;opacity:.9}
+.pleg{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--sub)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.tile{position:relative;overflow:hidden;border-radius:18px;padding:12px;min-height:116px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tile b{display:block;font-size:17px;line-height:21px}.tile small{display:block;font-size:12.5px;line-height:16px;opacity:.92;margin-top:2px}
+.tile .tem{font-size:38px;line-height:40px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.tile.wide{width:100%;min-height:84px;flex-direction:row;align-items:center;gap:14px;margin-top:2px}
+.tile:active{transform:scale(.98)}
+.tico{flex:none;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.sec{font-size:15px;font-weight:700;margin:16px 4px 6px;color:var(--text)}
+.pcard{background:var(--card);border-radius:14px;border-left:5px solid var(--accent);padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.pcard .ph{display:flex;align-items:center;gap:10px}
+.pn{flex:none;width:32px;height:32px;border-radius:16px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pe{font-size:26px;line-height:1}
+.ptip{font-size:16px;line-height:23px}
+.pst{margin:0;padding-left:20px;font-size:15px;line-height:22px;color:var(--sub)}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--fill);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
+.exs{background:var(--fill);border-radius:10px;padding:8px 10px;font-size:16px;line-height:22px}
+.prow{display:flex;gap:10px;align-items:flex-start;padding:4px 0;border-top:1px solid var(--line)}
+.prow .pi{flex:none;width:22px;height:22px;border-radius:11px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prow .eg{font-style:italic;color:var(--sub);font-size:15px}
+.sdiag{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sd{display:flex;flex-direction:column;align-items:center;gap:2px}.sd i{font-style:normal;color:#fff;font-weight:700;font-size:16px;padding:6px 10px;border-radius:10px}.sd small{font-size:11px;font-weight:700}
+.tl{display:flex;align-items:center;gap:4px;margin:4px 0 2px}.tl span{color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:14px}.tl i{flex:1;height:3px;background:var(--line);border-radius:2px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.step .sn{flex:none;width:28px;height:28px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .step .sn{color:#00203f}}
+:root[data-theme="dark"] .step .sn{color:#00203f}
+.wk .wd{flex:none;width:64px;font-weight:700}
+.rem{font-size:20px;margin-right:6px}
+button.sp{width:40px;height:40px;flex:none}
 </style>
 </head>
 <body>
@@ -331,7 +370,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=14;
+const APPV=15;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
@@ -496,11 +535,11 @@ const tqKey=()=>TQ.m+(TQ.timed?"t":"");
 const tqFmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 function tqStop(){if(tqTimer){clearInterval(tqTimer);tqTimer=null}}
 function tqFinish(){tqStop();TQ.i=TQ.list.length;TQ.score=TQ.list.reduce((a,q,k)=>a+(TQ.ans[k]===q[3]?1:0),0);const b=tqBest(),k=tqKey();if((b[k]||0)<TQ.score){b[k]=TQ.score;store.set("tudien.tquiz",b)}}
-function tqTick(){const left=Math.max(0,Math.round((TQ.end-Date.now())/1000)),e=document.getElementById("tqt");if(e)e.textContent=tqFmt(left);if(left<=0){tqFinish();if(S.tab==="toeic"&&T.tp===-2)renderToeic()}}
+function tqTick(){const left=Math.max(0,Math.round((TQ.end-Date.now())/1000)),e=document.getElementById("tqt");if(e)e.textContent=tqFmt(left);if(left<=0){tqFinish();if(S.tab==="toeic"&&T.v==="quiz")renderToeic()}}
 function tqStart(m){tqStop();TQ.m=m;TQ.i=0;TQ.sel=null;TQ.score=0;TQ.ans=[];if(!m||!TQB){TQ.list=[];return}
   TQ.list=m==="p5"?TQB.p5.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,TQ.timed?30:20).map(x=>x[1]):tqGroups(m);
   if(TQ.timed){TQ.end=Date.now()+TQ.list.length*TQSEC[m]*1000;tqTimer=setInterval(tqTick,1000)}}
-function tquizLoad(){return TQP||(TQP=fetch("data/toeic_quiz.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TQB=j;if(S.tab==="toeic"&&T.tp===-2)renderToeic()}).catch(()=>{TQP=null}))}
+function tquizLoad(){return TQP||(TQP=fetch("data/toeic_quiz.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TQB=j;if(S.tab==="toeic"&&T.v==="quiz")renderToeic()}).catch(()=>{TQP=null}))}
 const TQL=()=>({p5:"Part 5",p6:"Part 6",p7:"Part 7"})[TQ.m]+(TQ.timed?" · thi tính giờ":"");
 function tquizView(){
   if(!TQB){tquizLoad();return '<div class="load"><div class="spin"></div></div>'}
@@ -537,33 +576,115 @@ function tquizView(){
   return h;
 }
 /* ---------- TOEIC ---------- */
-let TW=null,TP=null,tlearned=new Set(store.get("tudien.tlearned",[]));const T={tp:-1,day:0,more:0};
-function toeicLoad(){return TP||(TP=fetch("data/toeic.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TW=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TP=null;$("#page-toeic").innerHTML='<h1>TOEIC</h1><div class="card">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</div>'}))}
-function toeicRow(w){
-  const ok=tlearned.has(w[1]);
-  return '<div class="row" style="padding-right:4px;gap:4px;align-items:flex-start"><div class="l" style="padding:6px 0"><div class="t" style="font-size:20px;line-height:26px">'+esc(w[1])+' <span style="font-size:14px;color:var(--sub);font-weight:500">'+esc(w[2])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(w[3])+'</div><div class="d" style="font-style:italic">'+esc(w[4])+'</div></div>'+
-    '<button class="ib" type="button" data-say="'+esc(w[1]+". "+w[4])+'" data-lang="en-US" aria-label="Đọc to">'+ICON.spk+'</button>'+
-    '<button class="chk" type="button" data-tlearn="'+esc(w[1])+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(w[1])+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
-}
-function renderToeic(){
-  const el=$("#page-toeic");
-  if(!TW){el.innerHTML='<div class="load"><div class="spin"></div></div>';toeicLoad();return}
-  const W=TW.words,tp=TW.topics,cnt=i=>W.filter(w=>w[0]===i&&tlearned.has(w[1])).length,tot=i=>W.filter(w=>w[0]===i).length;
-  let html='<h1>TOEIC</h1><div class="sub">Từ vựng TOEIC · '+tp.length+' chủ đề · '+W.length+' từ</div><div class="chips" role="group" aria-label="Chọn chủ đề">'+
+let TW=null,TP=null,tlearned=new Set(store.get("tudien.tlearned",[]));
+const T={tp:-1,day:0,more:0,v:"",gs:"pos",sq:"",sl:"",sn:60,nq:"",open:new Set()};
+let TG=null,TGP=null,TS=null,TSP=null;
+const tgLoad=()=>TGP||(TGP=fetch("data/toeic_guide.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TG=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TGP=null}));
+const tsLoad=()=>TSP||(TSP=fetch("data/toeic_syn.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TS=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TSP=null}));
+const PCOL=["#0a84ff","#30b0c7","#34c759","#d9a400","#ff9500","#ff453a","#bf5af2"];
+const spk=(t,l)=>'<button class="ib sp" type="button" data-say="'+esc(t)+'" data-lang="'+(l||"en-US")+'" aria-label="Đọc to">'+ICON.spk+'</button>';
+function tHead(title,sub){return '<div class="thead"><button class="ib" type="button" data-tv="" aria-label="Về trang TOEIC" style="width:auto;padding:0 8px 0 4px;gap:4px">'+ICON.back+'<span style="font-size:17px">TOEIC</span></button></div><h1 style="margin-top:0">'+title+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')}
+function partBar(){const P=TG?TG.parts:[{n:1,q:6},{n:2,q:25},{n:3,q:39},{n:4,q:30},{n:5,q:30},{n:6,q:16},{n:7,q:54}];
+  return '<div class="pbar">'+P.map((p,i)=>'<button type="button" data-tv="parts" style="flex:'+p.q+';background:'+PCOL[i]+'" aria-label="Part '+p.n+'"><b>'+p.n+'</b><small>'+p.q+'</small></button>').join("")+'</div><div class="pleg"><span>🎧 Listening · Part 1–4 · 100 câu · 45 phút</span><span>📖 Reading · Part 5–7 · 100 câu · 75 phút</span></div>'}
+function sentDiag(){const c=(t,col,l)=>'<span class="sd"><i style="background:'+col+'">'+t+'</i><small style="color:'+col+'">'+l+'</small></span>';
+  return '<div class="sdiag">'+c("The","#8e8e93","mạo từ")+c("new","#34c759","tính từ")+c("manager","#007AFF","danh từ")+c("works","#ff9500","động từ")+c("efficiently","#af52de","trạng từ")+'</div>'}
+function waveSVG(){let b="";const h=[8,16,28,14,34,22,40,18,30,12,26,36,20,42,16,28,10,24,34,14,30,18,38,12];h.forEach((v,i)=>{b+='<rect x="'+(8+i*12)+'" y="'+(24-v/2)+'" width="6" height="'+v+'" rx="3" fill="rgba(255,255,255,'+(i%3?0.75:1)+')"/>'});return '<svg viewBox="0 0 300 48" width="100%" height="48" aria-hidden="true">'+b+'</svg>'}
+function tileBtn(v,e,t,s,c1,c2){return '<button class="tile" type="button" data-tv="'+v+'" style="background:linear-gradient(135deg,'+c1+','+c2+')"><span class="tem">'+e+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>'}
+function toeicHub(){
+  const W=TW.words,done=W.filter(w=>tlearned.has(w[1])).length,pct=Math.round(done*100/W.length);
+  return '<div class="hero"><div class="hbg" aria-hidden="true">🎧 📖 ✍️</div><div class="hk">Học TOEIC cùng app</div><div class="ht">TOEIC<span> 990</span></div><div class="hs">Từ vựng · Ngữ pháp · Chiến lược · Luyện đề</div><div class="stats"><div class="stat"><b>990</b><small>điểm tối đa</small></div><div class="stat"><b>200</b><small>câu hỏi</small></div><div class="stat"><b>120</b><small>phút</small></div></div></div>'+
+  '<div class="card" style="margin-bottom:12px"><div style="font-size:17px;font-weight:700">Cấu trúc bài thi</div><div class="small">7 phần, độ dài mỗi ô tỉ lệ với số câu. Chạm để xem chiến lược từng Part.</div>'+partBar()+'</div>'+
+  '<button class="tile wide" type="button" data-tv="quiz" style="background:linear-gradient(135deg,#ff375f,#ff9f0a)"><span class="tem">✍️</span><span><b>Luyện đề · thi tính giờ</b><small>Part 5, 6, 7 · bài đơn, đôi, ba · có đáp án và giải thích</small></span></button>'+
+  '<div class="tiles">'+tileBtn("parts","🎯","Chiến lược 7 Part","mẹo làm bài từng phần","#0a84ff","#5e5ce6")+tileBtn("vocab","📚","Từ vựng","1.428 từ · 9 chủ đề","#34c759","#00a3a3")+tileBtn("syn","🔁","Từ đồng nghĩa","637 cặp paraphrase","#af52de","#ff2d92")+tileBtn("gram","🧠","Ngữ pháp","từ loại, thì, điều kiện","#ff9500","#ff5e3a")+tileBtn("verbs","🔗","Cụm động từ","53 cụm kèm ví dụ","#30b0c7","#0a84ff")+tileBtn("colloc","🗂️","Cụm từ chủ đề","20 nhóm hay gặp","#5856d6","#af52de")+tileBtn("listen","🎧","Mẹo luyện nghe","nối âm, nghe chép chính tả","#ff453a","#ff9f0a")+tileBtn("nb","📒","Sổ tay từ mới","từ gặp trong đề thi","#8e8e93","#48484a")+'</div>'+
+  '<div class="card"><div style="display:flex;justify-content:space-between"><div style="font-weight:700">Tiến độ từ vựng</div><div class="small">'+done+' / '+W.length+' từ đã thuộc</div></div><div class="bar2"><i style="width:'+pct+'%"></i></div></div>'}
+function partsView(){const g=TG;if(!g){tgLoad();return tHead("Chiến lược 7 Part")+'<div class="load"><div class="spin"></div></div>'}
+  let h=tHead("Chiến lược 7 Part","Tổng hợp phương pháp học và làm bài theo từng phần")+'<div class="card">'+partBar()+'</div>';
+  ["L","R"].forEach(s=>{h+='<div class="sec">'+(s==="L"?"🎧 Listening · 100 câu · 45 phút":"📖 Reading · 100 câu · 75 phút")+'</div>';
+    g.parts.filter(p=>p.sec===s).forEach(p=>{const c=PCOL[p.n-1];h+='<div class="pcard" style="border-left-color:'+c+'"><div class="ph"><span class="pn" style="background:'+c+'">'+p.n+'</span><span class="pe">'+p.e+'</span><div style="flex:1"><div style="font-weight:700;font-size:17px">Part '+p.n+' · '+p.vi+'</div><div class="small">'+p.en+' · '+p.q+' câu</div></div></div><div class="ptip">'+esc(p.tip)+'</div><ol class="pst">'+p.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>'})});
+  h+='<div class="sec">🗓️ Gợi ý lịch học trong tuần</div><div class="list">'+g.week.map(r=>'<div class="row wk"><div class="wd">'+esc(r[0])+'</div><div class="l"><div class="d" style="color:var(--text)">🎧 '+esc(r[1])+'</div><div class="d" style="color:var(--text)">📖 '+esc(r[2])+'</div></div></div>').join("")+'</div>'+
+   '<div class="sec">📚 Từ mới mỗi ngày</div><div class="list">'+g.topicwk.map(r=>'<div class="row wk"><div class="wd">'+esc(r[0])+'</div><div class="l"><div class="t" style="font-size:17px">'+esc(r[1])+' · '+esc(r[2])+'</div></div></div>').join("")+'</div>';
+  return h}
+function listenView(){const g=TG;if(!g){tgLoad();return tHead("Mẹo luyện nghe")+'<div class="load"><div class="spin"></div></div>'}
+  const L=g.listen;
+  return tHead("Mẹo luyện nghe","Nghe được nhờ hiểu cách người bản xứ nối và nuốt âm")+'<div class="hero mini" style="background:linear-gradient(135deg,#ff453a,#ff9f0a)"><div class="hk">Nghe theo cụm, không nghe từng từ</div>'+waveSVG()+'</div>'+
+  '<div class="card"><div style="font-weight:700;font-size:17px">Phương pháp nghe chép chính tả</div>'+L.dict.map(d=>'<div class="step"><span class="sn">'+d[0]+'</span><div><div style="font-weight:600">'+esc(d[1])+'</div><div class="small">'+esc(d[2])+'</div></div></div>').join("")+'</div>'+
+  '<div class="sec">🔇 Các âm hay bị nuốt khi nói nhanh</div><div class="list">'+L.drops.map(d=>'<div class="row" style="align-items:flex-start;cursor:default"><div class="l"><div class="t" style="font-size:16px">'+esc(d[0])+'</div><div class="d" style="color:var(--text)">'+esc(d[1])+'</div></div></div>').join("")+'</div>'+
+  '<div class="sec">🔊 Từ hay nghe sai (cách đọc gần đúng)</div><div class="list">'+L.pairs.map(d=>'<div class="row" style="min-height:48px;cursor:default"><div class="l"><div class="t" style="font-size:18px">'+esc(d[0])+'</div></div><div class="small" style="text-align:right">'+esc(d[1])+'</div>'+spk(d[0])+'</div>').join("")+'</div>'+
+  '<div class="card" style="margin-top:12px"><div style="font-weight:700">Nguyên tắc</div><div style="line-height:22px">'+esc(L.rule)+'</div></div>'}
+function gramView(){const g=TG;if(!g){tgLoad();return tHead("Ngữ pháp TOEIC")+'<div class="load"><div class="spin"></div></div>'}
+  const S2=[["pos","Từ loại"],["tense","Các thì"],["mod","Modal & bị động"],["conj","Liên từ"],["cond","Điều kiện"],["more","Đại từ & khác"],["tip","Mẹo từ đề"]];
+  let h=tHead("Ngữ pháp TOEIC","Cẩm nang cấu trúc cho Part 5, 6")+'<div class="chips">'+S2.map(s=>'<button class="chip" type="button" data-tg="'+s[0]+'" aria-pressed="'+(T.gs===s[0])+'">'+s[1]+'</button>').join("")+'</div>';
+  const ex=(a,b)=>'<div class="exs"><div>'+esc(a)+'</div>'+(b?'<div class="small">'+esc(b)+'</div>':'')+'</div>';
+  if(T.gs==="pos"){h+='<div class="card"><div style="font-weight:700">Một câu, bốn từ loại</div>'+sentDiag()+'<div class="small">Xác định vị trí chỗ trống để biết cần từ loại nào.</div></div>';
+    g.pos.forEach(p=>{h+='<div class="pcard" style="border-left-color:'+p.c+'"><div class="ph"><span class="pe">'+p.e+'</span><div style="flex:1;font-weight:700;font-size:18px;color:'+p.c+'">'+p.k+'</div></div><div class="small">Dấu hiệu nhận biết: <b>'+esc(p.sign)+'</b></div>'+p.rows.map((r,i)=>'<div class="prow"><span class="pi" style="background:'+p.c+'">'+(i+1)+'</span><div><div>'+esc(r[0])+'</div><div class="eg">'+esc(r[1])+'</div></div></div>').join("")+'</div>'})}
+  else if(T.gs==="tense"){const gr=[["Quá khứ","#ff9500"],["Hiện tại","#34c759"],["Tương lai","#0a84ff"]];
+    h+='<div class="tl"><span style="background:#ff9500">Quá khứ</span><i></i><span style="background:#34c759">Hiện tại</span><i></i><span style="background:#0a84ff">Tương lai</span></div>';
+    gr.forEach(([k,c])=>{const L=g.tenses.filter(t=>t[0].startsWith(k));h+='<div class="sec" style="color:'+c+'">'+k+'</div>'+L.map(t=>'<div class="pcard" style="border-left-color:'+c+'"><div style="font-weight:700;font-size:17px">'+esc(t[0])+'</div><div class="formula">'+esc(t[1])+'</div><div class="small">'+esc(t[2])+'</div>'+ex(t[3],t[4])+'</div>').join("")})}
+  else if(T.gs==="mod"){h+='<div class="sec">Động từ khiếm khuyết (modal)</div><div class="list">'+g.modals.map(m=>'<div class="row" style="min-height:48px;cursor:default"><div class="l"><div class="t" style="font-size:18px">'+esc(m[0])+'</div></div><div class="small" style="text-align:right;max-width:55%">'+esc(m[1])+'</div></div>').join("")+'</div>'+
+    g.cards.filter(c=>c.h==="Bị động").map(c=>'<div class="pcard" style="border-left-color:#5e5ce6"><div class="ph"><span class="pe">'+c.e+'</span><div style="font-weight:700;font-size:17px">'+esc(c.h)+'</div></div><div>'+esc(c.b)+'</div>'+c.ex.map(e=>ex(e[0],e[1])).join("")+(c.n?'<div class="small">'+esc(c.n)+'</div>':'')+'</div>').join("")}
+  else if(T.gs==="conj"){h+='<div class="sec">Giới từ và liên từ chỉ nguyên nhân, nhượng bộ, mục đích</div>'+g.conj.map(c=>'<div class="pcard" style="border-left-color:#ff9500"><div style="display:flex;align-items:center"><div style="flex:1"><span style="font-weight:700;font-size:18px">'+esc(c[0])+'</span> <span class="small">· '+esc(c[1])+'</span></div>'+spk(c[3])+'</div><div class="formula">'+esc(c[2])+'</div>'+ex(c[3],c[4])+'</div>').join("")+
+    '<div class="sec">Từ nối thường gặp</div><div class="list">'+g.adv.map(a=>'<div class="row" style="min-height:48px;cursor:default"><div class="l"><div class="t" style="font-size:17px">'+esc(a[0])+'</div></div><div class="small" style="text-align:right">'+esc(a[1])+'</div></div>').join("")+'</div>'}
+  else if(T.gs==="cond"){h+=g.cond.map((c,i)=>{const col=i<6?"#5e5ce6":"#30b0c7";return '<div class="pcard" style="border-left-color:'+col+'"><div style="font-weight:700;font-size:17px">'+esc(c[0])+' <span class="small">· '+esc(c[1])+'</span></div><div class="formula">'+esc(c[2])+'</div><div class="small">Dấu hiệu: '+esc(c[3])+'</div>'+ex(c[4],"")+'</div>'}).join("")}
+  else if(T.gs==="more"){h+='<div class="sec">Đại từ</div><div class="list">'+g.pron.map(p=>'<div class="row" style="align-items:flex-start;cursor:default"><div class="l"><div class="t" style="font-size:16px">'+esc(p[0])+'</div><div class="d">'+esc(p[1])+'</div></div></div>').join("")+'</div>'+
+    g.cards.filter(c=>c.h!=="Bị động").map(c=>'<div class="pcard" style="border-left-color:#8e8e93"><div class="ph"><span class="pe">'+c.e+'</span><div style="font-weight:700;font-size:17px">'+esc(c.h)+'</div></div><div>'+esc(c.b)+'</div>'+c.ex.map(e=>ex(e[0],e[1])).join("")+(c.n?'<div class="small">'+esc(c.n)+'</div>':'')+'</div>').join("")}
+  else{h+=g.tips.map((t,i)=>'<div class="pcard" style="border-left-color:#ff9f0a"><div style="font-weight:700">💡 '+esc(t[0])+'</div><div style="line-height:22px">'+esc(t[1])+'</div></div>').join("")}
+  return h}
+function verbsView(){const g=TG;if(!g){tgLoad();return tHead("Cụm động từ")+'<div class="load"><div class="spin"></div></div>'}
+  let h=tHead("Cụm động từ","Phrasal verbs hay gặp trong đề, nhóm theo tình huống");
+  g.verbs.forEach(v=>{h+='<div class="sec">'+v.e+' '+esc(v.t)+'</div>'+v.items.map(it=>{const f=v.mode==="follow";return '<div class="pcard" style="border-left-color:#30b0c7"><div style="display:flex;align-items:center"><div style="flex:1;font-weight:700;font-size:19px">'+esc(it[0])+(f?' <span class="gtag">'+esc(it[1])+'</span>':'')+'</div>'+spk(f?it[2]:it[3])+'</div>'+(f?'':'<div style="font-size:16px">'+esc(it[1])+'</div><div class="formula">'+esc(it[2])+'</div>')+'<div class="exs"><div>'+esc(f?it[2]:it[3])+'</div><div class="small">'+esc(f?it[3]:it[4])+'</div></div></div>'}).join("")});
+  return h}
+function collocView(){const g=TG;if(!g){tgLoad();return tHead("Cụm từ theo chủ đề")+'<div class="load"><div class="spin"></div></div>'}
+  let h=tHead("Cụm từ theo chủ đề","Chạm vào nhóm để mở danh sách");
+  g.colloc.forEach((c,i)=>{const o=T.open.has(i);h+='<div class="gcard"><button class="row" type="button" data-tx="'+i+'" aria-expanded="'+o+'" style="min-height:56px"><span class="tico" style="background:var(--fill)">'+c.e+'</span><div class="l"><div class="t" style="font-size:17px">'+esc(c.t)+'</div><div class="d">'+c.items.length+' cụm</div></div>'+ICON.chev+'</button>'+(o?c.items.map(it=>'<div class="row" style="min-height:48px;cursor:default;padding-left:20px"><div class="l"><div class="t" style="font-size:16px">'+esc(it[0])+'</div><div class="d" style="color:var(--text)">'+esc(it[1])+'</div></div>'+spk(it[0])+'</div>').join(""):"")+'</div>'});
+  return h}
+function synList(){const q=T.sq.trim().toLowerCase(),L=T.sl;
+  let a=TS.filter(r=>(!L||r[0][0].toLowerCase()===L)&&(!q||r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)||r[2].toLowerCase().includes(q)));
+  const n=a.length,s=a.slice(0,T.sn);
+  return '<div class="small" style="margin:2px 4px 6px">'+n+' từ</div><div class="list">'+(s.map(r=>'<div class="row" style="align-items:flex-start;padding-right:4px"><div class="l" style="padding:4px 0"><div class="t" style="font-size:19px">'+esc(r[0])+' <span style="color:var(--accent);font-weight:600">≈ '+esc(r[1])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(r[2])+'</div></div>'+spk(r[0])+'</div>').join("")||'<div class="note">Không tìm thấy.</div>')+'</div>'+(n>T.sn?'<button class="more" type="button" data-sn="1">Xem thêm</button>':'')}
+function synView(){if(!TS){tsLoad();return tHead("Từ đồng nghĩa")+'<div class="load"><div class="spin"></div></div>'}
+  const letters="abcdefghijklmnopqrstuvwxyz".split("").filter(c=>TS.some(r=>r[0][0].toLowerCase()===c));
+  return tHead("Từ đồng nghĩa","Paraphrase hay dùng trong đề: từ gốc ≈ từ đồng nghĩa")+'<div class="searchbox" style="margin:4px 0 8px"><input id="synq" type="search" inputmode="search" placeholder="Tìm từ, từ đồng nghĩa hoặc nghĩa tiếng Việt…" aria-label="Tìm từ đồng nghĩa" value="'+esc(T.sq)+'" style="width:100%;min-height:44px;border-radius:12px;background:var(--fill);padding:0 14px;font-size:17px"></div><div class="chips"><button class="chip" type="button" data-sl="" aria-pressed="'+(!T.sl)+'">Tất cả</button>'+letters.map(c=>'<button class="chip" type="button" data-sl="'+c+'" aria-pressed="'+(T.sl===c)+'">'+c.toUpperCase()+'</button>').join("")+'</div><div id="synlist">'+synList()+'</div>'}
+function nbList(){const q=T.nq.trim().toLowerCase(),a=TG.nb.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q));
+  return '<div class="list">'+(a.map(r=>{const e=emOf(r[0]);return '<div class="row" style="min-height:56px;padding-right:4px"><div class="l"><div class="t" style="font-size:19px">'+(e?'<span class="rem">'+e+'</span>':'')+esc(r[0])+'</div><div class="d" style="font-size:16px;color:var(--text)">'+esc(r[1])+'</div></div>'+spk(r[0])+'</div>'}).join("")||'<div class="note">Không tìm thấy.</div>')+'</div>'}
+function nbView(){const g=TG;if(!g){tgLoad();return tHead("Sổ tay từ mới")+'<div class="load"><div class="spin"></div></div>'}
+  return tHead("Sổ tay từ mới","Từ gặp trong các đề đã làm · "+g.nb.length+" từ")+'<div class="searchbox" style="margin:4px 0 8px"><input id="nbq" type="search" inputmode="search" placeholder="Tìm trong sổ tay…" aria-label="Tìm trong sổ tay" value="'+esc(T.nq)+'" style="width:100%;min-height:44px;border-radius:12px;background:var(--fill);padding:0 14px;font-size:17px"></div><div id="nblist">'+nbList()+'</div>'}
+function vocabView(){const W=TW.words,tp=TW.topics,cnt=i=>W.filter(w=>w[0]===i&&tlearned.has(w[1])).length,tot=i=>W.filter(w=>w[0]===i).length;
+  let html=tHead("Từ vựng TOEIC",tp.length+" chủ đề · "+W.length+" từ")+'<div class="chips" role="group" aria-label="Chọn chủ đề">'+
     '<button class="chip" type="button" data-tp="-1" aria-pressed="'+(T.tp===-1)+'">Hôm nay<small>'+PER_DAY+' từ</small></button>'+
-    tp.map((n,i)=>'<button class="chip" type="button" data-tp="'+i+'" aria-pressed="'+(T.tp===i)+'">'+esc(n)+'<small>'+cnt(i)+'/'+tot(i)+'</small></button>').join("")+'<button class="chip" type="button" data-tp="-2" aria-pressed="'+(T.tp===-2)+'">Luyện đề<small>mô phỏng</small></button></div>';
-  if(T.tp!==-2)html+='<button class="row" type="button" data-tp="-2" style="background:var(--card);border-radius:14px;margin:4px 0 8px;width:100%"><div class="l"><div class="t">Làm đề luyện TOEIC</div><div class="d">Part 5, 6, 7 · luyện tập hoặc thi tính giờ</div></div>'+ICON.chev+'</button>';
-  if(T.tp===-2){el.innerHTML=html+tquizView();return}
+    tp.map((n,i)=>'<button class="chip" type="button" data-tp="'+i+'" aria-pressed="'+(T.tp===i)+'">'+esc(n)+'<small>'+cnt(i)+'/'+tot(i)+'</small></button>').join("")+'</div>';
   if(T.tp===-1){
     const day=Math.max(0,todayIdx()+T.day),words=W.slice(day*PER_DAY,day*PER_DAY+PER_DAY),done=words.filter(w=>tlearned.has(w[1])).length;
-    html+='<div class="card" style="margin-top:8px"><div style="display:flex;align-items:center;justify-content:space-between"><button class="ib" type="button" data-tday="-1" aria-label="Ngày trước"'+(day===0?' disabled style="opacity:.3"':'')+'>'+ICON.back+'</button><div style="text-align:center"><div style="font-size:17px;font-weight:700">Ngày '+(day+1)+(T.day===0?" · hôm nay":"")+'</div><div class="small">'+done+'/'+words.length+' đã thuộc</div></div><button class="ib" type="button" data-tday="1" aria-label="Ngày sau" style="transform:scaleX(-1)">'+ICON.back+'</button></div><div class="bar2"><i style="width:'+(words.length?Math.round(done*100/words.length):0)+'%"></i></div></div>'+
+    html+='<div class="card" style="margin-top:8px"><div style="display:flex;align-items:center;justify-content:space-between"><button class="ib" type="button" data-tday="-1" aria-label="Ngày trước"'+(day===0?' disabled style="opacity:.3"':'')+'>'+ICON.back+'</button><div style="text-align:center"><div style="font-size:17px;font-weight:700">Ngày '+(day+1)+(T.day===0?" · hôm nay":"")+'</div><div class="small">'+done+'/'+words.length+' đã thuộc</div></div><button class="ib" type="button" data-tday="1" aria-label="Ngày sau" style="transform:scaleX(-1)">'+ICON.back+'</button></div><div class="bar2"><i style="width:'+Math.round(done*100/Math.max(1,words.length))+'%"></i></div></div>'+
       (words.length?'<div class="list">'+words.map(toeicRow).join("")+'</div>':'<div class="list"><div class="note">Bạn đã học hết danh sách. Chọn một chủ đề để ôn lại.</div></div>');
   }else{
     const list=W.filter(w=>w[0]===T.tp),n=40+T.more;
-    html+='<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">'+esc(tp[T.tp])+'</div><div class="small">'+cnt(T.tp)+' / '+list.length+' từ đã thuộc</div><div class="bar2"><i style="width:'+Math.round(cnt(T.tp)*100/list.length)+'%"></i></div></div><div class="list">'+list.slice(0,n).map(toeicRow).join("")+'</div>'+(list.length>n?'<button class="more" type="button" data-tmore="1">Hiện thêm (còn '+(list.length-n)+')</button>':"");
+    html+='<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">'+esc(tp[T.tp])+'</div><div class="small">'+cnt(T.tp)+' / '+list.length+' từ đã thuộc</div><div class="bar2"><i style="width:'+Math.round(cnt(T.tp)*100/list.length)+'%"></i></div></div><div class="list">'+list.slice(0,n).map(toeicRow).join("")+'</div>'+(list.length>n?'<button class="more" type="button" data-tmore="1">Xem thêm '+Math.min(40,list.length-n)+' từ</button>':'');
   }
-  el.innerHTML=html+'<div class="credit">Danh sách từ vựng TOEIC do Claude tuyển chọn theo các chủ đề thường gặp trong đề thi; nghĩa tiếng Việt và câu ví dụ cần được đối chiếu thêm với giáo trình.</div>';
+  return html}
+function renderToeic(){
+  const el=$("#page-toeic");
+  if(!TW){el.innerHTML='<div class="load"><div class="spin"></div></div>';toeicLoad();return}
+  const V=T.v;let h;
+  if(!V)h='<h1>TOEIC</h1>'+toeicHub();
+  else if(V==="quiz")h=tHead("Luyện đề TOEIC")+tquizView();
+  else if(V==="vocab")h=vocabView();
+  else if(V==="parts")h=partsView();
+  else if(V==="listen")h=listenView();
+  else if(V==="gram")h=gramView();
+  else if(V==="verbs")h=verbsView();
+  else if(V==="colloc")h=collocView();
+  else if(V==="syn")h=synView();
+  else if(V==="nb")h=nbView();
+  el.innerHTML=h+(V==="vocab"||!V?'<div class="credit">Từ vựng, cụm từ và ghi chú được tổng hợp từ sổ tay học của bạn và danh sách do Claude tuyển chọn. Câu hỏi luyện đề là đề mô phỏng, không phải đề thi chính thức.</div>':'');
 }
+function toeicRow(w){
+  const ok=tlearned.has(w[1]),em=emOf(w[1]);
+  return '<div class="row" style="padding-right:4px;gap:4px;align-items:flex-start"><div class="l" style="padding:6px 0"><div class="t" style="font-size:20px;line-height:26px">'+(em?'<span class="rem">'+em+'</span>':'')+esc(w[1])+' <span style="font-size:14px;color:var(--sub);font-weight:500">'+esc(w[2])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(w[3])+'</div><div class="d" style="font-style:italic">'+esc(w[4])+'</div></div>'+
+    '<button class="ib" type="button" data-say="'+esc(w[1]+". "+w[4])+'" data-lang="en-US" aria-label="Đọc to">'+ICON.spk+'</button>'+
+    '<button class="chk" type="button" data-tlearn="'+esc(w[1])+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(w[1])+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
+}
+
+function toeicLoad(){return TP||(TP=fetch("data/toeic.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TW=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TP=null;$("#page-toeic").innerHTML='<h1>TOEIC</h1><div class="card">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</div>'}))}
 /* ---------- Ngữ pháp ---------- */
 let GR=null,GP=null;const G={lang:"zh",c:"all",q:"",open:new Set()};
 const GEN_ORDER=["Từ loại","Thì","Thể","Động từ","Điều kiện","Mệnh đề","Liên từ","Giới từ","So sánh","Trạng từ","Câu","Từ vựng","Chiến lược"];
@@ -747,7 +868,7 @@ $("#tab-saved").addEventListener("click",()=>setTab("saved"));
 $("#tab-hsk").addEventListener("click",()=>setTab("hsk"));
 $("#tab-gram").addEventListener("click",()=>setTab("gram"));
 $("#tab-toeic").addEventListener("click",()=>setTab("toeic"));
-document.addEventListener("input",e=>{if(e.target&&e.target.id==="gq"){G.q=e.target.value;$("#glist").innerHTML=gramList()}});
+document.addEventListener("input",e=>{const i=e.target&&e.target.id;if(i==="gq"){G.q=e.target.value;$("#glist").innerHTML=gramList()}else if(i==="synq"){T.sq=e.target.value;T.sn=60;$("#synlist").innerHTML=synList()}else if(i==="nbq"){T.nq=e.target.value;$("#nblist").innerHTML=nbList()}});
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a,.bd");if(!t)return;
   if(t.dataset.replay){detailToken++;const tk=detailToken;WR.forEach(w=>{try{w.hideCharacter&&w.hideCharacter()}catch(e){}});playAll(tk);return}
@@ -756,6 +877,11 @@ document.addEventListener("click",e=>{
   if(t.dataset.tqs!=null){tqStart(t.dataset.tqs);renderToeic();$("#page-toeic").scrollTop=0;return}
   if(t.dataset.tqa!=null&&TQ.sel==null){const k=+t.dataset.tqa;TQ.ans[TQ.i]=k;if(TQ.timed){TQ.i++;if(TQ.i>=TQ.list.length)tqFinish();renderToeic();$("#page-toeic").scrollTop=0;return}TQ.sel=k;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
   if(t.dataset.tqn){TQ.i++;TQ.sel=null;if(TQ.i>=TQ.list.length)tqFinish();renderToeic();$("#page-toeic").scrollTop=0;return}
+  if(t.dataset.tv!=null){tqStop();T.v=t.dataset.tv;if(T.v==="quiz"){TQ.m="";}T.open=new Set();renderToeic();$("#page-toeic").scrollTop=0;return}
+  if(t.dataset.tg){T.gs=t.dataset.tg;renderToeic();$("#page-toeic").scrollTop=0;return}
+  if(t.dataset.tx!=null){const k=+t.dataset.tx;T.open.has(k)?T.open.delete(k):T.open.add(k);const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
+  if(t.dataset.sl!=null){T.sl=t.dataset.sl;T.sn=60;renderToeic();return}
+  if(t.dataset.sn){T.sn+=60;const y=$("#page-toeic").scrollTop;$("#synlist").innerHTML=synList();$("#page-toeic").scrollTop=y;return}
   if(t.dataset.tp){T.tp=+t.dataset.tp;T.more=0;T.day=0;renderToeic();return}
   if(t.dataset.tday){T.day+=+t.dataset.tday;renderToeic();return}
   if(t.dataset.tmore){T.more+=40;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
