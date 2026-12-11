@@ -59,6 +59,11 @@ h1{margin:0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.4px
 .card{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .card .lab{font-size:13px;font-weight:600;color:var(--sub)}
 .more{display:flex;justify-content:center;width:100%;min-height:48px;align-items:center;color:var(--accent);font-size:17px;text-align:center}
+.gcard{background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.grow{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;text-align:left;min-height:56px}
+.grow .l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gtag{flex:none;font-size:12px;font-weight:700;color:var(--accent);background:var(--fill);border-radius:10px;padding:3px 8px}
+.gbody{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
 .tabbar{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar button{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:500;color:var(--sub);text-align:center}
 .tabbar button[aria-pressed="true"]{color:var(--accent)}
@@ -132,10 +137,12 @@ button.l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:1
     <div class="scroll" id="results"></div>
   </div>
   <div id="page-hsk" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
+  <div id="page-gram" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
   <div id="page-saved" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
   <nav class="tabbar" aria-label="Điều hướng">
     <button type="button" id="tab-search" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Tra cứu</button>
     <button type="button" id="tab-hsk" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>HSK</button>
+    <button type="button" id="tab-gram" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Ngữ pháp</button>
     <button type="button" id="tab-saved" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.9 21.8,9.6 16.6,14.3 18.1,21.2 12,17.6 5.9,21.2 7.4,14.3 2.2,9.6 9.1,8.9"/></svg>Đã lưu</button>
   </nav>
   <div class="sheet" id="detail" aria-hidden="true"><div class="bd" data-close="1"></div><div class="pn" id="detail-pn"></div></div>
@@ -446,6 +453,44 @@ function renderHsk(){
   el.innerHTML=html+'<div class="credit">Danh sách HSK 3.0 từ dự án complete-hsk-vocabulary (MIT); nghĩa từ CC-CEDICT (CC BY-SA 4.0).</div>';
 }
 
+/* ---------- Ngữ pháp ---------- */
+let GR=null,GP=null;const G={lang:"zh",c:"all",q:"",open:new Set()};
+const GEN_ORDER=["Từ loại","Thì","Thể","Động từ","Điều kiện","Mệnh đề","Liên từ","Giới từ","So sánh","Trạng từ","Câu","Từ vựng","Chiến lược"];
+function gramLoad(){return GP||(GP=fetch("data/grammar.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{GR=j;if(S.tab==="gram")renderGram()}).catch(()=>{GP=null;const el=$("#page-gram");if(el)el.innerHTML='<h1>Ngữ pháp</h1><div class="card">Không tải được dữ liệu ngữ pháp. Kiểm tra mạng rồi thử lại.</div>'}))}
+function gramItems(){
+  const L=G.lang==="zh"?GR.zh:GR.en,q=G.q.trim().toLowerCase();
+  return L.map((x,i)=>({x,i})).filter(({x})=>(G.c==="all"||String(x[0])===String(G.c))&&(!q||(x[1]+" "+x[2]+" "+x[3]+" "+x[4].map(e=>e.join(" ")).join(" ")).toLowerCase().includes(q)));
+}
+function gramCard({x,i}){
+  const k=G.lang+i,open=G.open.has(k),zh=G.lang==="zh";
+  let h='<div class="gcard"><button class="grow" type="button" data-gt="'+k+'" aria-expanded="'+open+'"><div class="l"><div class="t" style="font-size:17px;line-height:22px">'+esc(x[1])+'</div><div class="d'+(zh?" zh":"")+'" style="font-size:15px">'+esc(x[2])+'</div></div><span class="gtag">'+(zh?"HSK "+x[0]:esc(x[0]))+'</span></button>';
+  if(open){
+    h+='<div class="gbody"><div style="font-size:16px;line-height:23px">'+esc(x[3])+'</div>'+
+      x[4].map(e=>zh?
+        '<div class="ex" style="flex-direction:row;gap:8px;align-items:flex-start"><div style="flex:1"><div class="zh" style="font-size:19px;line-height:27px;color:var(--text)">'+esc(e[0])+'</div><div class="e" style="font-size:14px">'+esc(e[1])+'</div><div class="e">'+esc(e[2])+'</div></div><button class="ib" type="button" data-say="'+esc(e[0])+'" data-lang="zh-CN" aria-label="Đọc to">'+ICON.spk+'</button></div>':
+        '<div class="ex" style="flex-direction:row;gap:8px;align-items:flex-start"><div style="flex:1"><div style="font-size:17px;line-height:24px">'+esc(e[0])+'</div><div class="e">'+esc(e[1])+'</div></div><button class="ib" type="button" data-say="'+esc(e[0])+'" data-lang="en-US" aria-label="Đọc to">'+ICON.spk+'</button></div>').join("")+'</div>';
+  }
+  return h+'</div>';
+}
+function gramList(){
+  const it=gramItems();
+  return '<div class="small" style="margin:4px 4px 8px">'+it.length+' điểm ngữ pháp</div>'+(it.length?it.map(gramCard).join(""):'<div class="card">Không có mục nào khớp.</div>');
+}
+function renderGram(){
+  const el=$("#page-gram");
+  if(!GR){el.innerHTML='<div class="load"><div class="spin"></div></div>';gramLoad();return}
+  const zh=G.lang==="zh",L=zh?GR.zh:GR.en;
+  const cats=zh?[1,2,3,4,5,6]:GEN_ORDER.filter(c=>L.some(x=>x[0]===c));
+  const cnt=c=>c==="all"?L.length:L.filter(x=>String(x[0])===String(c)).length;
+  el.innerHTML='<h1>Ngữ pháp</h1><div class="sub">'+(zh?"HSK 1–6 · "+GR.zh.length+" điểm":"TOEIC 990 · "+GR.en.length+" điểm")+'</div>'+
+    '<div class="chips" role="group" aria-label="Chọn môn">'+
+      '<button class="chip" type="button" data-gl="zh" aria-pressed="'+zh+'">中文<small>HSK 1–6</small></button><button class="chip" type="button" data-gl="en" aria-pressed="'+!zh+'">English<small>TOEIC 990</small></button></div>'+
+    '<div class="chips" role="group" aria-label="Lọc">'+'<button class="chip" type="button" data-gc="all" aria-pressed="'+(G.c==="all")+'">Tất cả<small>'+cnt("all")+'</small></button>'+
+      cats.map(c=>'<button class="chip" type="button" data-gc="'+esc(c)+'" aria-pressed="'+(String(G.c)===String(c))+'">'+(zh?"HSK "+c:esc(c))+'<small>'+cnt(c)+'</small></button>').join("")+'</div>'+
+    '<div class="searchbox" style="margin:4px 0 8px"><input id="gq" type="search" inputmode="search" placeholder="Tìm trong ngữ pháp…" aria-label="Tìm trong ngữ pháp" value="'+esc(G.q)+'" style="width:100%;min-height:44px;border-radius:12px;background:var(--fill);padding:0 14px;font-size:16px;color:var(--text)"></div>'+
+    '<div id="glist">'+gramList()+'</div>'+
+    '<div class="credit">Nội dung ngữ pháp do Claude biên soạn theo đề cương HSK và các chủ điểm thi TOEIC; chưa phải bản chính thức của đơn vị ra đề. Nên đối chiếu thêm với giáo trình khi ôn thi.</div>';
+}
 /* ---------- daily reminder ---------- */
 let notif=Object.assign({on:false,time:"08:00",last:""},store.get("tudien.notif",{}));
 let bannerOn=false;
@@ -550,8 +595,9 @@ function setTab(t){
   $("#page-search").style.display=t==="search"?"flex":"none";
   $("#page-saved").style.display=t==="saved"?"block":"none";
   $("#page-hsk").style.display=t==="hsk"?"block":"none";
+  $("#page-gram").style.display=t==="gram"?"block":"none";$("#tab-gram").setAttribute("aria-pressed",t==="gram");
   $("#tab-search").setAttribute("aria-pressed",t==="search");$("#tab-saved").setAttribute("aria-pressed",t==="saved");$("#tab-hsk").setAttribute("aria-pressed",t==="hsk");
-  if(t==="saved")renderSaved();else if(t==="hsk")renderHsk();else render();
+  if(t==="saved")renderSaved();else if(t==="hsk")renderHsk();else if(t==="gram")renderGram();else render();
 }
 
 /* ---------- add word ---------- */
@@ -588,9 +634,14 @@ $("#btn-add").addEventListener("click",()=>openAdd(""));
 $("#tab-search").addEventListener("click",()=>setTab("search"));
 $("#tab-saved").addEventListener("click",()=>setTab("saved"));
 $("#tab-hsk").addEventListener("click",()=>setTab("hsk"));
+$("#tab-gram").addEventListener("click",()=>setTab("gram"));
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="gq"){G.q=e.target.value;$("#glist").innerHTML=gramList()}});
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a,.bd");if(!t)return;
   if(t.dataset.replay){detailToken++;const tk=detailToken;WR.forEach(w=>{try{w.hideCharacter&&w.hideCharacter()}catch(e){}});playAll(tk);return}
+  if(t.dataset.gl){G.lang=t.dataset.gl;G.c="all";renderGram();return}
+  if(t.dataset.gc){G.c=t.dataset.gc;renderGram();return}
+  if(t.dataset.gt){const k=t.dataset.gt;G.open.has(k)?G.open.delete(k):G.open.add(k);const y=$("#page-gram").scrollTop;$("#glist").innerHTML=gramList();$("#page-gram").scrollTop=y;return}
   if(t.dataset.push==="on")return pushEnable();
   if(t.dataset.push==="off")return pushDisable();
   if(t.dataset.push==="copy"){(async()=>{try{await navigator.clipboard.writeText(P.sub);P.msg="Đã sao chép mã thiết bị. Dán vào GitHub ở bước 2."}catch(e){P.msg="Không sao chép tự động được. Nhấn giữ vào ô mã bên dưới để chép."}const y=$("#page-hsk").scrollTop;renderHsk();$("#page-hsk").scrollTop=y})();return}
