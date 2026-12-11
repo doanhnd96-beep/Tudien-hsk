@@ -1,6 +1,6 @@
-const V="tudien-v5";
+const V="tudien-v6";
 const SHELL=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json"];
+const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json","data/strokes/idx.json","lib/hanzi-writer.min.js"];
 self.addEventListener("install",e=>{
   e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL);for(const u of DATA){try{await c.add(u)}catch(_){}}self.skipWaiting()})());
 });
@@ -10,7 +10,9 @@ self.addEventListener("activate",e=>{
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
   e.respondWith((async()=>{
-    const c=await caches.open(V),hit=await c.match(e.request,{ignoreSearch:true});
+    const c=await caches.open(V),u=new URL(e.request.url),shell=e.request.mode==="navigate"||/\/(index\.html)?$/.test(u.pathname)||/sw\.js$/.test(u.pathname);
+    if(shell){try{const r=await fetch(e.request,{cache:"no-cache"});if(r.ok){c.put(e.request,r.clone());return r}}catch(_){}}
+    const hit=await c.match(e.request,{ignoreSearch:true});
     if(hit)return hit;
     try{const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}
     catch(_){return (await c.match("index.html"))||Response.error()}
