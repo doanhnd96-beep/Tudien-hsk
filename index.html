@@ -331,7 +331,8 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-function credit(){return '<div class="credit">Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
+const APPV=12;
+function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
 function illusCard(key){
@@ -729,6 +730,7 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="gq"){G.q=e.tar
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a,.bd");if(!t)return;
   if(t.dataset.replay){detailToken++;const tk=detailToken;WR.forEach(w=>{try{w.hideCharacter&&w.hideCharacter()}catch(e){}});playAll(tk);return}
+  if(t.dataset.upd){(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()})();return}
   if(t.dataset.tqs!=null){const m=t.dataset.tqs;TQ.m=m;TQ.i=0;TQ.sel=null;TQ.score=0;if(m&&TQB){TQ.list=m==="p5"?TQB.p5.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,20).map(x=>x[1]):TQB.p6}renderToeic();$("#page-toeic").scrollTop=0;return}
   if(t.dataset.tqa!=null&&TQ.sel==null){const k=+t.dataset.tqa,q=TQ.list[TQ.i];TQ.sel=k;if(k===q[3])TQ.score++;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
   if(t.dataset.tqn){TQ.i++;TQ.sel=null;if(TQ.i>=TQ.list.length){const b=tqBest();if((b[TQ.m]||0)<TQ.score){b[TQ.m]=TQ.score;store.set("tudien.tquiz",b)}}renderToeic();$("#page-toeic").scrollTop=0;return}
