@@ -137,11 +137,13 @@ button.l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:1
     <div class="scroll" id="results"></div>
   </div>
   <div id="page-hsk" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
+  <div id="page-toeic" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
   <div id="page-gram" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
   <div id="page-saved" class="scroll" style="display:none;padding-top:calc(env(safe-area-inset-top) + 12px)"></div>
   <nav class="tabbar" aria-label="Điều hướng">
     <button type="button" id="tab-search" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Tra cứu</button>
     <button type="button" id="tab-hsk" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>HSK</button>
+    <button type="button" id="tab-toeic" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>TOEIC</button>
     <button type="button" id="tab-gram" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Ngữ pháp</button>
     <button type="button" id="tab-saved" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 14.9,8.9 21.8,9.6 16.6,14.3 18.1,21.2 12,17.6 5.9,21.2 7.4,14.3 2.2,9.6 9.1,8.9"/></svg>Đã lưu</button>
   </nav>
@@ -453,6 +455,32 @@ function renderHsk(){
   el.innerHTML=html+'<div class="credit">Danh sách HSK 3.0 từ dự án complete-hsk-vocabulary (MIT); nghĩa từ CC-CEDICT (CC BY-SA 4.0).</div>';
 }
 
+/* ---------- TOEIC ---------- */
+let TW=null,TP=null,tlearned=new Set(store.get("tudien.tlearned",[]));const T={tp:-1,day:0,more:0};
+function toeicLoad(){return TP||(TP=fetch("data/toeic.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TW=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TP=null;$("#page-toeic").innerHTML='<h1>TOEIC</h1><div class="card">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</div>'}))}
+function toeicRow(w){
+  const ok=tlearned.has(w[1]);
+  return '<div class="row" style="padding-right:4px;gap:4px;align-items:flex-start"><div class="l" style="padding:6px 0"><div class="t" style="font-size:20px;line-height:26px">'+esc(w[1])+' <span style="font-size:14px;color:var(--sub);font-weight:500">'+esc(w[2])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(w[3])+'</div><div class="d" style="font-style:italic">'+esc(w[4])+'</div></div>'+
+    '<button class="ib" type="button" data-say="'+esc(w[1]+". "+w[4])+'" data-lang="en-US" aria-label="Đọc to">'+ICON.spk+'</button>'+
+    '<button class="chk" type="button" data-tlearn="'+esc(w[1])+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(w[1])+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
+}
+function renderToeic(){
+  const el=$("#page-toeic");
+  if(!TW){el.innerHTML='<div class="load"><div class="spin"></div></div>';toeicLoad();return}
+  const W=TW.words,tp=TW.topics,cnt=i=>W.filter(w=>w[0]===i&&tlearned.has(w[1])).length,tot=i=>W.filter(w=>w[0]===i).length;
+  let html='<h1>TOEIC</h1><div class="sub">Từ vựng TOEIC · '+tp.length+' chủ đề · '+W.length+' từ</div><div class="chips" role="group" aria-label="Chọn chủ đề">'+
+    '<button class="chip" type="button" data-tp="-1" aria-pressed="'+(T.tp===-1)+'">Hôm nay<small>'+PER_DAY+' từ</small></button>'+
+    tp.map((n,i)=>'<button class="chip" type="button" data-tp="'+i+'" aria-pressed="'+(T.tp===i)+'">'+esc(n)+'<small>'+cnt(i)+'/'+tot(i)+'</small></button>').join("")+'</div>';
+  if(T.tp===-1){
+    const day=Math.max(0,todayIdx()+T.day),words=W.slice(day*PER_DAY,day*PER_DAY+PER_DAY),done=words.filter(w=>tlearned.has(w[1])).length;
+    html+='<div class="card" style="margin-top:8px"><div style="display:flex;align-items:center;justify-content:space-between"><button class="ib" type="button" data-tday="-1" aria-label="Ngày trước"'+(day===0?' disabled style="opacity:.3"':'')+'>'+ICON.back+'</button><div style="text-align:center"><div style="font-size:17px;font-weight:700">Ngày '+(day+1)+(T.day===0?" · hôm nay":"")+'</div><div class="small">'+done+'/'+words.length+' đã thuộc</div></div><button class="ib" type="button" data-tday="1" aria-label="Ngày sau" style="transform:scaleX(-1)">'+ICON.back+'</button></div><div class="bar2"><i style="width:'+(words.length?Math.round(done*100/words.length):0)+'%"></i></div></div>'+
+      (words.length?'<div class="list">'+words.map(toeicRow).join("")+'</div>':'<div class="list"><div class="note">Bạn đã học hết danh sách. Chọn một chủ đề để ôn lại.</div></div>');
+  }else{
+    const list=W.filter(w=>w[0]===T.tp),n=40+T.more;
+    html+='<div class="card" style="margin-top:8px"><div style="font-size:17px;font-weight:700">'+esc(tp[T.tp])+'</div><div class="small">'+cnt(T.tp)+' / '+list.length+' từ đã thuộc</div><div class="bar2"><i style="width:'+Math.round(cnt(T.tp)*100/list.length)+'%"></i></div></div><div class="list">'+list.slice(0,n).map(toeicRow).join("")+'</div>'+(list.length>n?'<button class="more" type="button" data-tmore="1">Hiện thêm (còn '+(list.length-n)+')</button>':"");
+  }
+  el.innerHTML=html+'<div class="credit">Danh sách từ vựng TOEIC do Claude tuyển chọn theo các chủ đề thường gặp trong đề thi; nghĩa tiếng Việt và câu ví dụ cần được đối chiếu thêm với giáo trình.</div>';
+}
 /* ---------- Ngữ pháp ---------- */
 let GR=null,GP=null;const G={lang:"zh",c:"all",q:"",open:new Set()};
 const GEN_ORDER=["Từ loại","Thì","Thể","Động từ","Điều kiện","Mệnh đề","Liên từ","Giới từ","So sánh","Trạng từ","Câu","Từ vựng","Chiến lược"];
@@ -595,9 +623,9 @@ function setTab(t){
   $("#page-search").style.display=t==="search"?"flex":"none";
   $("#page-saved").style.display=t==="saved"?"block":"none";
   $("#page-hsk").style.display=t==="hsk"?"block":"none";
-  $("#page-gram").style.display=t==="gram"?"block":"none";$("#tab-gram").setAttribute("aria-pressed",t==="gram");
+  $("#page-gram").style.display=t==="gram"?"block":"none";$("#page-toeic").style.display=t==="toeic"?"block":"none";$("#tab-toeic").setAttribute("aria-pressed",t==="toeic");$("#tab-gram").setAttribute("aria-pressed",t==="gram");
   $("#tab-search").setAttribute("aria-pressed",t==="search");$("#tab-saved").setAttribute("aria-pressed",t==="saved");$("#tab-hsk").setAttribute("aria-pressed",t==="hsk");
-  if(t==="saved")renderSaved();else if(t==="hsk")renderHsk();else if(t==="gram")renderGram();else render();
+  if(t==="saved")renderSaved();else if(t==="hsk")renderHsk();else if(t==="gram")renderGram();else if(t==="toeic")renderToeic();else render();
 }
 
 /* ---------- add word ---------- */
@@ -635,10 +663,15 @@ $("#tab-search").addEventListener("click",()=>setTab("search"));
 $("#tab-saved").addEventListener("click",()=>setTab("saved"));
 $("#tab-hsk").addEventListener("click",()=>setTab("hsk"));
 $("#tab-gram").addEventListener("click",()=>setTab("gram"));
+$("#tab-toeic").addEventListener("click",()=>setTab("toeic"));
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="gq"){G.q=e.target.value;$("#glist").innerHTML=gramList()}});
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a,.bd");if(!t)return;
   if(t.dataset.replay){detailToken++;const tk=detailToken;WR.forEach(w=>{try{w.hideCharacter&&w.hideCharacter()}catch(e){}});playAll(tk);return}
+  if(t.dataset.tp){T.tp=+t.dataset.tp;T.more=0;T.day=0;renderToeic();return}
+  if(t.dataset.tday){T.day+=+t.dataset.tday;renderToeic();return}
+  if(t.dataset.tmore){T.more+=40;const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
+  if(t.dataset.tlearn){const s=t.dataset.tlearn;tlearned.has(s)?tlearned.delete(s):tlearned.add(s);store.set("tudien.tlearned",[...tlearned]);const y=$("#page-toeic").scrollTop;renderToeic();$("#page-toeic").scrollTop=y;return}
   if(t.dataset.gl){G.lang=t.dataset.gl;G.c="all";renderGram();return}
   if(t.dataset.gc){G.c=t.dataset.gc;renderGram();return}
   if(t.dataset.gt){const k=t.dataset.gt;G.open.has(k)?G.open.delete(k):G.open.add(k);const y=$("#page-gram").scrollTop;$("#glist").innerHTML=gramList();$("#page-gram").scrollTop=y;return}

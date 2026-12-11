@@ -1,6 +1,6 @@
-const V="tudien-v7";
+const V="tudien-v8";
 const SHELL=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json","data/grammar.json","data/strokes/idx.json","lib/hanzi-writer.min.js"];
+const DATA=["data/vi.json","data/zh.json","data/phrases.json","data/hsk.json","data/hv.json","data/emoji.json","data/grammar.json","data/toeic.json","data/strokes/idx.json","lib/hanzi-writer.min.js"];
 self.addEventListener("install",e=>{
   e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(SHELL);for(const u of DATA){try{await c.add(u)}catch(_){}}self.skipWaiting()})());
 });
