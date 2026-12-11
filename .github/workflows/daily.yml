@@ -1,0 +1,24 @@
+name: Gửi từ HSK mỗi ngày
+
+on:
+  schedule:
+    - cron: "7 1 * * *"   # 01:07 UTC = 08:07 giờ Việt Nam (GitHub có thể trễ vài phút)
+  workflow_dispatch:       # bấm "Run workflow" để gửi thử ngay
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --omit=dev
+      - run: node scripts/send.js
+        env:
+          VAPID_PUBLIC_KEY: BMlRZxhJY14rHcPreGwamduRZdPImoKb-QL_hv7bFP5VN2m08fyNTH9kJ2pbDdEgvKyisyBnrNODAAzEt4bIJPs
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}

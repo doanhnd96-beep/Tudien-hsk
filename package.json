@@ -1,0 +1,8 @@
+{
+  "name": "tudien-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Từ điển Việt Anh Trung và thông báo HSK hằng ngày",
+  "scripts": { "send": "node scripts/send.js" },
+  "dependencies": { "web-push": "3.6.7" }
+}
