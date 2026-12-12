@@ -149,6 +149,7 @@ button.l{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:1
 :root[data-theme="dark"] .step .sn{color:#00203f}
 .wk .wd{flex:none;width:64px;font-weight:700}
 .rem{font-size:20px;margin-right:6px}
+.wph{flex:none;width:0;height:44px;margin-left:0;border-radius:10px;overflow:hidden;display:block}.wph.on{width:44px;margin-left:6px}.wph img{width:44px;height:44px;object-fit:cover;display:block}.wph.tph{float:right;margin:2px 0 0 8px;height:56px}.wph.tph.on{width:56px}.wph.tph img{width:56px;height:56px}
 button.sp{width:40px;height:40px;flex:none}
 
 .hero.sm{padding:14px 16px;margin-bottom:12px}
@@ -326,18 +327,22 @@ const emZh=e=>emOf(e.d.split("/")[0],e.s);
 const emViKey=e=>{for(const g of e.g.slice(0,2)){const k=emKey(g[1][0]);if(k)return k}return ""};
 const emVi=e=>EM[emViKey(e)]||"";
 const emHsk=h=>emOf(h.m.split(";")[0],h.s);
-const emSpan=(x,n)=>x?'<span aria-hidden="true" style="font-size:'+(n||22)+'px;line-height:1;flex:none">'+x+'</span>':"";
+const emSpan=(x,n,key)=>x?(key&&!key.startsWith("to ")&&!CONCEPT().has(key)?'<span class="wph" data-wk="'+esc(key)+'"></span>':"")+'<span aria-hidden="true" style="font-size:'+(n||22)+'px;line-height:1;flex:none">'+x+'</span>':"";
+/* ảnh thật (Wikipedia) tải lười khi hàng hiện ra; chỉ có khi có mạng */
+const PHIO=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;PHIO.unobserve(en.target);const el=en.target,k=el.dataset.wk;wikiThumb(k).then(u=>{if(!u)return;const im=new Image();im.alt="";im.referrerPolicy="no-referrer";im.onload=()=>{el.appendChild(im);el.classList.add("on")};im.src=u})}},{rootMargin:"200px"}):null;
+function phScan(){if(!PHIO)return;document.querySelectorAll(".wph:not([data-o])").forEach(e=>{e.dataset.o=1;PHIO.observe(e)})}
+if(typeof MutationObserver!=="undefined")new MutationObserver(()=>{clearTimeout(phScan.t);phScan.t=setTimeout(phScan,80)}).observe(document.documentElement,{childList:true,subtree:true});
 
 /* ---------- rendering ---------- */
 const firstGloss=e=>{const g=e.g[0]&&e.g[0][1][0]||"";return g};
 function viRow(e){
   const z=e.z[0];
-  return '<button class="row" type="button" data-k="v" data-w="'+esc(e.w)+'"><div class="l"><div class="t">'+esc(e.w)+'</div><div class="d">'+esc(firstGloss(e))+'</div></div>'+emSpan(emVi(e))+
+  return '<button class="row" type="button" data-k="v" data-w="'+esc(e.w)+'"><div class="l"><div class="t">'+esc(e.w)+'</div><div class="d">'+esc(firstGloss(e))+'</div></div>'+emSpan(emVi(e),22,emViKey(e))+
     (z?'<div class="r"><div class="z zh">'+esc(z[0])+'</div><div class="p">'+esc(z[1])+'</div></div>':'')+ICON.chev+'</button>';
 }
 function zhRow(e){
   const vs=(viByZh.get(e.s)||[]).slice(0,2).map(x=>x.w).join(", ");
-  return '<button class="row" type="button" data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"><div class="l"><div class="t zh" style="font-size:22px;line-height:28px">'+esc(e.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(e.p)+'</span></div><div class="d">'+esc(e.d.split("/").slice(0,3).join("; "))+'</div>'+(()=>{const h=hanViet(e.s,e.t,e.p);return h?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(h)+'</div>':""})()+'</div>'+emSpan(emZh(e))+
+  return '<button class="row" type="button" data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"><div class="l"><div class="t zh" style="font-size:22px;line-height:28px">'+esc(e.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(e.p)+'</span></div><div class="d">'+esc(e.d.split("/").slice(0,3).join("; "))+'</div>'+(()=>{const h=hanViet(e.s,e.t,e.p);return h?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(h)+'</div>':""})()+'</div>'+emSpan(emZh(e),22,emKey(e.d.split("/")[0],e.s))+
     (vs?'<div class="r"><div class="p" style="font-size:13px">'+esc(vs)+'</div></div>':'')+ICON.chev+'</button>';
 }
 /* ---------- phân tích cụm từ nhiều chữ ---------- */
@@ -441,7 +446,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=18;
+const APPV=19;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
@@ -544,7 +549,7 @@ function hskRow(h){
   const vs=h.v,ok=learned.has(h.s),hv=hvOf(h.s);
   const open=zhBySimp.has(h.s);
   const body='<div class="t zh" style="font-size:24px;line-height:30px">'+esc(h.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(h.p)+'</span></div><div class="d">'+esc(vs?vs+" · "+h.m:h.m)+'</div>'+(hv?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(hv)+'</div>':"");
-  return '<div class="row" style="padding-right:4px;gap:4px">'+(open?'<button class="l" type="button" data-k="z" data-s="'+esc(h.s)+'" data-p="">'+body+'</button>':'<div class="l" style="padding:10px 0">'+body+'</div>')+emSpan(emHsk(h))+
+  return '<div class="row" style="padding-right:4px;gap:4px">'+(open?'<button class="l" type="button" data-k="z" data-s="'+esc(h.s)+'" data-p="">'+body+'</button>':'<div class="l" style="padding:10px 0">'+body+'</div>')+emSpan(emHsk(h),22,emKey(h.m.split(";")[0],h.s))+
    '<button class="chk" type="button" data-learn="'+esc(h.s)+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(h.s)+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
 }
 function renderHsk(){
@@ -662,6 +667,8 @@ let TW=null,TP=null,tlearned=new Set(store.get("tudien.tlearned",[]));
 const T={tp:-1,day:0,more:0,v:"",gs:"pos",sq:"",sl:"",sn:60,nq:"",open:new Set()};
 let TG=null,TGP=null,TS=null,TSP=null;
 const tgLoad=()=>TGP||(TGP=fetch("data/toeic_guide.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TG=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TGP=null}));
+let TE={};fetch("data/toeic_em.json").then(r=>r.json()).then(j=>{TE=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{});
+const TPH=new Set("projector photocopier brochure catalog coupon package parcel warehouse luggage baggage passport ferry runway suite hotel resort museum library theater pharmacy clinic apartment laptop helmet battery crane generator sensor goggles fabric garment cart barcode pallet cargo subway wheelchair cruise jet billboard calendar cabinet receipt invoice ticket menu dessert chef waiter banquet gallery furniture hose circuit boutique shuttle ferry airline dock".split(" "));
 const tsLoad=()=>TSP||(TSP=fetch("data/toeic_syn.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TS=j;if(S.tab==="toeic")renderToeic()}).catch(()=>{TSP=null}));
 const PCOL=["#0a84ff","#30b0c7","#34c759","#d9a400","#ff9500","#ff453a","#bf5af2"];
 const spk=(t,l)=>'<button class="ib sp" type="button" data-say="'+esc(t)+'" data-lang="'+(l||"en-US")+'" aria-label="Đọc to">'+ICON.spk+'</button>';
@@ -760,8 +767,8 @@ function renderToeic(){
   el.innerHTML=h+(V==="vocab"||!V?'<div class="credit">Từ vựng, cụm từ và ghi chú được tổng hợp từ sổ tay học của bạn và danh sách do Claude tuyển chọn. Câu hỏi luyện đề là đề mô phỏng, không phải đề thi chính thức.</div>':'');
 }
 function toeicRow(w){
-  const ok=tlearned.has(w[1]),em=emOf(w[1]);
-  return '<div class="row" style="padding-right:4px;gap:4px;align-items:flex-start"><div class="l" style="padding:6px 0"><div class="t" style="font-size:20px;line-height:26px">'+(em?'<span class="rem">'+em+'</span>':'')+esc(w[1])+' <span style="font-size:14px;color:var(--sub);font-weight:500">'+esc(w[2])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(w[3])+'</div><div class="d" style="font-style:italic">'+esc(w[4])+'</div></div>'+
+  const ok=tlearned.has(w[1]),lw=w[1].toLowerCase(),em=TE[lw]||emOf(w[1]);
+  return '<div class="row" style="padding-right:4px;gap:4px;align-items:flex-start"><div class="l" style="padding:6px 0"><div class="t" style="font-size:20px;line-height:26px">'+(em?'<span class="rem">'+em+'</span>':'')+(TPH.has(lw)?'<span class="wph tph" data-wk="'+esc(lw)+'"></span>':'')+esc(w[1])+' <span style="font-size:14px;color:var(--sub);font-weight:500">'+esc(w[2])+'</span></div><div class="d" style="font-size:16px;color:var(--text)">'+esc(w[3])+'</div><div class="d" style="font-style:italic">'+esc(w[4])+'</div></div>'+
     '<button class="ib" type="button" data-say="'+esc(w[1]+". "+w[4])+'" data-lang="en-US" aria-label="Đọc to">'+ICON.spk+'</button>'+
     '<button class="chk" type="button" data-tlearn="'+esc(w[1])+'" aria-pressed="'+ok+'" aria-label="'+(ok?"Bỏ đánh dấu đã thuộc":"Đánh dấu đã thuộc")+': '+esc(w[1])+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="'+(ok?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5" stroke="'+(ok?"#fff":"currentColor")+'"/></svg></button></div>';
 }
