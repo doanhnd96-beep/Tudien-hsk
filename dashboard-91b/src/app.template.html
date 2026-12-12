@@ -191,7 +191,7 @@ const HINT={
 };
 const R={apn:/^\d{3}-\d{4,5}$/,qpn:/^\d{2}[A-Z0-9]{9}$/,proj:/^J\d{3}\([A-Z0-9]{3,5}\)$/,stage:/^[A-Z0-9]{3,5} [A-Za-z0-9]+$/,batch:/^\d[A-Z0-9]{3,5}$/,wo:/^\d{9}$/,po:/^\d{10}$/,ppid:/^[A-Z0-9]{8,30}$/,line:/^[A-Z]\d{2}$/,week:/^W([1-9]|[1-4]\d|5[0-3])$/,sn:/^[A-Z0-9-]+$/,prog:/^[A-Z0-9]{3,5}$/,fxid:/^[A-Za-z0-9._-]+$/,dt14:/^\d{14}$/,two:/^\d{2}$/};
 const pc=(k,l,rk,o)=>C(k,l,"text",{pat:R[rk],hint:HINT[rk],...o});
-const STAGES=["PRB","OVB","PVT","Drop1","P1","MP"];
+const STAGES=["PRB","OVB","PVT","Drop1","P1","RAM","MP"];
 const TEAMS=["TFT","DHA","EPA","Housing","Robot","R&E"];
 const LINES=["Cell","HSG","DHA","2in1","FPA","PM"];
 const MTEAM=["PM","Cell/HSG","DHA","FPA","Material"];
