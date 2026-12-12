@@ -89,6 +89,25 @@ ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-si
 .load{display:flex;flex-direction:column;align-items:center;gap:12px;padding:64px 24px;color:var(--sub);text-align:center}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- giao diện máy tính (màn hình rộng) ---------- */
+@media (min-width:900px){
+  #app{max-width:1320px;box-shadow:0 0 0 1px var(--line)}
+  .scroll{padding:0 32px 32px}
+  .top{padding-left:32px;padding-right:32px}
+  .list:has(>.row){display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .list:has(>.row)>.row{border-right:1px solid var(--line)}
+  .list:has(>.row)>.row:nth-child(2n){border-right:0}
+  .list:has(>.row)>.row:last-child{border-bottom:1px solid var(--line)}
+  .list:has(>.row)>.row:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--line)}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .hero{padding:26px 28px 22px}
+  .tabbar{justify-content:center}.tabbar button{max-width:200px}
+  .sheet{align-items:center;justify-content:center}
+  .sheet .pn{flex:none;width:min(820px,92%);height:90%;margin-top:0;border-radius:20px;transform:translateY(24px) scale(.98);opacity:0;transition:transform .25s,opacity .25s;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .sheet.open .pn{transform:none;opacity:1}
+}
+@media (min-width:1500px){#app{max-width:1500px}.list:has(>.row){grid-template-columns:1fr 1fr 1fr}.list:has(>.row)>.row:nth-child(2n){border-right:1px solid var(--line)}.list:has(>.row)>.row:nth-child(3n){border-right:0}.tiles{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){.sheet .pn,.sheet .bd{transition:none}.spin{animation-duration:3s}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -446,7 +465,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=19;
+const APPV=20;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
