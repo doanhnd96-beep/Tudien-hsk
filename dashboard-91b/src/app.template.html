@@ -51,6 +51,19 @@ td.num{text-align:right}td.ck{text-align:center;cursor:pointer;color:#16a05a;fon
 .borrow{display:flex;gap:10px;flex-wrap:wrap}.borrow .card{padding:10px 16px;min-width:120px}.borrow b{font-size:24px;display:block}.borrow span{color:var(--mut);font-size:12px}
 .drop{border:2px dashed #c3cde3;border-radius:12px;padding:26px;text-align:center;color:var(--mut);background:#fff;margin-bottom:14px}.drop select{padding:6px;margin-right:6px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
+th.act,td.act{position:sticky;right:0;background:#fff;box-shadow:-8px 0 8px -8px rgba(20,30,60,.18);padding:4px 8px;white-space:nowrap}th.act{background:#f6f8fc;z-index:2}tr.sel td.act{background:#eef4ff}
+.ib{border:1px solid transparent;background:transparent;border-radius:7px;padding:4px 7px;cursor:pointer;font-size:14px;line-height:1}.ib:hover{background:#eef2fb;border-color:var(--line)}.ib.d:hover{background:#fdeeec;border-color:#f0c9c4}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b2333;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:90;display:flex;gap:16px;align-items:center;max-width:90vw}
+.toast button{background:transparent;border:0;color:#7fb2ff;font-weight:600;cursor:pointer}.toast.err{background:#9c2a22}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 16px;padding-top:14px}
+.fld label{display:block;font-weight:600;font-size:12.5px;margin-bottom:4px}.fld label i{color:#d23c3c;font-style:normal}
+.fld input,.fld select,.fld textarea{width:100%;padding:8px 10px;border:1px solid #cfd6e4;border-radius:8px;background:#fff;font:inherit}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid #bcd3ff;border-color:var(--pri)}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#e5867d;background:#fff7f6}
+.fld small{display:block;margin-top:3px;font-size:11.5px;color:var(--mut);min-height:15px}.fld.bad small{color:#b3261e}
+.fld .calc{padding:8px 10px;background:#f3f5fa;border-radius:8px;min-height:36px}
+.fld.ckf label{display:flex;gap:8px;align-items:center;font-weight:500;padding:8px 10px;border:1px solid #cfd6e4;border-radius:8px;cursor:pointer}
+.mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.mf .hint{margin-right:auto;color:var(--mut);font-size:12px}
 td.bad{background:#fff0ee!important;box-shadow:inset 0 0 0 1.5px #e5867d}td.bad select{background:#fff0ee}
 td select{border:1px solid var(--line);border-radius:6px;padding:3px 4px;background:#fff;max-width:150px}
 th .rq{color:#d23c3c;margin-left:2px}
@@ -115,8 +128,14 @@ d_lesson:["Lesson record, Big issue, FA. Nhập tay hoặc dán từ Excel.","Le
 d_sop:["Lưu SOP thao tác, bảo dưỡng, FBU, quy trình báo phế, mẫu biểu, PPT lesson. Tải lên bằng Excel, PPT, Word hoặc ảnh.","保存操作、保养、FBU SOP、报废流程、表单、经验教训 PPT。可上传 Excel、PPT、Word 或图片。","Store operation, maintenance and FBU SOPs, scrap procedure, forms and lesson PPTs. Upload Excel, PPT, Word or images."],
 copy:["⧉ Sao chép bảng","⧉ 复制表格","⧉ Copy table"],copied:["Đã sao chép bảng vào clipboard","表格已复制到剪贴板","Table copied to clipboard"],
 imp:["⬆ Nhập Excel","⬆ 导入 Excel","⬆ Import Excel"],exp:["⬇ Xuất Excel","⬇ 导出 Excel","⬇ Export Excel"],add:["+ Thêm dòng","+ 新增行","+ Add row"],
+edit:["Sửa","编辑","Edit"],dup:["Nhân bản","复制行","Duplicate"],cancel:["Hủy","取消","Cancel"],ok:["Đồng ý","确定","OK"],undo:["Hoàn tác","撤销","Undo"],
+f_add:["Thêm dòng mới – %p","新增行 – %p","Add new row – %p"],f_edit:["Sửa dòng – %p","编辑行 – %p","Edit row – %p"],f_save:["Lưu","保存","Save"],f_saveadd:["Lưu & thêm tiếp","保存并继续新增","Save & add another"],
+f_hint:["Tab: sang ô kế · Ctrl+Enter: lưu · Esc: đóng","Tab：下一格 · Ctrl+Enter：保存 · Esc：关闭","Tab: next field · Ctrl+Enter: save · Esc: close"],
+f_fix:["Còn %n ô chưa hợp lệ – vui lòng kiểm tra các ô màu đỏ.","还有 %n 个字段无效，请检查红色字段。","%n field(s) still invalid – please check the red fields."],
+f_saved:["Đã lưu","已保存","Saved"],f_ck:["Đạt (✓)","合格 (✓)","Passed (✓)"],f_calc:["Tự tính","自动计算","Auto-calculated"],f_keep:["Giữ lại giá trị chung, chỉ xóa các ô không được trùng","保留公共值，仅清除不可重复的字段","Common values are kept; only unique fields are cleared"],
+delone:["Xóa dòng này?","删除这一行？","Delete this row?"],deleted:["Đã xóa %n dòng","已删除 %n 行","Deleted %n row(s)"],
 rules:["📋 Quy tắc nhập liệu","📋 录入规则","📋 Entry rules"],
-delsel:["🗑 Xóa mục đã chọn","🗑 删除所选","🗑 Delete selected"],delq:["Xóa %n dòng đã chọn?","删除所选的 %n 行？","Delete %n selected row(s)?"],selcnt:["Đã chọn %n","已选 %n","%n selected"],
+delsel:["🗑 Xóa mục đã chọn","🗑 删除所选","🗑 Delete selected"],delq:["Xóa %n dòng đã chọn? Bạn có thể hoàn tác ngay sau đó.","删除所选的 %n 行？删除后可立即撤销。","Delete %n selected row(s)? You can undo right after."],selcnt:["Đã chọn %n","已选 %n","%n selected"],
 search:["Tìm trong bảng...","在表中搜索…","Search in table..."],filter:["Lọc theo cột...","按列筛选…","Filter by column..."],rows:["%n dòng","%n 行","%n rows"],
 nerr:["%n ô sai quy tắc","%n 个单元格不符合规则","%n invalid cell(s)"],showall:["Hiện tất cả dòng","显示全部行","Show all rows"],
 prev:["‹ Trước","‹ 上一页","‹ Prev"],next:["Sau ›","下一页 ›","Next ›"],page:["Trang %a / %b","第 %a / %b 页","Page %a / %b"],
@@ -217,8 +236,8 @@ const SCHEMA={
   rows:[["W47","TFT","129","Đổi model",""]]},
  lesson:{cols:[DATE("Date",["Ngày","日期","Date"],{req:1}),C("Type",["Loại","类别","Type"],"text",{enum:["Lesson","Big issue","FA"],req:1}),C("Title",["Tiêu đề","标题","Title"],"text",{req:1}),C("Owner",["Người phụ trách","负责人","Owner"],"text",{req:1}),C("Status",["Trạng thái","状态","Status"],"text",{enum:["Open","Pending","Closed"],req:1}),C("Details",["Chi tiết","详情","Details"])],
   rows:[["2026-11-20","Lesson","Sai vị trí jig khi đổi model","Người A","Closed","Thêm bước kiểm tra vị trí trước khi chạy."]]},
- sop:{files:true,cols:[C("Name",["Tên file","文件名","File name"],"text",{req:1}),C("Type",["Loại","类型","Type"],"text",{enum:["SOP Thao tác","SOP Bảo dưỡng","SOP FBU","Báo phế","Biểu mẫu","PPT lesson"],req:1}),C("Size",["Dung lượng","大小","Size"],"num"),C("By",["Người tải","上传人","Uploaded by"]),DATE("Date",["Ngày","日期","Date"],{req:1}),C("X","","del")],
-  rows:[["SOP_xu_ly_va_bao_phe_vat_tu.pptx","Báo phế","1.8 MB","Mẫu","2026-12-01",""]]}
+ sop:{files:true,cols:[C("Name",["Tên file","文件名","File name"],"text",{req:1}),C("Type",["Loại","类型","Type"],"text",{enum:["SOP Thao tác","SOP Bảo dưỡng","SOP FBU","Báo phế","Biểu mẫu","PPT lesson"],req:1}),C("Size",["Dung lượng","大小","Size"],"num"),C("By",["Người tải","上传人","Uploaded by"]),DATE("Date",["Ngày","日期","Date"],{req:1})],
+  rows:[["SOP_xu_ly_va_bao_phe_vat_tu.pptx","Báo phế","1.8 MB","Mẫu","2026-12-01"]]}
 };
 SCHEMA.sop.cols[2]=C("Size",["Dung lượng","大小","Size"]);
 const KI={};for(const p in SCHEMA){KI[p]={};SCHEMA[p].cols.forEach((c,j)=>KI[p][c.k]=j)}
@@ -236,14 +255,14 @@ const PS=10;let cur="overview";
 
 /* ---- kiểm tra quy tắc ---- */
 function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00Z");return !isNaN(d)&&d.toISOString().slice(0,10)===v}
-function checkCell(p,col,v,r){
+function checkCell(p,col,v,r,self){
  if(["ck","calc","del"].includes(col.t))return"";v=String(v??"").trim();
  if(!v)return col.req?T("e_req"):"";
  if(col.enum&&!col.enum.includes(v))return T("e_enum",{v:col.enum.join(" / ")});
  if(col.date&&!validDate(v))return T("e_date");
  if(col.t==="num"){const n=Number(v.replace(/,/g,""));if(isNaN(n))return T("e_num");if(col.int&&!Number.isInteger(n))return T("e_int");if(col.min!=null&&n<col.min)return T("e_min",{n:col.min});if(col.max!=null&&n>col.max)return T("e_max",{n:col.max})}
  if(col.pat){const parts=col.multi?v.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean):[v];if(!parts.every(x=>col.pat.test(x)))return T("e_pat",{h:L(col.hint)})}
- if(col.uni){const j=KI[p][col.k];if(DB[p].filter(x=>String(x[j]??"").trim()===v).length>1)return T("e_uni")}
+ if(col.uni){const j=KI[p][col.k],same=DB[p].filter((x,i)=>i!==self&&String(x[j]??"").trim()===v).length;if(self===undefined?same>1:same>0)return T("e_uni")}
  return""}
 function rowErrs(p,i){const S=SCHEMA[p],r=DB[p][i],o={};
  S.cols.forEach((c,j)=>{const m=checkCell(p,c,r[j],r);if(m)o[j]=m});
@@ -263,6 +282,70 @@ function cell(p,col,v,r,i,j,err){
  const inner=col.t==="pill"&&v!==""?`<span class="pill ${pillCls(v)}">${esc(v)}</span>`:esc(v);
  return `<td class="${col.t==="num"?"num":""}${err?" bad":""}" ${err?`title="${esc(err)}"`:""} contenteditable="plaintext-only" data-e="${i},${j}" style="${col.multi?"white-space:pre-line":""}">${inner}</td>`}
 const cellText=(p,col,r,j)=>col.t==="calc"?col.fn(r,getter(p,r)):col.t==="del"?"":r[j]??"";
+
+/* ============ Hộp thoại xác nhận / thông báo (thay confirm, alert của trình duyệt) ============ */
+function ask(msg,o={}){return new Promise(res=>{const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div style="max-width:440px"><header><h4>${esc(o.title||"")}</h4></header><div class="bd" style="padding-top:14px">${msg}</div><div class="mf"><button class="btn" data-n>${T("cancel")}</button><button class="btn ${o.danger?"d":"p"}" data-y style="${o.danger?"background:#d23c3c;color:#fff;border-color:#d23c3c":""}">${esc(o.okText||T("ok"))}</button></div></div>`;
+ const done=v=>{document.removeEventListener("keydown",kd,true);m.remove();res(v)};
+ const kd=e=>{if(e.key==="Escape"){e.stopPropagation();done(false)}if(e.key==="Enter"){e.preventDefault();e.stopPropagation();done(true)}};
+ m.onclick=e=>{if(e.target===m||e.target.dataset.n!==undefined)done(false);if(e.target.dataset.y!==undefined)done(true)};
+ document.addEventListener("keydown",kd,true);document.body.appendChild(m);m.querySelector("[data-y]").focus()})}
+let toastTimer;
+function toast(msg,undo,kind){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast "+(kind||"");
+ d.innerHTML=`<span>${esc(msg)}</span>${undo?`<button>${T("undo")}</button>`:""}`;
+ if(undo)d.querySelector("button").onclick=()=>{undo();d.remove()};document.body.appendChild(d);clearTimeout(toastTimer);toastTimer=setTimeout(()=>d.remove(),undo?8000:3500)}
+async function delRows(idxs){const p=cur,n=idxs.length;let prev="";
+ if(n===1){const r=DB[p][idxs[0]];prev=`<div style="margin-top:8px;padding:8px 10px;background:#f4f6fa;border-radius:8px;color:#445;font-size:13px">${esc(r.filter(Boolean).slice(0,4).join(" · ").slice(0,120))}</div>`}
+ const ok=await ask((n>1?T("delq",{n}):T("delone")+" "+L(["Có thể hoàn tác ngay sau đó.","删除后可立即撤销。","You can undo right after."]))+prev,{danger:true,okText:T("del"),title:T("del")});
+ if(!ok)return;const snap=clone(DB[p]);DB[p]=DB[p].filter((_,i)=>!idxs.includes(i));st(p).sel.clear();saveDB();render();
+ toast(T("deleted",{n}),()=>{DB[p]=snap;saveDB();cur===p?render():renderNav()})}
+
+/* ============ Biểu mẫu thêm / sửa dòng ============ */
+function openForm(p,idx,dup){
+ const S=SCHEMA[p],editing=idx!=null&&!dup,today=new Date().toISOString().slice(0,10);
+ const base=r=>S.cols.map((c,j)=>{
+  if(r){return dup&&c.uni?"":(r[j]??"")}
+  if(c.date&&/^(Date|Requested date|Input Date)$/.test(c.k))return today;
+  if(c.uni&&c.t==="num"&&c.int)return String(DB[p].reduce((a,x)=>Math.max(a,+x[j]||0),0)+1);return""});
+ let vals=base(idx!=null?DB[p][idx]:null);
+ const fields=S.cols.map((c,j)=>[c,j]).filter(([c])=>c.t!=="del");
+ const m=document.createElement("div");m.className="modal";
+ const dl=(c,j)=>{const set=[...new Set(DB[p].map(r=>String(r[j]??"").trim()).filter(Boolean))].slice(0,40);return set.length?`<datalist id="dl${j}">${set.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`:""};
+ const fld=(c,j)=>{const v=vals[j]??"",id=`f${j}`,lab=`<label for="${id}">${esc(L(c.l))}${c.req?"<i> *</i>":""}</label>`;
+  if(c.t==="ck")return `<div class="fld ckf"><label><input type="checkbox" id="${id}" ${v==="✓"?"checked":""} style="width:auto"> ${esc(L(c.l))} – ${T("f_ck")}</label></div>`;
+  if(c.t==="calc")return `<div class="fld">${lab}<div class="calc" id="${id}"></div><small>${T("f_calc")}</small></div>`;
+  let inp;
+  if(c.enum)inp=`<select id="${id}"><option value=""></option>${c.enum.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else if(c.date)inp=`<input id="${id}" type="date" value="${esc(v)}">`;
+  else if(c.multi)inp=`<textarea id="${id}" rows="3">${esc(v)}</textarea>`;
+  else if(c.t==="num")inp=`<input id="${id}" type="number" step="${c.int?1:"any"}" ${c.min!=null?`min="${c.min}"`:""} ${c.max!=null?`max="${c.max}"`:""} value="${esc(v)}" inputmode="decimal">`;
+  else inp=`<input id="${id}" type="text" value="${esc(v)}" autocomplete="off" list="dl${j}">${dl(c,j)}`;
+  return `<div class="fld" data-j="${j}">${lab}${inp}<small data-h>${c.pat?esc(L(c.hint)):c.multi?T("r_multi"):""}</small></div>`};
+ m.innerHTML=`<div style="max-width:980px"><header><h4>${T(editing?"f_edit":"f_add",{p:T(p)})}</h4><button class="btn sm" data-x>${T("cancel")}</button></header>
+  <div class="bd"><div class="fg">${fields.map(([c,j])=>fld(c,j)).join("")}</div></div>
+  <div class="mf"><span class="hint">${T("f_hint")}</span>${editing?"":`<button class="btn" data-sa title="${esc(T("f_keep"))}">${T("f_saveadd")}</button>`}<button class="btn p" data-s>${T("f_save")}</button></div></div>`;
+ const q=id=>m.querySelector("#f"+id);
+ const read=()=>{const o=S.cols.map(()=>"");fields.forEach(([c,j])=>{const e=q(j);if(c.t==="ck")o[j]=e.checked?"✓":"";else if(c.t==="calc")o[j]="";else o[j]=(c.multi?e.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join("\n"):e.value.trim())});return o};
+ const validate=(show=true)=>{const v=read(),errs={},self=idx!=null&&!dup?idx:-1;
+  fields.forEach(([c,j])=>{if(c.t==="ck"||c.t==="calc")return;let msg=checkCell(p,c,v[j],v,self);if(msg)errs[j]=msg});
+  if(S.rr){const x=S.rr(getter(p,v));for(const k in x){const j=KI[p][k];if(!errs[j])errs[j]=L(x[k])}}
+  fields.forEach(([c,j])=>{if(c.t==="calc")q(j).textContent=c.fn(v,getter(p,v));const f=q(j).closest(".fld");if(!f||c.t==="ck"||c.t==="calc")return;
+   const touched=f.dataset.t==="1"||show===true&&f.dataset.all==="1";f.classList.toggle("bad",!!errs[j]&&touched);
+   const sm=f.querySelector("[data-h]");if(sm)sm.textContent=errs[j]&&touched?errs[j]:(c.pat?L(c.hint):c.multi?T("r_multi"):"")});
+  return{v,errs}};
+ m.addEventListener("input",e=>{const f=e.target.closest(".fld");if(f)f.dataset.t="1";validate()});m.addEventListener("change",e=>{const f=e.target.closest(".fld");if(f)f.dataset.t="1";validate()});
+ const save=again=>{m.querySelectorAll(".fld").forEach(f=>{f.dataset.t="1"});const{v,errs}=validate();const keys=Object.keys(errs);
+  if(keys.length){const first=q(keys[0]);first.focus();toast(T("f_fix",{n:keys.length}),null,"err");return}
+  if(editing)DB[p][idx]=v;else{DB[p].push(v);const s=st(p);s.q="";s.col="";s.err=false;s.pg=Math.ceil(DB[p].length/PS)-1}
+  saveDB();render();toast(T("f_saved"));
+  if(again){vals=v.map((x,j)=>S.cols[j].uni?(S.cols[j].t==="num"&&S.cols[j].int?String((+x||0)+1):""):x);
+   fields.forEach(([c,j])=>{const e=q(j),val=vals[j]??"";if(c.t==="ck")e.checked=val==="✓";else if(c.t!=="calc")e.value=val;e.closest(".fld")?.removeAttribute("data-t")});validate(false);const f=fields.find(([c])=>c.t!=="ck"&&c.t!=="calc");q(f[1]).focus()}
+  else close()};
+ const close=()=>{document.removeEventListener("keydown",kd,true);m.remove()};
+ const kd=e=>{if(e.key==="Escape"){e.stopPropagation();close()}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();save(false)}};
+ m.onclick=e=>{if(e.target===m||e.target.dataset.x!==undefined)close();if(e.target.dataset.s!==undefined)save(false);if(e.target.dataset.sa!==undefined)save(true)};
+ document.addEventListener("keydown",kd,true);document.body.appendChild(m);validate(false);
+ const f1=fields.find(([c])=>c.t!=="ck"&&c.t!=="calc");q(f1[1]).focus()}
 
 /* ============ Trang bảng ============ */
 function visible(p){const s=st(p),S=SCHEMA[p],q=s.q.toLowerCase();
@@ -287,8 +370,8 @@ function renderTable(p){
   <button class="btn d" data-a="delsel" ${s.sel.size?"":"disabled"}>${T("delsel")}${s.sel.size?" ("+s.sel.size+")":""}</button>
   ${errN?`<button class="btn errb" data-a="errs">⚠ ${s.err?T("showall"):T("nerr",{n:errN})}</button>`:""}
   <span class="cnt">${s.sel.size?T("selcnt",{n:s.sel.size})+" · ":""}${T("rows",{n:vis.length})}</span></div>
- <div class="tw"><table><thead><tr><th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>${S.cols.map(c=>`<th>${esc(L(c.l))}${c.req?'<span class="rq">*</span>':""}</th>`).join("")}</tr></thead>
- <tbody>${slice.length?slice.map(o=>{const er=rowErrs(p,o.i);return `<tr class="${s.sel.has(o.i)?"sel":""}"><td class="cb"><input type="checkbox" data-sel="${o.i}" ${s.sel.has(o.i)?"checked":""}></td>${S.cols.map((c,j)=>cell(p,c,o.r[j]??"",o.r,o.i,j,er[j])).join("")}</tr>`}).join(""):`<tr><td colspan="${S.cols.length+1}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
+ <div class="tw"><table><thead><tr><th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>${S.cols.map(c=>`<th>${esc(L(c.l))}${c.req?'<span class="rq">*</span>':""}</th>`).join("")}<th class="act"></th></tr></thead>
+ <tbody>${slice.length?slice.map(o=>{const er=rowErrs(p,o.i);return `<tr class="${s.sel.has(o.i)?"sel":""}"><td class="cb"><input type="checkbox" data-sel="${o.i}" ${s.sel.has(o.i)?"checked":""}></td>${S.cols.map((c,j)=>cell(p,c,o.r[j]??"",o.r,o.i,j,er[j])).join("")}<td class="act"><button class="ib" data-edit="${o.i}" title="${T("edit")}">✎</button><button class="ib" data-dup="${o.i}" title="${T("dup")}">⧉</button><button class="ib d" data-del1="${o.i}" title="${T("del")}">🗑</button></td></tr>`}).join(""):`<tr><td colspan="${S.cols.length+2}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
  <div class="pager"><button class="btn sm" data-a="prev" ${s.pg<=0?"disabled":""}>${T("prev")}</button><span>${T("page",{a:s.pg+1,b:pages})}</span><button class="btn sm" data-a="next" ${s.pg>=pages-1?"disabled":""}>${T("next")}</button></div>`}
 
 /* ---- Cửa sổ "Quy tắc nhập liệu" ---- */
@@ -358,23 +441,27 @@ function render(){
  const c=$("content"),keep=c.scrollTop;c.innerHTML=cur==="overview"?renderOverview():renderTable(cur);c.scrollTop=keep}
 function go(p){cur=p;render();$("content").scrollTop=0}
 
-$("content").addEventListener("click",e=>{
- const gg=e.target.closest("[data-go]");if(gg)return go(gg.dataset.go);
- const ck=e.target.closest("[data-ck]");if(ck){const[i,j]=ck.dataset.ck.split(",");DB[cur][i][j]=DB[cur][i][j]==="✓"?"":"✓";saveDB();return render()}
- const d1=e.target.closest("[data-del1]");if(d1){DB[cur].splice(+d1.dataset.del1,1);st(cur).sel.clear();saveDB();return render()}
- if(e.target.id==="docbtn")return $("docIn").click();
- const a=e.target.dataset.a;if(!a)return;const s=st(cur);
- if(a==="add"){DB[cur].push(SCHEMA[cur].cols.map(()=>""));saveDB();s.q="";s.col="";s.err=false;s.pg=Math.ceil(DB[cur].length/PS)-1;render()}
+$("content").addEventListener("click",async e=>{
+ const X=e.target;
+ const gg=X.closest("[data-go]");if(gg)return go(gg.dataset.go);
+ const ck=X.closest("[data-ck]");if(ck){const[i,j]=ck.dataset.ck.split(",");DB[cur][i][j]=DB[cur][i][j]==="✓"?"":"✓";saveDB();return render()}
+ const ed=X.closest("[data-edit]");if(ed)return openForm(cur,+ed.dataset.edit);
+ const du=X.closest("[data-dup]");if(du)return openForm(cur,+du.dataset.dup,true);
+ const d1=X.closest("[data-del1]");if(d1)return delRows([+d1.dataset.del1]);
+ if(X.id==="docbtn")return $("docIn").click();
+ const s=st(cur);
+ if(X.dataset.sel!==undefined){const i=+X.dataset.sel;X.checked?s.sel.add(i):s.sel.delete(i);return render()}
+ const a=X.dataset.a;if(!a)return;
+ if(a==="all"){const on=X.checked;visible(cur).slice(s.pg*PS,s.pg*PS+PS).forEach(o=>on?s.sel.add(o.i):s.sel.delete(o.i));return render()}
+ if(a==="add")return openForm(cur);
  if(a==="prev"){s.pg--;render()}if(a==="next"){s.pg++;render()}
  if(a==="errs"){s.err=!s.err;s.pg=0;render()}
  if(a==="rules")showRules(cur);
- if(a==="delsel"&&s.sel.size&&confirm(T("delq",{n:s.sel.size}))){DB[cur]=DB[cur].filter((_,i)=>!s.sel.has(i));s.sel.clear();saveDB();render()}
+ if(a==="delsel"&&s.sel.size)return delRows([...s.sel]);
  if(a==="exp")exportXlsx([cur]);
  if(a==="imp")$("fileIn").click();
  if(a==="copy"){const S=SCHEMA[cur],rows=visible(cur).map(o=>S.cols.map((c,j)=>cellText(cur,c,o.r,j)).join("\t"));
-  navigator.clipboard?.writeText([S.cols.map(c=>L(c.l)).join("\t"),...rows].join("\n")).then(()=>alert(T("copied")))}
- if(e.target.dataset.sel!==undefined){const i=+e.target.dataset.sel;e.target.checked?s.sel.add(i):s.sel.delete(i);render()}
- if(a==="all"){const on=e.target.checked;visible(cur).slice(s.pg*PS,s.pg*PS+PS).forEach(o=>on?s.sel.add(o.i):s.sel.delete(o.i));render()}
+  try{await navigator.clipboard.writeText([S.cols.map(c=>L(c.l)).join("\t"),...rows].join("\n"));toast(T("copied"))}catch(err){toast(T("imperr"),null,"err")}}
 });
 $("content").addEventListener("input",e=>{const a=e.target.dataset.a,s=st(cur);
  if(a==="q"){s.q=e.target.value;s.pg=0;const pos=e.target.selectionStart;render();const n=document.querySelector('[data-a="q"]');n.focus();n.setSelectionRange(pos,pos)}});
@@ -416,7 +503,7 @@ async function importInto(p,file){
   out.push(vals)}
  const start=DB[p].length;DB[p].push(...out);saveDB();
  let bad=0;for(let i=start;i<DB[p].length;i++)bad+=Object.keys(rowErrs(p,i)).length;
- st(p).err=false;render();alert(T("impdone",{n:out.length})+(bad?T("impbad",{m:bad}):""));return{n:out.length,bad}}
+ st(p).err=false;render();toast(T("impdone",{n:out.length})+(bad?T("impbad",{m:bad}):""),null,bad?"err":"");return{n:out.length,bad}}
 async function exportXlsx(pages){
  const sheets=pages.map(p=>{const S=SCHEMA[p],cs=S.cols.map((c,j)=>[c,j]).filter(([c])=>c.t!=="del");
   return[T(p).replace(/[\\\/\?\*\[\]:]/g,"-").slice(0,31),[cs.map(([c])=>L(c.l)),...DB[p].map(r=>cs.map(([c,j])=>c.t==="calc"?c.fn(r,getter(p,r)):(c.t==="num"&&r[j]!==""&&!isNaN(+r[j])?+r[j]:r[j]??"")))]]});
@@ -424,7 +511,7 @@ async function exportXlsx(pages){
   XLSX.writeFile(wb,pages.length>1?"91P_all.xlsx":`91P_${pages[0]}.xlsx`)}
  else{const csv=sheets[0][1].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=`91P_${pages[0]}.csv`;a.click()}}
 $("expall").onclick=()=>exportXlsx(Object.keys(SCHEMA));
-$("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!window.XLSX)return;try{await importInto(cur,f)}catch(err){console.error(err);alert(T("imperr"))}};
+$("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!window.XLSX)return;try{await importInto(cur,f)}catch(err){console.error(err);toast(T("imperr"),null,"err")}};
 window.__importInto=importInto;
 $("docIn").onchange=e=>{const t=$("doctype")?.value||"SOP Thao tác";[...e.target.files].forEach(f=>DB.sop.push([f.name,t,f.size>1048576?(f.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(f.size/1024))+" KB","—",new Date().toISOString().slice(0,10),""]));e.target.value="";saveDB();render()};
 
@@ -436,7 +523,7 @@ $("res").addEventListener("click",e=>{const d=e.target.closest("[data-h]");if(!d
 document.addEventListener("click",e=>{if(!e.target.closest(".gs"))$("res").hidden=true});
 $("nav").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)go(a.dataset.go)});
 $("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("p91p_lang",lang);render()};
-$("reset").onclick=()=>{if(confirm(T("resetq"))){localStorage.removeItem(DBKEY);loadDB();for(const k in ST)delete ST[k];render()}};
+$("reset").onclick=async()=>{if(await ask(esc(T("resetq")),{danger:true,okText:T("reset"),title:T("reset")})){localStorage.removeItem(DBKEY);loadDB();for(const k in ST)delete ST[k];render()}};
 render();
 </script>
 </body>
