@@ -340,6 +340,64 @@ function zhRow(e){
   return '<button class="row" type="button" data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"><div class="l"><div class="t zh" style="font-size:22px;line-height:28px">'+esc(e.s)+' <span style="font-size:15px;color:var(--sub);font-weight:500">'+esc(e.p)+'</span></div><div class="d">'+esc(e.d.split("/").slice(0,3).join("; "))+'</div>'+(()=>{const h=hanViet(e.s,e.t,e.p);return h?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(h)+'</div>':""})()+'</div>'+emSpan(emZh(e))+
     (vs?'<div class="r"><div class="p" style="font-size:13px">'+esc(vs)+'</div></div>':'')+ICON.chev+'</button>';
 }
+/* ---------- phân tích cụm từ nhiều chữ ---------- */
+let VLW=null,VKM=null;
+function viMaps(){if(VLW)return;VLW=new Map();VKM=new Map();for(const e of VI){if(!VLW.has(e.lw))VLW.set(e.lw,e);if(!VKM.has(e.k))VKM.set(e.k,e)}}
+function segParts(q){
+  const out=[];
+  if(CJK.test(q)){
+    const ch=[...q];let i=0;
+    while(i<ch.length){
+      if(!CJK.test(ch[i])){i++;continue}
+      let hit=null;
+      for(let n=Math.min(6,ch.length-i);n>=1;n--){const sub=ch.slice(i,i+n).join("");if(zhBySimp.has(sub)){hit=[sub,n];break}}
+      if(hit){const e=ZH[zhBySimp.get(hit[0])[0]];const hv=hanViet(e.s,e.t,e.p);const vs=(viByZh.get(e.s)||[]).slice(0,2).map(x=>x.w).join(", ");
+        out.push({t:hit[0],m:e.d.split("/").slice(0,2).join("; "),py:e.p,hv:hv,vi:vs,en:e.d.split("/")[0].split(";")[0].replace(/\(.*?\)/g,"").trim(),a:'data-k="z" data-s="'+esc(e.s)+'" data-p="'+esc(e.p)+'"'});i+=hit[1]}
+      else{out.push({t:ch[i],m:"",a:""});i++}
+    }
+    return out;
+  }
+  if(S.scope==="vi"){
+    viMaps();const t=q.trim().split(/\s+/);let i=0;
+    while(i<t.length){
+      let hit=null;
+      for(let n=Math.min(5,t.length-i);n>=1;n--){const ph=t.slice(i,i+n).join(" "),e=VLW.get(ph.toLowerCase())||VKM.get(norm(ph));if(e){hit=[ph,e,n];break}}
+      if(hit){const e=hit[1],z=e.z[0];out.push({t:hit[0],m:firstGloss(e),zh:z?z[0]:"",py:z?z[1]:"",en:firstGloss(e).split(/[;,]/)[0].replace(/\(.*?\)/g,"").trim(),a:'data-k="v" data-w="'+esc(e.w)+'"'});i+=hit[2]}
+      else{out.push({t:t[i],m:"",a:""});i++}
+    }
+    return out;
+  }
+  if(S.scope==="en"){
+    const t=q.toLowerCase().split(/[\s,.;:!?]+/).filter(Boolean).slice(0,10);
+    for(const w of t){
+      const r=searchEn(w),v=r.vi[0],z=r.zh[0];
+      if(v||z)out.push({t:w,m:v?v.w:"",vi:v?v.w:"",zh:z?z.s:"",py:z?z.p:"",a:v?'data-k="v" data-w="'+esc(v.w)+'"':'data-k="z" data-s="'+esc(z.s)+'" data-p="'+esc(z.p)+'"'});
+      else out.push({t:w,m:"",a:""});
+    }
+    return out;
+  }
+  return out;
+}
+function segCard(q){
+  const multi=CJK.test(q)?[...q].filter(c=>CJK.test(c)).length>=2:S.scope==="zh"?false:q.trim().split(/[\s,.;:!?]+/).filter(Boolean).length>=2;
+  if(!multi)return "";
+  const parts=segParts(q);if(parts.filter(p=>p.a).length<1)return "";
+  const cj=CJK.test(q);
+  const rows=parts.map(p=>{
+    const hv=p.hv?'<div class="d" style="color:var(--accent)">Hán Việt: '+esc(p.hv)+'</div>':"";
+    let sub;
+    if(cj)sub=esc(p.py||"")+(p.vi?" · "+esc(p.vi):"")+(p.m?'<br>'+esc(p.m):"");
+    else if(S.scope==="vi")sub=esc(p.m)+(p.zh?' · <span class="zh">'+esc(p.zh)+'</span> '+esc(p.py):"");
+    else sub=(p.vi?esc(p.vi):"")+(p.zh?' · <span class="zh">'+esc(p.zh)+'</span> '+esc(p.py):"");
+    const body='<div class="l"><div class="t" style="font-size:19px">'+(cj?'<span class="zh">'+esc(p.t)+'</span>':esc(p.t))+'</div>'+(p.a?'<div class="d">'+sub+'</div>'+hv:'<div class="d">không có trong từ điển</div>')+'</div>';
+    return p.a?'<button class="row" type="button" '+p.a+'>'+body+ICON.chev+'</button>':'<div class="row" style="cursor:default;opacity:.7">'+body+'</div>';
+  });
+  let sum="";
+  if(cj){const v=parts.filter(p=>p.vi||p.m).map(p=>p.vi||p.en||p.m.split(";")[0]);sum="Nghĩa từng từ: "+v.join(" + ")}
+  else if(S.scope==="vi"){const e=parts.map(p=>p.en||p.t),z=parts.map(p=>p.zh||"").filter(Boolean).join("");sum="Gợi ý ghép từng từ: "+e.join(" ")+(z?"  ·  "+z:"")}
+  else{const v=parts.map(p=>p.vi||p.t),z=parts.map(p=>p.zh||"").filter(Boolean).join("");sum="Gợi ý ghép từng từ: "+v.join(" ")+(z?"  ·  "+z:"")}
+  return '<div class="hdr">Phân tích cụm “'+esc(q.length>24?q.slice(0,24)+"…":q)+'”</div><div class="card" style="margin-bottom:8px"><div class="small">'+esc(sum)+'</div><div class="small">Đây là cách dịch từng từ để tham khảo. Muốn dịch cả câu cho tự nhiên, dùng Google Dịch bên dưới.</div></div><div class="list">'+rows.join("")+'</div>';
+}
 function phRow(p){return '<div class="row" style="cursor:default"><div class="l"><div class="t" style="font-weight:500">'+esc(p.v)+'</div><div class="d">'+esc(p.e)+'</div></div><button class="ib" type="button" data-say="'+esc(p.v)+'" data-lang="vi-VN" aria-label="Đọc to">'+ICON.spk+'</button></div>'}
 function section(title,rows,extra){return rows.length?'<div class="hdr">'+title+'</div><div class="list">'+rows.join("")+'</div>'+(extra||""):""}
 function gtLinks(q){
@@ -375,11 +433,15 @@ function render(){
     const r=searchZh(q);total=r.length;
     html=section(r.length+" mục 中文",r.slice(0,LIMIT+S.more).map(zhRow),r.length>LIMIT+S.more?'<button class="more" type="button" data-more="1">Hiện thêm</button>':"");
   }
-  if(!total)html='<div class="list"><div class="note">Chưa có kết quả cho “'+esc(q)+'”.'+(S.scope==="vi"?" Thử viết không dấu.":S.scope==="zh"?" Thử gõ pinyin hoặc chữ Hán.":"")+'</div></div>';
+  const seg=segCard(q);
+  const first=S.scope==="vi"?(searchVi(q)[0]):S.scope==="zh"?searchZh(q)[0]:null;
+  const exact=total>0&&(S.scope==="en"||(first&&(S.scope==="vi"?first.lw===q.trim().toLowerCase():(first.s===q||first.t===q))));
+  if(!total)html=seg||'<div class="list"><div class="note">Chưa có kết quả cho “'+esc(q)+'”.'+(S.scope==="vi"?" Thử viết không dấu.":S.scope==="zh"?" Thử gõ pinyin hoặc chữ Hán.":"")+'</div></div>';
+  else html=exact?html+seg:seg+html;
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=16;
+const APPV=17;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
