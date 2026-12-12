@@ -90,7 +90,7 @@ th .rq{color:#d23c3c;margin-left:2px}
     <select class="lang" id="lang" title="Language / 语言 / Ngôn ngữ"><option value="vi">🇻🇳 Tiếng Việt</option><option value="zh">🇨🇳 中文</option><option value="en">🇬🇧 English</option></select>
     <button class="btn" id="expall"></button>
   </div>
-  <div class="banner"><span data-i="banner"></span><button class="btn sm" id="reset"></button></div>
+  <div class="banner"><span data-i="banner"></span></div>
   <div class="content" id="content"></div>
 </main>
 <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
@@ -112,8 +112,6 @@ app:["Quản lý dự án 91P","91P 项目管理","91P Project Management"],
 sub:["Bản thử giao diện","界面试用版","Interface demo"],
 foot:["Dữ liệu trong bản thử chỉ nằm trong trình duyệt này.","试用版数据仅保存在此浏览器中。","Demo data is stored only in this browser."],
 banner:["Bản thử giao diện với dữ liệu mẫu. Dữ liệu bạn thêm hoặc nhập từ Excel chỉ nằm trong trình duyệt này.","界面试用版，使用示例数据。您添加或从 Excel 导入的数据仅保存在此浏览器中。","Interface demo with sample data. Rows you add or import from Excel stay in this browser only."],
-reset:["Đặt lại dữ liệu mẫu","重置示例数据","Reset sample data"],
-resetq:["Xóa toàn bộ dữ liệu đã nhập và đặt lại dữ liệu mẫu?","清除所有已输入数据并重置为示例数据？","Clear all entered data and restore sample data?"],
 gs:["Tìm nhanh trong tất cả các bảng: mã liệu, SN, tên máy, DRI...","在所有表中快速搜索：物料号、SN、机台名、DRI…","Quick search across all tables: material, SN, machine, DRI..."],
 expall:["⬇ Xuất tất cả Excel","⬇ 导出全部 Excel","⬇ Export all Excel"],
 g_plan:["Lịch dự án","项目排程","Project schedule"],g_fx:["Fixture","治具","Fixture"],g_mt:["Material","物料","Material"],g_dri:["DRI & Nhân lực","DRI 与人力","DRI & Manpower"],g_chg:["Thay đổi & Chất lượng","变更与品质","Change & Quality"],g_doc:["Tài liệu","文件","Documents"],
@@ -445,7 +443,7 @@ function renderNav(){
 function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));
- $("gs").placeholder=T("gs");$("reset").textContent=T("reset");$("expall").textContent=T("expall");$("lang").value=lang;
+ $("gs").placeholder=T("gs");$("expall").textContent=T("expall");$("lang").value=lang;
  $("ptitle").textContent=T(cur);renderNav();
  const c=$("content"),keep=c.scrollTop;c.innerHTML=cur==="overview"?renderOverview():renderTable(cur);c.scrollTop=keep}
 function go(p){cur=p;render();$("content").scrollTop=0}
@@ -532,7 +530,6 @@ $("res").addEventListener("click",e=>{const d=e.target.closest("[data-h]");if(!d
 document.addEventListener("click",e=>{if(!e.target.closest(".gs"))$("res").hidden=true});
 $("nav").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)go(a.dataset.go)});
 $("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("p91p_lang",lang);render()};
-$("reset").onclick=async()=>{if(await ask(esc(T("resetq")),{danger:true,okText:T("reset"),title:T("reset")})){localStorage.removeItem(DBKEY);loadDB();for(const k in ST)delete ST[k];render()}};
 render();
 </script>
 </body>
