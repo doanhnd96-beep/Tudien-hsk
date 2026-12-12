@@ -71,7 +71,7 @@ h1{margin:0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.4px
 .sheet.open{visibility:visible}
 .sheet .bd{position:absolute;inset:0;background:var(--overlay);opacity:0;transition:opacity .25s}
 .sheet.open .bd{opacity:1}
-.sheet .pn{position:relative;margin-top:calc(env(safe-area-inset-top) + 40px);flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet .pn{width:auto;height:auto;color:inherit;font-weight:400;align-items:stretch;justify-content:flex-start;position:relative;margin-top:calc(env(safe-area-inset-top) + 40px);flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .sheet.open .pn{transform:none}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0}
 .ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--accent);border-radius:22px}
@@ -441,7 +441,7 @@ function render(){
   el.innerHTML=html+gtLinks(q);
   el.scrollTop=0;
 }
-const APPV=17;
+const APPV=18;
 function credit(){return '<div class="credit"><div style="margin-bottom:8px">Phiên bản app: '+APPV+' · <button class="link" type="button" data-upd="1" style="min-height:28px;display:inline">Cập nhật bản mới nhất</button></div>Nghĩa tiếng Việt: Wiktionary qua Kaikki.org (CC BY-SA 4.0). Tiếng Trung: CC-CEDICT (CC BY-SA 4.0). Hán Việt: hanviet-pinyin-wordlist (MIT). Biểu tượng minh họa: emoji (Emojibase, MIT). Chữ Hán gắn cho từ Việt được ghép tự động qua nghĩa tiếng Anh nên chỉ mang tính gợi ý.</div>'}
 
 /* ---------- minh họa + thứ tự nét ---------- */
