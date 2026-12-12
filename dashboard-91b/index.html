@@ -51,6 +51,15 @@ td.num{text-align:right}td.ck{text-align:center;cursor:pointer;color:#16a05a;fon
 .borrow{display:flex;gap:10px;flex-wrap:wrap}.borrow .card{padding:10px 16px;min-width:120px}.borrow b{font-size:24px;display:block}.borrow span{color:var(--mut);font-size:12px}
 .drop{border:2px dashed #c3cde3;border-radius:12px;padding:26px;text-align:center;color:var(--mut);background:#fff;margin-bottom:14px}.drop select{padding:6px;margin-right:6px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
+td.bad{background:#fff0ee!important;box-shadow:inset 0 0 0 1.5px #e5867d}td.bad select{background:#fff0ee}
+td select{border:1px solid var(--line);border-radius:6px;padding:3px 4px;background:#fff;max-width:150px}
+th .rq{color:#d23c3c;margin-left:2px}
+.errb{color:#b3261e;border-color:#f0c9c4;background:#fff5f4}
+.modal{position:fixed;inset:0;background:rgba(15,25,50,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal>div{background:#fff;border-radius:14px;max-width:860px;width:92%;max-height:86vh;display:flex;flex-direction:column}
+.modal header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:static}
+.modal .bd{overflow:auto;padding:6px 20px 18px}.modal h4{margin:0}.modal td,.modal th{white-space:normal;vertical-align:top;font-size:13px}
+.modal ul{margin:6px 0 0;padding-left:18px;font-size:13px}
 @media(max-width:820px){aside{width:64px}.brand small,nav h6,nav a span.t,.foot,nav a .n{display:none}.top{flex-wrap:wrap}}
 </style>
 </head>
@@ -94,33 +103,44 @@ reset:["Đặt lại dữ liệu mẫu","重置示例数据","Reset sample data"
 resetq:["Xóa toàn bộ dữ liệu đã nhập và đặt lại dữ liệu mẫu?","清除所有已输入数据并重置为示例数据？","Clear all entered data and restore sample data?"],
 gs:["Tìm nhanh trong tất cả các bảng: mã liệu, SN, tên máy, DRI...","在所有表中快速搜索：物料号、SN、机台名、DRI…","Quick search across all tables: material, SN, machine, DRI..."],
 expall:["⬇ Xuất tất cả Excel","⬇ 导出全部 Excel","⬇ Export all Excel"],
-g_fx:["Fixture","治具","Fixture"],g_mt:["Material","物料","Material"],g_dri:["DRI & Nhân lực","DRI 与人力","DRI & Manpower"],g_chg:["Thay đổi & Chất lượng","变更与品质","Change & Quality"],g_doc:["Tài liệu","文件","Documents"],
-overview:["Tổng quan","总览","Overview"],
+g_plan:["Lịch dự án","项目排程","Project schedule"],g_fx:["Fixture","治具","Fixture"],g_mt:["Material","物料","Material"],g_dri:["DRI & Nhân lực","DRI 与人力","DRI & Manpower"],g_chg:["Thay đổi & Chất lượng","变更与品质","Change & Quality"],g_doc:["Tài liệu","文件","Documents"],
+overview:["Tổng quan","总览","Overview"],schedule:["Lịch 91P (Schedule)","91P 排程 (Schedule)","91P Schedule"],
 machines:["Danh sách máy","机台清单","Machine list"],fxstatus:["Fixture status","治具状态","Fixture status"],
-materials:["Tình trạng vật tư","物料状态","Material status"],borrow:["Theo dõi mượn liệu","借料追踪","Material borrowing"],sn:["Dữ liệu SN (raw)","SN 数据 (raw)","SN data (raw)"],
+bom:["Material list (BOM)","物料清单 (BOM)","Material list (BOM)"],materials:["Tình trạng vật tư","物料状态","Material status"],borrow:["Theo dõi mượn liệu","借料追踪","Material borrowing"],sn:["Dữ liệu SN (raw)","SN 数据 (raw)","SN data (raw)"],
 dri:["Danh sách DRI","DRI 名单","DRI list"],assign:["Lịch phân công","分工排程","Assignment schedule"],
 fcn:["FCN","FCN","FCN"],downtime:["Downtime theo tuần","每周停机时间","Weekly downtime"],lesson:["Lesson / Big issue","经验教训 / 重大问题","Lesson / Big issue"],sop:["SOP & tài liệu","SOP 与文件","SOP & documents"],
-d_machines:["Danh sách máy và thiết bị theo station. Nhập tay hoặc nhập từ Excel. Máy có mục New item / RFT sẽ hiện ở trang Tổng quan.","按工站列出机台与设备。可手动输入或从 Excel 导入。有 New item / RFT 的机台会显示在总览页。","Machines and equipment by station. Enter by hand or import from Excel. Machines with New item / RFT appear on the Overview."],
-d_fxstatus:["Tiến độ xác nhận từng fixture: CAL, FIT, FAI, VAC, CPK, GRR, COR. Ô ✓ là đã đạt (bấm vào ô để đổi).","每个治具的确认进度：CAL、FIT、FAI、VAC、CPK、GRR、COR。✓ 表示合格（点击单元格切换）。","Confirmation progress per fixture: CAL, FIT, FAI, VAC, CPK, GRR, COR. ✓ means passed (click a cell to toggle)."],
-d_materials:["Vật tư theo stage và dự án, kèm trạng thái đồng ý, báo phế. Nhập từ file Excel materials status.","按阶段与项目列出物料，含同意与报废状态。可从 Excel materials status 导入。","Materials by stage and project, with approval and scrap status. Import from the materials-status Excel."],
+d_schedule:["Lịch và số liệu LBU theo site, dự án, line, stage (theo file 91P Schedule).","按站点、项目、产线、阶段的排程与 LBU 数据（依据 91P Schedule 文件）。","Schedule and LBU figures by site, project, line and stage (from the 91P Schedule file)."],
+d_machines:["Danh sách máy và thiết bị theo station (theo file Fixture list). Máy có mục RFT item sẽ hiện ở trang Tổng quan.","按工站列出机台与设备（依据 Fixture list 文件）。有 RFT item 的机台会显示在总览页。","Machines and equipment by station (from the Fixture list file). Machines with an RFT item appear on the Overview."],
+d_fxstatus:["Tiến độ xác nhận từng fixture (theo file FBU data): CAL, PFILM, FIT, FAI, VAC, CPK, GRR, COR. Ô ✓ là đã đạt (bấm vào ô để đổi).","每个治具的确认进度（依据 FBU data 文件）。✓ 表示合格（点击单元格切换）。","Confirmation progress per fixture (from the FBU data file). ✓ means passed (click a cell to toggle)."],
+d_bom:["Danh sách vật tư theo chương trình, process và stage (theo file Material).","按项目、制程与阶段的物料清单（依据 Material 文件）。","Material list by program, process and stage (from the Material file)."],
+d_materials:["Vật tư theo stage và dự án, kèm trạng thái đồng ý, báo phế (theo file Theo dõi Material).","按阶段与项目列出物料，含同意与报废状态（依据 Theo dõi Material 文件）。","Materials by stage and project, with approval and scrap status (from the Material tracking file)."],
 d_borrow:["Các nhóm TFT, DHA, EPA, Housing, Robot, R&E mượn liệu. Nhập tay theo ngày.","TFT、DHA、EPA、Housing、Robot、R&E 各组借料。按日手动输入。","TFT, DHA, EPA, Housing, Robot and R&E borrow material. Enter by hand, daily."],
 d_sn:["Dữ liệu SN thô theo stage. Chỉ cần nhập Excel và tìm kiếm khi cần kiểm tra một SN.","按阶段的原始 SN 数据。只需导入 Excel，需要查某个 SN 时搜索即可。","Raw SN data by stage. Just import Excel and search when you need to check an SN."],
 d_dri:["DRI theo station và các dự án áp dụng. Cột P1 đến P5 cho biết station có áp dụng cho dự án đó không.","按工站列出 DRI 及适用项目。P1–P5 列表示该工站是否适用于该项目。","DRI by station and applicable projects. Columns P1–P5 show whether the station applies to that project."],
-d_assign:["Phân công DRI theo giai đoạn và line.","按阶段与产线分配 DRI。","DRI assignment by phase and line."],
-d_fcn:["Phiếu thay đổi (FCN) kèm trạng thái duyệt.","变更单 (FCN) 及审批状态。","Change notices (FCN) with approval status."],
+d_assign:["Phân công DRI theo giai đoạn và line (theo file AME DRI).","按阶段与产线分配 DRI（依据 AME DRI 文件）。","DRI assignment by phase and line (from the AME DRI file)."],
+d_fcn:["Phiếu thay đổi (FCN) kèm trạng thái duyệt (theo file FCN).","变更单 (FCN) 及审批状态（依据 FCN 文件）。","Change notices (FCN) with approval status (from the FCN file)."],
 d_downtime:["Tổng thời gian dừng máy theo tuần và nhóm. Nhập tay hằng tuần, không cần theo ngày.","按周和组别汇总停机时间。每周手动输入，无需按日。","Total machine stop time by week and group. Enter weekly, no need for daily."],
-d_lesson:["Lesson record, Big issue, FCM, NTI training. Nhập tay hoặc dán từ Excel.","Lesson record、Big issue、FCM、NTI 培训。可手动输入或从 Excel 粘贴。","Lesson record, Big issue, FCM, NTI training. Enter by hand or paste from Excel."],
-d_sop:["Lưu SOP, quy trình báo phế, mẫu biểu, PPT lesson. Tải lên bằng Excel, PPT, Word hoặc ảnh.","保存 SOP、报废流程、表单、经验教训 PPT。可上传 Excel、PPT、Word 或图片。","Store SOPs, scrap procedure, forms and lesson PPTs. Upload Excel, PPT, Word or images."],
+d_lesson:["Lesson record, Big issue, FA. Nhập tay hoặc dán từ Excel.","Lesson record、Big issue、FA。可手动输入或从 Excel 粘贴。","Lesson record, Big issue, FA. Enter by hand or paste from Excel."],
+d_sop:["Lưu SOP thao tác, bảo dưỡng, FBU, quy trình báo phế, mẫu biểu, PPT lesson. Tải lên bằng Excel, PPT, Word hoặc ảnh.","保存操作、保养、FBU SOP、报废流程、表单、经验教训 PPT。可上传 Excel、PPT、Word 或图片。","Store operation, maintenance and FBU SOPs, scrap procedure, forms and lesson PPTs. Upload Excel, PPT, Word or images."],
 copy:["⧉ Sao chép bảng","⧉ 复制表格","⧉ Copy table"],copied:["Đã sao chép bảng vào clipboard","表格已复制到剪贴板","Table copied to clipboard"],
 imp:["⬆ Nhập Excel","⬆ 导入 Excel","⬆ Import Excel"],exp:["⬇ Xuất Excel","⬇ 导出 Excel","⬇ Export Excel"],add:["+ Thêm dòng","+ 新增行","+ Add row"],
+rules:["📋 Quy tắc nhập liệu","📋 录入规则","📋 Entry rules"],
 delsel:["🗑 Xóa mục đã chọn","🗑 删除所选","🗑 Delete selected"],delq:["Xóa %n dòng đã chọn?","删除所选的 %n 行？","Delete %n selected row(s)?"],selcnt:["Đã chọn %n","已选 %n","%n selected"],
 search:["Tìm trong bảng...","在表中搜索…","Search in table..."],filter:["Lọc theo cột...","按列筛选…","Filter by column..."],rows:["%n dòng","%n 行","%n rows"],
+nerr:["%n ô sai quy tắc","%n 个单元格不符合规则","%n invalid cell(s)"],showall:["Hiện tất cả dòng","显示全部行","Show all rows"],
 prev:["‹ Trước","‹ 上一页","‹ Prev"],next:["Sau ›","下一页 ›","Next ›"],page:["Trang %a / %b","第 %a / %b 页","Page %a / %b"],
 noresult:["Không có dữ liệu","暂无数据","No data"],nores:["Không tìm thấy","未找到","No results"],
-impdone:["Đã nhập %n dòng","已导入 %n 行","Imported %n rows"],imperr:["Không đọc được file","无法读取文件","Cannot read the file"],
+impdone:["Đã nhập %n dòng.","已导入 %n 行。","Imported %n rows."],impbad:[" %m ô chưa đúng quy tắc đã được tô đỏ.","其中 %m 个单元格不符合规则，已标红。"," %m cell(s) break the rules and are highlighted in red."],imperr:["Không đọc được file","无法读取文件","Cannot read the file"],
 del:["Xoá","删除","Delete"],
 drop:["Kéo thả file vào đây hoặc","将文件拖到此处，或","Drag files here or"],choose:["Chọn file","选择文件","Choose file"],types:["Excel, PPT, Word, PDF, ảnh","Excel、PPT、Word、PDF、图片","Excel, PPT, Word, PDF, images"],
 sopnote:["Bản thử này chỉ ghi nhớ tên file. Khi chạy trên Mac mini, file sẽ được lưu thật trên máy chủ và mở xem được cho mọi người.","试用版只记录文件名。在 Mac mini 上运行时，文件将真实保存在服务器上，供所有人查看。","This demo only remembers file names. When running on the Mac mini, files will be stored on the server for everyone."],
+/* quy tắc */
+rl_title:["Quy tắc nhập liệu – %p","录入规则 – %p","Entry rules – %p"],rl_close:["Đóng","关闭","Close"],rl_col:["Cột","列","Column"],rl_rule:["Quy tắc","规则","Rule"],
+rl_note:["Dấu * đỏ = bắt buộc. Ô sai quy tắc được tô đỏ (rê chuột để xem lý do). Cột chọn sẵn chỉ cho chọn giá trị trong danh sách. Khi nhập Excel, giá trị được tự chuẩn hóa (Y/N, ngày, ô gộp Stage…).","红色 * 表示必填。不符合规则的单元格标红（鼠标悬停查看原因）。下拉列只能选择列表中的值。导入 Excel 时会自动规范化（Y/N、日期、Stage 合并单元格等）。","A red * means required. Cells that break a rule turn red (hover for the reason). Dropdown columns accept listed values only. Importing Excel normalises values automatically (Y/N, dates, merged Stage cells…)."],
+rl_row:["Quy tắc giữa các cột","跨列规则","Cross-column rules"],
+r_req:["Bắt buộc","必填","Required"],r_num:["Số","数字","Number"],r_int:["Số nguyên","整数","Integer"],r_min:["≥ %n","≥ %n","≥ %n"],r_max:["≤ %n","≤ %n","≤ %n"],r_date:["Ngày dạng YYYY-MM-DD","日期格式 YYYY-MM-DD","Date as YYYY-MM-DD"],r_enum:["Chọn: %v","选择：%v","Choose: %v"],r_uni:["Không được trùng","不可重复","Must be unique"],r_multi:["Có thể nhiều giá trị, mỗi dòng một giá trị","可多个值，每行一个","Several values allowed, one per line"],r_free:["Tự do","自由文本","Free text"],r_ck:["Bấm để đánh dấu ✓","点击标记 ✓","Click to tick ✓"],r_calc:["Tự tính (L × W ÷ 1.000.000)","自动计算 (L × W ÷ 1,000,000)","Calculated (L × W ÷ 1,000,000)"],
+e_req:["Bắt buộc nhập","必填","Required"],e_num:["Phải là số","必须是数字","Must be a number"],e_int:["Phải là số nguyên","必须是整数","Must be an integer"],e_min:["Phải ≥ %n","必须 ≥ %n","Must be ≥ %n"],e_max:["Phải ≤ %n","必须 ≤ %n","Must be ≤ %n"],e_date:["Ngày không hợp lệ (YYYY-MM-DD)","日期无效 (YYYY-MM-DD)","Invalid date (YYYY-MM-DD)"],e_enum:["Chỉ nhận: %v","仅限：%v","Allowed: %v"],e_pat:["Sai định dạng – %h","格式错误 – %h","Wrong format – %h"],e_uni:["Giá trị bị trùng","值重复","Duplicate value"],
+/* tổng quan */
 ov_title:["Tổng quan dự án 91P","91P 项目总览","91P project overview"],
 ov_sub:["Số liệu tự cập nhật từ các bảng bên trái. Nhấn vào thẻ hoặc tiêu đề để mở bảng chi tiết.","数据自动取自左侧各表。点击卡片或标题可打开详细表格。","Figures update automatically from the tables on the left. Click a card or title to open the detail table."],
 k_m:["Máy / thiết bị","机台 / 设备","Machines / equipment"],k_ms:["Trong %n station","共 %n 个工站","In %n stations"],
@@ -135,103 +155,184 @@ c_fx:["Tiến độ xác nhận fixture","治具确认进度","Fixture confirmat
 c_mt:["Vật tư theo trạng thái","按状态的物料","Materials by state"],c_dt:["Downtime theo tuần (phút)","每周停机（分钟）","Weekly downtime (min)"],c_fcn:["FCN theo trạng thái","按状态的 FCN","FCN by status"]
 };
 let lang=localStorage.getItem("p91p_lang")||"vi";const li=()=>({vi:0,zh:1,en:2}[lang]);
-const T=(k,r)=>{let s=(D[k]||[k,k,k])[li()];if(r)for(const x in r)s=s.replace("%"+x,r[x]);return s};
+const T=(k,r)=>{let s=(D[k]||[k,k,k])[li()];if(r)for(const x in r)s=s.split("%"+x).join(r[x]);return s};
 const L=a=>Array.isArray(a)?a[li()]:a;
 
-/* ============ Cấu trúc bảng ============ */
-const C=(k,l,t,o)=>({k,l:l??k,t:t||"text",...o}); // t: text|num|pill|ck|calc
+/* ============ Quy tắc & cấu trúc bảng (theo các file Excel của dự án) ============ */
+const C=(k,l,t,o)=>({k,l:l??k,t:t||"text",...o});
 const chk=n=>C(n,n,"ck");
-const SCHEMA={
- machines:{cols:[C("Site"),C("Section",["Section","区域","Section"]),C("Station",["Station","工站","Station"]),C("Eq",["Thiết bị","设备","Equipment"]),C("SN"),C("Vendor",null,"pill"),C("QPI",null,"num"),
-  C("Kg",["Khối lượng (kg)","重量 (kg)","Weight (kg)"],"num"),C("L","L (mm)","num"),C("W","W (mm)","num"),C("H","H (mm)","num"),
-  C("Area",["Diện tích (m²)","面积 (m²)","Area (m²)"],"calc",{fn:r=>{const v=(parseFloat(r[8])||0)*(parseFloat(r[9])||0)/1e6;return v?v.toFixed(3):""}}),
-  C("RFT","RFT / New item"),C("Why",["Lý do","原因","Reason"]),C("Note",["Ghi chú","备注","Note"])],
-  rows:[["Site 1","Cell","Dán LED","Dán LED #1","SN87439B","Vendor A","2","436","600","992","1749","","Thay robot","Giảm cycle time",""]]},
- fxstatus:{cols:[C("ID",null,"num"),C("Fixture"),C("FixID","Fixture ID"),C("Vendor",null,"pill"),chk("CAL"),chk("PFILM"),chk("FIT"),chk("FAI"),chk("VAC"),chk("CPK"),chk("GRR"),chk("COR"),C("CM","CM DRI"),C("VD","Vendor DRI")],
-  rows:[["1","Jig căn chỉnh _2","FX-745","Vendor D","✓","✓","✓","✓","✓","","","","DRI-04","VD-08"]]},
- materials:{cols:[C("Stage",null,"pill"),C("Proj",["Dự án","项目","Project"]),C("APN"),C("QPN"),C("Name",["Tên","名称","Name"]),C("Col",["Màu","颜色","Color"]),C("Qty",["SL","数量","Qty"],"num"),C("Batch"),C("WH"),C("Fac","Factory"),C("LCM","LCM TTL","num"),
-  C("AME","AME agree","ck"),C("TPM","TPM agree","ck"),C("SA","SA state","ck"),C("Cur","Current state","pill"),C("WO"),C("PO"),C("PPID"),C("Note",["Ghi chú","备注","Note"])],
-  rows:[["OVB","P91-A (14\")","620-98916","36XYZC245","P91-A LCD ASSY BOE B","N","39","1BFU","PE03","F6","213","","✓","✓","Pending","302072054","","DEMOOVB597",""]]},
- borrow:{cols:[C("Date",["Ngày","日期","Date"]),C("Grp",["Nhóm","组别","Group"],"pill"),C("QPN"),C("Name",["Tên liệu","物料名称","Material"]),C("Qty",["SL","数量","Qty"],"num"),C("Who",["Người mượn","借用人","Borrower"]),C("St",["Trạng thái","状态","Status"],"pill"),C("Note",["Ghi chú","备注","Note"])],
-  rows:[["2026-12-10","EPA","36XYZB696","LCD ASSY BOE","17","Người mượn 7","Đã trả",""]]},
- sn:{cols:[C("QCI_SN"),C("QCI_PN_1"),C("QCI_WO"),C("Model"),C("Line"),C("Status",null,"pill"),C("Print_Seq",null,"num"),C("TransDateTime"),C("PO"),C("TieGroup")],
-  rows:[["DEMO0001X553","36XYZA49","302005144","M700","L11","05","1","20251115140125","BTR","1BHH1"]]},
- dri:{cols:[C("Station",["Station","工站","Station"]),C("Area",["Area","区域","Area"]),C("AEME","AE/ME","pill"),C("IR","IR DRI"),C("CPTO","CPTO DRI"),chk("P1"),chk("P2"),chk("P3"),chk("P4"),chk("P5")],
-  rows:[["Căn chỉnh khung","Module","ME","DRI-01","CP-02","✓","✓","✓","✓","✓"]]},
- assign:{cols:[C("Ph",["Giai đoạn","阶段","Phase"],"pill"),C("Team",["Team","团队","Team"]),C("DRI"),C("L1","Line 1"),C("L2","Line 2"),C("L3","Line 3")],
-  rows:[["Giai đoạn FBU","Cell/HSG","DRI-08","","Fitcheck","Cell"]]},
- fcn:{cols:[C("No","FCN #","num"),C("Site"),C("Date",["Ngày yêu cầu","申请日期","Request date"]),C("Req",["Người yêu cầu","申请人","Requester"]),C("Dept",["Bộ phận","部门","Dept."]),C("Build",null,"pill"),C("Proj",["Dự án","项目","Project"]),C("Station",["Station","工站","Station"]),C("Pri",["Ưu tiên","优先级","Priority"],"pill"),
-  C("Why",["Lý do thay đổi","变更原因","Change reason"]),C("What",["Nội dung","内容","Content"]),C("Vendor",null,"pill"),C("CT",["Ảnh hưởng CT","对 CT 的影响","CT impact"]),C("St",["Trạng thái","状态","Status"],"pill")],
-  rows:[["1","Site 1","2026-11-23","Người yêu cầu 5","ME","NPI","P91","Kiểm tra keo","High","Giảm lỗi thao tác","Thêm chương trình tự chuyển","Vendor D","Giảm 2 giây CT","Pending"]]},
- downtime:{cols:[C("Wk",["Tuần","周","Week"]),C("Grp",["Nhóm","组别","Group"],"pill"),C("Min",["Phút","分钟","Minutes"],"num"),C("Why",["Nguyên nhân","原因","Cause"]),C("Note",["Ghi chú","备注","Note"])],
-  rows:[["W47","TFT","129","Đổi model",""]]},
- lesson:{cols:[C("Date",["Ngày","日期","Date"]),C("Type",["Loại","类别","Type"],"pill"),C("Title",["Tiêu đề","标题","Title"]),C("Who",["Người phụ trách","负责人","Owner"]),C("St",["Trạng thái","状态","Status"],"pill"),C("Det",["Chi tiết","详情","Details"])],
-  rows:[["2026-11-20","Lesson","Sai vị trí jig khi đổi model","Người A","Closed","Thêm bước kiểm tra vị trí trước khi chạy."]]},
- sop:{files:true,cols:[C("Name",["Tên file","文件名","File name"]),C("Type",["Loại","类型","Type"],"pill"),C("Size",["Dung lượng","大小","Size"],"num"),C("By",["Người tải","上传人","Uploaded by"]),C("Date",["Ngày","日期","Date"]),C("X","","del")],
-  rows:[["SOP_xu_ly_va_bao_phe_vat_tu.pptx","SOP","1.8 MB","Mẫu","2026-12-01",""]]}
+const YN=(k,l,o)=>C(k,l,"text",{enum:["Y","N"],...o});
+const INT=(k,l,o)=>C(k,l,"num",{int:1,min:0,...o});
+const DATE=(k,l,o)=>C(k,l,"text",{date:1,...o});
+const HINT={
+ apn:["dạng 620-02288 (3 số - 4/5 số)","格式 620-02288（3位-4/5位）","like 620-02288 (3 digits - 4/5 digits)"],
+ qpn:["dạng 36PWYLAPLT0 (2 số + 9 ký tự chữ/số in hoa)","格式 36PWYLAPLT0（2位数字+9位大写字母/数字）","like 36PWYLAPLT0 (2 digits + 9 capital letters/digits)"],
+ proj:["dạng J616(PWZJ)","格式 J616(PWZJ)","like J616(PWZJ)"],
+ stage:["dạng “PWZJ PRB” (mã dự án + stage)","格式“PWZJ PRB”（项目代码+阶段）","like “PWZJ PRB” (project code + stage)"],
+ batch:["dạng 3AFU, 1BFCU (1 số + 3–5 ký tự in hoa)","格式 3AFU、1BFCU（1位数字+3–5位大写）","like 3AFU, 1BFCU (1 digit + 3–5 capitals)"],
+ wo:["đúng 9 chữ số","恰好 9 位数字","exactly 9 digits"],po:["đúng 10 chữ số","恰好 10 位数字","exactly 10 digits"],
+ ppid:["8–30 ký tự chữ in hoa/số, không dấu cách","8–30 位大写字母/数字，无空格","8–30 capital letters/digits, no spaces"],
+ line:["dạng K21, J11 (1 chữ + 2 số)","格式 K21、J11（1字母+2数字）","like K21, J11 (1 letter + 2 digits)"],
+ week:["dạng W47 (W1–W53)","格式 W47 (W1–W53)","like W47 (W1–W53)"],
+ sn:["chữ in hoa, số, dấu gạch","大写字母、数字、连字符","capital letters, digits, hyphen"],
+ prog:["3–5 ký tự chữ in hoa/số, vd PWYY","3–5 位大写字母/数字，如 PWYY","3–5 capitals/digits, e.g. PWYY"],
+ fxid:["chữ/số/gạch, vd FX-745","字母/数字/连字符，如 FX-745","letters/digits/hyphen, e.g. FX-745"],
+ dt14:["14 chữ số yyyymmddhhmmss","14位数字 yyyymmddhhmmss","14 digits yyyymmddhhmmss"],two:["2 chữ số, vd 05","2位数字，如 05","2 digits, e.g. 05"]
 };
-const GROUPS=[["g_fx",[["machines","⚙"],["fxstatus","✎"]]],["g_mt",[["materials","▦"],["borrow","⇄"],["sn","#"]]],["g_dri",[["dri","☺"],["assign","▤"]]],["g_chg",[["fcn","▣"],["downtime","◷"],["lesson","💡"]]],["g_doc",[["sop","▤"]]]];
+const R={apn:/^\d{3}-\d{4,5}$/,qpn:/^\d{2}[A-Z0-9]{9}$/,proj:/^J\d{3}\([A-Z0-9]{3,5}\)$/,stage:/^[A-Z0-9]{3,5} [A-Za-z0-9]+$/,batch:/^\d[A-Z0-9]{3,5}$/,wo:/^\d{9}$/,po:/^\d{10}$/,ppid:/^[A-Z0-9]{8,30}$/,line:/^[A-Z]\d{2}$/,week:/^W([1-9]|[1-4]\d|5[0-3])$/,sn:/^[A-Z0-9-]+$/,prog:/^[A-Z0-9]{3,5}$/,fxid:/^[A-Za-z0-9._-]+$/,dt14:/^\d{14}$/,two:/^\d{2}$/};
+const pc=(k,l,rk,o)=>C(k,l,"text",{pat:R[rk],hint:HINT[rk],...o});
+const STAGES=["PRB","OVB","PVT","Drop1","P1","MP"];
+const TEAMS=["TFT","DHA","EPA","Housing","Robot","R&E"];
+const LINES=["Cell","HSG","DHA","2in1","FPA","PM"];
+const MTEAM=["PM","Cell/HSG","DHA","FPA","Material"];
+const SCHEMA={
+ schedule:{cols:[C("Site",null,"text",{req:1}),C("Project",null,"text",{req:1}),C("Area",null,"text",{req:1}),pc("Line",null,"line",{req:1}),C("Stage",null,"text",{enum:STAGES}),DATE("EIH"),DATE("MIH"),C("Construction",null,"text",{enum:["Not started","Ongoing","Done"]}),DATE("LBU Start"),DATE("LBU end"),DATE("Input Date"),INT("Total Data"),INT("Pending Data"),INT("Available"),INT("Approved"),INT("Rejected"),INT("Deviated"),C("LBU %",null,"num",{min:0,max:100})],
+  rr:(g)=>{const o={};if(g("LBU Start")&&g("LBU end")&&g("LBU end")<g("LBU Start"))o["LBU end"]=["LBU end phải ≥ LBU Start","LBU end 不能早于 LBU Start","LBU end must be ≥ LBU Start"];
+   const tot=+g("Total Data")||0,sum=["Pending Data","Available","Approved","Rejected","Deviated"].reduce((a,k)=>a+(+g(k)||0),0);if(g("Total Data")&&sum>tot)o["Total Data"]=["Tổng các cột trạng thái đang lớn hơn Total Data","各状态之和大于 Total Data","Status columns add up to more than Total Data"];return o},
+  rrd:[["LBU end ≥ LBU Start","LBU end ≥ LBU Start","LBU end ≥ LBU Start"],["Pending + Available + Approved + Rejected + Deviated ≤ Total Data","Pending + Available + Approved + Rejected + Deviated ≤ Total Data","Pending + Available + Approved + Rejected + Deviated ≤ Total Data"]],
+  rows:[["QCMT","J91P","CR","K21","PRB","2026-12-01","2026-12-03","Ongoing","2026-12-08","2026-12-12","2026-12-05","120","20","60","30","5","5","25"]]},
+ machines:{cols:[C("Sites",["Sites","地点","Sites"],"text",{req:1}),C("Section",null,"text",{req:1}),pc("Line",null,"line",{req:1}),C("Station name",null,"text",{req:1}),C("Equipment name",null,"text",{req:1}),pc("SN#",null,"sn",{req:1,uni:1,al:["sn"]}),C("Vendor",null,"pill",{req:1}),INT("QPL"),
+  C("Equipment weight(kg)",null,"num",{min:0}),C("Length",null,"num",{min:1}),C("Width",null,"num",{min:1}),C("Height",null,"num",{min:1}),
+  C("Area(L*W m^2)",["Area (L×W m²)","面积 (L×W m²)","Area (L×W m²)"],"calc",{al:["Area(L*W m^2)"],fn:(r,g)=>{const v=(parseFloat(g("Length"))||0)*(parseFloat(g("Width"))||0)/1e6;return v?v.toFixed(3):""}}),
+  C("RFT item"),C("Reason"),C("Remark")],
+  skip:g=>g("Sites")==="地点",
+  rr:g=>g("RFT item")&&!g("Reason")?{Reason:["Có RFT item thì phải ghi Reason","填写了 RFT item 就必须填写 Reason","Reason is required when an RFT item is entered"]}:{},
+  rrd:[["Có RFT item → bắt buộc Reason","有 RFT item → 必填 Reason","RFT item filled → Reason required"]],
+  rows:[["QCMT","Cell","K21","Dán LED","Dán LED #1","SN87439B","Vendor A","2","436","600","992","1749","","Thay robot","Giảm cycle time",""]]},
+ fxstatus:{cols:[INT("ID",null,{req:1,uni:1,min:1}),C("Fixture",null,"text",{req:1}),pc("Fixture ID",null,"fxid",{req:1,uni:1}),C("Vendor",null,"pill",{req:1}),chk("CAL"),chk("PFILM"),chk("FIT"),chk("FAI"),chk("VAC"),chk("CPK"),C("CPK-B",null,"num",{min:0}),C("CPK-N",null,"num",{min:0}),chk("GRR"),C("GRR-B",null,"num",{min:0}),C("GRR-N",null,"num",{min:0}),chk("COR"),C("COR-B",null,"num",{min:0}),C("COR-N",null,"num",{min:0}),C("CM DRI"),C("SI DRI"),C("APL DRI")],
+  rows:[["1","Jig căn chỉnh _2","FX-745","Vendor D","✓","✓","✓","✓","✓","","","","","","","","","","DRI-04","DRI-11","DRI-02"]]},
+ bom:{cols:[pc("Program",null,"prog",{req:1}),C("Process Area",null,"text",{req:1}),C("Process Stage",null,"text",{enum:STAGES}),C("Type",null,"text",{al:["Type "]}),C("parts name",null,"text",{req:1}),pc("APN",null,"apn",{multi:1}),pc("QPN",null,"qpn",{req:1}),C("DES"),C("Vendor",null,"pill"),C("Color (If have)",null,"text",{enum:["A","B","N"]}),INT("TTL QTY"),C("Remark")],
+  rows:[["PWYY","CR","MP","FBU","HSG","604-52101\n810-22963","53PWYHA13G0","ASSY,DSPL HSG,PF-CLUTCH","Vendor A","B","15",""]]},
+ materials:{cols:[pc("Stage",null,"stage",{req:1,fill:1}),INT("ITEM",null,{min:1,al:["item"]}),pc("Project",null,"proj",{req:1}),pc("APN",null,"apn",{req:1}),pc("QPN",null,"qpn",{req:1}),C("Name",null,"text",{req:1}),C("color",["Color","颜色","Color"],"text",{enum:["A","B","N"]}),INT("Q'ty",null,{min:1,req:1}),pc("Batch",null,"batch"),C("WH",null,"text",{enum:["PE01","PE02","PE03"]}),C("Factory",null,"text",{enum:["F1","F6"]}),INT("LCM TTL"),
+  YN("AME agree"),YN("TPM agree"),YN("SA state"),C("Current state",null,"text",{enum:["On hand","Scrap Completed"],al:["Currect state"],alias:{"scrap complete":"Scrap Completed","on-hand":"On hand"}}),pc("WO",null,"wo"),C("Sales"),pc("PO",null,"po"),pc("PPID",null,"ppid"),C("Remark"),C("Scrap process")],
+  rr:g=>g("Current state")==="Scrap Completed"&&g("Scrap process")!=="Done"?{"Scrap process":["Đã Scrap Completed thì Scrap process phải là Done","状态为 Scrap Completed 时 Scrap process 必须为 Done","Scrap process must be Done when state is Scrap Completed"]}:{},
+  rrd:[["Current state = Scrap Completed → Scrap process = Done","Current state = Scrap Completed → Scrap process = Done","Current state = Scrap Completed → Scrap process = Done"]],
+  rows:[["PWZJ PRB","1","J616(PWZJ)","620-02288","36PWYLAPLT0","P91 LCD ASSY","N","39","1BFU","PE03","F6","213","N","N","Y","On hand","336477996","","6000646875","DEMOPRB597","",""]]},
+ borrow:{cols:[DATE("Date",["Ngày","日期","Date"],{req:1}),C("Group",["Nhóm","组别","Group"],"text",{enum:TEAMS,req:1}),pc("QPN",null,"qpn"),C("Name",["Tên liệu","物料名称","Material"],"text",{req:1}),INT("Qty",["SL","数量","Qty"],{min:1,req:1}),C("Borrower",["Người mượn","借用人","Borrower"],"text",{req:1}),C("Status",["Trạng thái","状态","Status"],"text",{enum:["Borrowed","Returned"],req:1}),C("Note",["Ghi chú","备注","Note"])],
+  rows:[["2026-12-10","EPA","36XYZB696","LCD ASSY BOE","17","Người mượn 7","Returned",""]]},
+ sn:{cols:[pc("QCI_SN",null,"sn",{req:1,uni:1}),C("QCI_PN_1"),C("QCI_WO"),C("Model"),pc("Line",null,"line"),pc("Status",null,"two"),INT("Print_Seq"),pc("TransDateTime",null,"dt14"),C("PO"),C("TieGroup")],
+  rows:[["DEMO0001X553","36XYZA49","302005144","M700","L11","05","1","20251115140125","BTR","1BHH1"]]},
+ dri:{cols:[C("Station",null,"text",{req:1}),C("Area"),C("AE/ME",null,"text",{enum:["AE","ME"]}),C("IR DRI"),C("CPTO DRI"),chk("P1"),chk("P2"),chk("P3"),chk("P4"),chk("P5")],
+  rows:[["Căn chỉnh khung","Module","ME","DRI-01","CP-02","✓","✓","✓","✓","✓"]]},
+ assign:{cols:[C("Phase",["Giai đoạn","阶段","Phase"]),C("Team",null,"text",{enum:MTEAM,req:1,fill:1}),C("DRI",null,"text",{req:1}),C("Line 1",null,"text",{al:["line"]}),C("Line 2"),C("Line 3")],
+  rows:[["FBU","Cell/HSG","Paul Feng","Cell","",""]]},
+ fcn:{cols:[INT("FCN #",null,{req:1,uni:1,min:1}),C("Requested site",null,"text",{req:1}),DATE("Requested date",null,{req:1}),C("Requestor",null,"text",{req:1}),C("Department",null,"text",{req:1}),C("Build",null,"pill"),C("Project"),C("Station ID"),C("Station Description"),C("Category"),C("Priority",null,"text",{enum:["High","Medium","Low"],req:1}),C("Reason for change",null,"text",{req:1}),C("Change description"),C("DFM/SW version before"),C("DFM/SW version after"),C("Diagram before",null,"text",{al:["before","diagram"]}),C("Diagram after",null,"text",{al:["after","diagram"]}),C("Vendor",null,"pill"),C("Vendor DRI"),C("CT/Process Impact"),C("CM approver"),DATE("CM approve date"),C("Apple approver"),DATE("Apple approved date"),C("FCN status",null,"text",{enum:["Pending","Submitted","Closed"],req:1}),C("CCB #")],
+  skip:g=>/^(before|after)$/i.test(g("Diagram before"))||/^(before|after)$/i.test(g("Diagram after")),
+  rr:g=>{const o={};if(g("FCN status")==="Closed"&&!g("CM approve date"))o["CM approve date"]=["FCN Closed thì phải có CM approve date","FCN 已结案时必须填写 CM approve date","CM approve date is required when FCN is Closed"];
+   if(g("CM approve date")&&g("Requested date")&&g("CM approve date")<g("Requested date"))o["CM approve date"]=["Ngày duyệt phải ≥ ngày yêu cầu","批准日期不能早于申请日期","Approval date must be on/after the requested date"];return o},
+  rrd:[["FCN status = Closed → bắt buộc CM approve date","FCN status = Closed → 必填 CM approve date","FCN status = Closed → CM approve date required"],["CM approve date ≥ Requested date","CM approve date ≥ Requested date","CM approve date ≥ Requested date"]],
+  rows:[["1","QCMT","2026-11-23","Người yêu cầu 5","ME","NPI","J616(PWZJ)","ST-120","Kiểm tra keo","Process","High","Giảm lỗi thao tác","Thêm chương trình tự chuyển","v1.0","v1.1","","","Vendor D","DRI-04","Giảm 2 giây CT","","","","","Pending",""]]},
+ downtime:{cols:[pc("Week",["Tuần","周","Week"],"week",{req:1}),C("Group",["Nhóm","组别","Group"],"text",{enum:TEAMS,req:1}),INT("Minutes",["Phút","分钟","Minutes"],{req:1}),C("Cause",["Nguyên nhân","原因","Cause"],"text",{req:1}),C("Note",["Ghi chú","备注","Note"])],
+  rows:[["W47","TFT","129","Đổi model",""]]},
+ lesson:{cols:[DATE("Date",["Ngày","日期","Date"],{req:1}),C("Type",["Loại","类别","Type"],"text",{enum:["Lesson","Big issue","FA"],req:1}),C("Title",["Tiêu đề","标题","Title"],"text",{req:1}),C("Owner",["Người phụ trách","负责人","Owner"],"text",{req:1}),C("Status",["Trạng thái","状态","Status"],"text",{enum:["Open","Pending","Closed"],req:1}),C("Details",["Chi tiết","详情","Details"])],
+  rows:[["2026-11-20","Lesson","Sai vị trí jig khi đổi model","Người A","Closed","Thêm bước kiểm tra vị trí trước khi chạy."]]},
+ sop:{files:true,cols:[C("Name",["Tên file","文件名","File name"],"text",{req:1}),C("Type",["Loại","类型","Type"],"text",{enum:["SOP Thao tác","SOP Bảo dưỡng","SOP FBU","Báo phế","Biểu mẫu","PPT lesson"],req:1}),C("Size",["Dung lượng","大小","Size"],"num"),C("By",["Người tải","上传人","Uploaded by"]),DATE("Date",["Ngày","日期","Date"],{req:1}),C("X","","del")],
+  rows:[["SOP_xu_ly_va_bao_phe_vat_tu.pptx","Báo phế","1.8 MB","Mẫu","2026-12-01",""]]}
+};
+SCHEMA.sop.cols[2]=C("Size",["Dung lượng","大小","Size"]);
+const KI={};for(const p in SCHEMA){KI[p]={};SCHEMA[p].cols.forEach((c,j)=>KI[p][c.k]=j)}
+const GROUPS=[["g_plan",[["schedule","◔"]]],["g_fx",[["machines","⚙"],["fxstatus","✎"]]],["g_mt",[["bom","☰"],["materials","▦"],["borrow","⇄"],["sn","#"]]],["g_dri",[["dri","☺"],["assign","▤"]]],["g_chg",[["fcn","▣"],["downtime","◷"],["lesson","💡"]]],["g_doc",[["sop","▤"]]]];
 const clone=o=>JSON.parse(JSON.stringify(o));
+const DBKEY="p91p_db3";
 let DB={};
-function loadDB(){let s=null;try{s=JSON.parse(localStorage.getItem("p91p_db"))}catch(e){}DB={};for(const k in SCHEMA)DB[k]=(s&&s[k])||clone(SCHEMA[k].rows)}
-const saveDB=()=>localStorage.setItem("p91p_db",JSON.stringify(DB));
+function loadDB(){let s=null;try{s=JSON.parse(localStorage.getItem(DBKEY))}catch(e){}DB={};for(const k in SCHEMA)DB[k]=(s&&s[k])||clone(SCHEMA[k].rows)}
+const saveDB=()=>localStorage.setItem(DBKEY,JSON.stringify(DB));
 loadDB();
-const ST={}; // trạng thái UI từng trang
-const st=p=>ST[p]||(ST[p]={q:"",col:"",pg:0,sel:new Set()});
+const getter=(p,r)=>k=>String(r[KI[p][k]]??"").trim();
+const ST={};const st=p=>ST[p]||(ST[p]={q:"",col:"",pg:0,sel:new Set(),err:false});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PS=10;let cur="overview";
 
+/* ---- kiểm tra quy tắc ---- */
+function validDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+"T00:00:00Z");return !isNaN(d)&&d.toISOString().slice(0,10)===v}
+function checkCell(p,col,v,r){
+ if(["ck","calc","del"].includes(col.t))return"";v=String(v??"").trim();
+ if(!v)return col.req?T("e_req"):"";
+ if(col.enum&&!col.enum.includes(v))return T("e_enum",{v:col.enum.join(" / ")});
+ if(col.date&&!validDate(v))return T("e_date");
+ if(col.t==="num"){const n=Number(v.replace(/,/g,""));if(isNaN(n))return T("e_num");if(col.int&&!Number.isInteger(n))return T("e_int");if(col.min!=null&&n<col.min)return T("e_min",{n:col.min});if(col.max!=null&&n>col.max)return T("e_max",{n:col.max})}
+ if(col.pat){const parts=col.multi?v.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean):[v];if(!parts.every(x=>col.pat.test(x)))return T("e_pat",{h:L(col.hint)})}
+ if(col.uni){const j=KI[p][col.k];if(DB[p].filter(x=>String(x[j]??"").trim()===v).length>1)return T("e_uni")}
+ return""}
+function rowErrs(p,i){const S=SCHEMA[p],r=DB[p][i],o={};
+ S.cols.forEach((c,j)=>{const m=checkCell(p,c,r[j],r);if(m)o[j]=m});
+ if(S.rr){const x=S.rr(getter(p,r));for(const k in x){const j=KI[p][k];if(!o[j])o[j]=L(x[k])}}return o}
+function errCount(p){let n=0;DB[p].forEach((_,i)=>n+=Object.keys(rowErrs(p,i)).length);return n}
+
 /* ============ Hiển thị ô ============ */
 function pillCls(v){v=String(v).toLowerCase();
- if(["pending","high","cao"].includes(v))return"am";if(["submitted"].includes(v))return"am";
- if(["closed","đã trả","done","ok"].includes(v))return"gr";if(["rejected","từ chối","chưa trả"].includes(v))return"rd";return""}
-function cell(col,v,r,i,j){
+ if(["pending","high","submitted","borrowed"].includes(v))return"am";
+ if(["closed","returned","done","on hand"].includes(v))return"gr";if(["rejected","scrap completed"].includes(v))return"rd";return""}
+function cell(p,col,v,r,i,j,err){
  if(col.t==="ck")return `<td class="ck" data-ck="${i},${j}">${v==="✓"?"✓":'<span style="color:#c4cbd8">–</span>'}</td>`;
- if(col.t==="calc")return `<td class="num">${esc(col.fn(r))}</td>`;
+ if(col.t==="calc")return `<td class="num">${esc(col.fn(r,getter(p,r)))}</td>`;
  if(col.t==="del")return `<td><button class="btn d sm" data-del1="${i}">${T("del")}</button></td>`;
+ if(col.enum){const opts=[""].concat(col.enum);if(v&&!col.enum.includes(v))opts.push(v);
+  return `<td class="${err?"bad":""}" ${err?`title="${esc(err)}"`:""}><select data-ej="${i},${j}">${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></td>`}
  const inner=col.t==="pill"&&v!==""?`<span class="pill ${pillCls(v)}">${esc(v)}</span>`:esc(v);
- return `<td ${col.t==="num"?'class="num"':""} contenteditable="plaintext-only" data-e="${i},${j}">${inner}</td>`}
-const cellText=(col,r,j)=>col.t==="calc"?col.fn(r):col.t==="del"?"":r[j]??"";
+ return `<td class="${col.t==="num"?"num":""}${err?" bad":""}" ${err?`title="${esc(err)}"`:""} contenteditable="plaintext-only" data-e="${i},${j}" style="${col.multi?"white-space:pre-line":""}">${inner}</td>`}
+const cellText=(p,col,r,j)=>col.t==="calc"?col.fn(r,getter(p,r)):col.t==="del"?"":r[j]??"";
 
 /* ============ Trang bảng ============ */
 function visible(p){const s=st(p),S=SCHEMA[p],q=s.q.toLowerCase();
- return DB[p].map((r,i)=>({r,i})).filter(o=>{if(!q)return true;
-  if(s.col!==""){const j=+s.col;return String(cellText(S.cols[j],o.r,j)).toLowerCase().includes(q)}
-  return S.cols.some((c,j)=>String(cellText(c,o.r,j)).toLowerCase().includes(q))})}
+ return DB[p].map((r,i)=>({r,i})).filter(o=>{
+  if(s.err&&!Object.keys(rowErrs(p,o.i)).length)return false;
+  if(!q)return true;
+  if(s.col!==""){const j=+s.col;return String(cellText(p,S.cols[j],o.r,j)).toLowerCase().includes(q)}
+  return S.cols.some((c,j)=>String(cellText(p,c,o.r,j)).toLowerCase().includes(q))})}
 function renderTable(p){
  const S=SCHEMA[p],s=st(p),vis=visible(p),pages=Math.max(1,Math.ceil(vis.length/PS));if(s.pg>=pages)s.pg=pages-1;
- const slice=vis.slice(s.pg*PS,s.pg*PS+PS),all=slice.length&&slice.every(o=>s.sel.has(o.i));
+ const slice=vis.slice(s.pg*PS,s.pg*PS+PS),all=slice.length&&slice.every(o=>s.sel.has(o.i)),errN=errCount(p);
  let extra="";
- if(p==="borrow"){const g={};["Housing","EPA","DHA","TFT","R&E","Robot"].forEach(x=>g[x]=[0,0]);
-  DB.borrow.forEach(r=>{if(String(r[6]).toLowerCase()==="đã trả")return;g[r[1]]=g[r[1]]||[0,0];g[r[1]][0]+=+r[4]||0;g[r[1]][1]++});
+ if(p==="borrow"){const g={};TEAMS.forEach(x=>g[x]=[0,0]);
+  DB.borrow.forEach(r=>{if(r[6]!=="Borrowed")return;g[r[1]]=g[r[1]]||[0,0];g[r[1]][0]+=+r[4]||0;g[r[1]][1]++});
   extra=`<div class="card" style="margin-bottom:14px"><h3>${L(["Tổng hợp: liệu đang mượn chưa trả theo nhóm","汇总：各组未归还的借料","Summary: borrowed material not yet returned, by group"])}</h3><div class="borrow">${Object.entries(g).map(([k,v])=>`<div class="card"><b>${v[0]}</b><span>${esc(k)} · ${v[1]} ${L(["phiếu","张","slips"])}</span></div>`).join("")}</div></div>`}
- if(S.files)extra=`<div class="drop"><div>${T("sopnote")}</div><br>${T("drop")} <select id="doctype"><option>SOP</option><option>${L(["Biểu mẫu","表单","Form"])}</option><option>PPT lesson</option></select><button class="btn p" id="docbtn">${T("choose")}</button><div style="margin-top:8px;font-size:12px">${T("types")}</div></div>`;
+ if(S.files)extra=`<div class="drop"><div>${T("sopnote")}</div><br>${T("drop")} <select id="doctype">${S.cols[1].enum.map(o=>`<option>${esc(o)}</option>`).join("")}</select><button class="btn p" id="docbtn">${T("choose")}</button><div style="margin-top:8px;font-size:12px">${T("types")}</div></div>`;
  return `<div class="head"><div><h2>${T(p)}</h2><p>${T("d_"+p)}</p></div><div class="acts">
-  <button class="btn" data-a="copy">${T("copy")}</button><button class="btn" data-a="imp">${T("imp")}</button><button class="btn" data-a="exp">${T("exp")}</button><button class="btn p" data-a="add">${T("add")}</button></div></div>
+  <button class="btn" data-a="rules">${T("rules")}</button><button class="btn" data-a="copy">${T("copy")}</button><button class="btn" data-a="imp">${T("imp")}</button><button class="btn" data-a="exp">${T("exp")}</button><button class="btn p" data-a="add">${T("add")}</button></div></div>
  ${extra}
  <div class="tool"><input data-a="q" value="${esc(s.q)}" placeholder="${T("search")}">
   <select data-a="col"><option value="">${T("filter")}</option>${S.cols.map((c,j)=>c.t==="del"?"":`<option value="${j}" ${String(s.col)===String(j)?"selected":""}>${esc(L(c.l))}</option>`).join("")}</select>
   <button class="btn d" data-a="delsel" ${s.sel.size?"":"disabled"}>${T("delsel")}${s.sel.size?" ("+s.sel.size+")":""}</button>
+  ${errN?`<button class="btn errb" data-a="errs">⚠ ${s.err?T("showall"):T("nerr",{n:errN})}</button>`:""}
   <span class="cnt">${s.sel.size?T("selcnt",{n:s.sel.size})+" · ":""}${T("rows",{n:vis.length})}</span></div>
- <div class="tw"><table><thead><tr><th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>${S.cols.map(c=>`<th>${esc(L(c.l))}</th>`).join("")}</tr></thead>
- <tbody>${slice.length?slice.map(o=>`<tr class="${s.sel.has(o.i)?"sel":""}"><td class="cb"><input type="checkbox" data-sel="${o.i}" ${s.sel.has(o.i)?"checked":""}></td>${S.cols.map((c,j)=>cell(c,o.r[j]??"",o.r,o.i,j)).join("")}</tr>`).join(""):`<tr><td colspan="${S.cols.length+1}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
+ <div class="tw"><table><thead><tr><th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>${S.cols.map(c=>`<th>${esc(L(c.l))}${c.req?'<span class="rq">*</span>':""}</th>`).join("")}</tr></thead>
+ <tbody>${slice.length?slice.map(o=>{const er=rowErrs(p,o.i);return `<tr class="${s.sel.has(o.i)?"sel":""}"><td class="cb"><input type="checkbox" data-sel="${o.i}" ${s.sel.has(o.i)?"checked":""}></td>${S.cols.map((c,j)=>cell(p,c,o.r[j]??"",o.r,o.i,j,er[j])).join("")}</tr>`}).join(""):`<tr><td colspan="${S.cols.length+1}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
  <div class="pager"><button class="btn sm" data-a="prev" ${s.pg<=0?"disabled":""}>${T("prev")}</button><span>${T("page",{a:s.pg+1,b:pages})}</span><button class="btn sm" data-a="next" ${s.pg>=pages-1?"disabled":""}>${T("next")}</button></div>`}
+
+/* ---- Cửa sổ "Quy tắc nhập liệu" ---- */
+function ruleText(c){
+ if(c.t==="ck")return T("r_ck");if(c.t==="calc")return T("r_calc");
+ const a=[];if(c.req)a.push(T("r_req"));
+ if(c.enum)a.push(T("r_enum",{v:c.enum.join(" / ")}));
+ else if(c.date)a.push(T("r_date"));
+ else if(c.t==="num"){a.push(c.int?T("r_int"):T("r_num"));if(c.min!=null)a.push(T("r_min",{n:c.min}));if(c.max!=null)a.push(T("r_max",{n:c.max}))}
+ else if(c.pat)a.push(L(c.hint));
+ if(c.multi)a.push(T("r_multi"));if(c.uni)a.push(T("r_uni"));
+ if(!a.length||(a.length===1&&c.req))a.push(T("r_free"));return a.join(" · ")}
+function showRules(p){const S=SCHEMA[p];const m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div><header><h4>${T("rl_title",{p:T(p)})}</h4><button class="btn sm" data-x>${T("rl_close")}</button></header><div class="bd"><p style="color:var(--mut)">${T("rl_note")}</p>
+ <table><thead><tr><th>${T("rl_col")}</th><th>${T("rl_rule")}</th></tr></thead><tbody>${S.cols.filter(c=>c.t!=="del").map(c=>`<tr><td><b>${esc(L(c.l))}</b>${c.req?'<span class="rq" style="color:#d23c3c"> *</span>':""}</td><td>${esc(ruleText(c))}</td></tr>`).join("")}</tbody></table>
+ ${S.rrd?`<h4 style="margin-top:14px">${T("rl_row")}</h4><ul>${S.rrd.map(x=>`<li>${esc(L(x))}</li>`).join("")}</ul>`:""}</div></div>`;
+ m.onclick=e=>{if(e.target===m||e.target.dataset.x!==undefined)m.remove()};document.body.appendChild(m)}
 
 /* ============ Tổng quan ============ */
 function renderOverview(){
- const M=DB.machines,rft=M.filter(r=>String(r[12]).trim()),stations=new Set(M.map(r=>r[2]).filter(Boolean)).size;
- const F=DB.fxstatus,okF=F.filter(r=>[4,6,8].every(j=>r[j]==="✓")).length;
- const mt=DB.materials,qty=mt.reduce((a,r)=>a+(+r[6]||0),0),scr=mt.filter(r=>/phế|scrap|报废/i.test(r[14])).length;
- const fc=DB.fcn,openF=fc.filter(r=>String(r[13]).toLowerCase()!=="closed").length;
- const dtw={};DB.downtime.forEach(r=>dtw[r[0]]=(dtw[r[0]]||0)+(+r[2]||0));const wks=Object.keys(dtw).sort(),last=wks[wks.length-1];
+ const g=(p,r,k)=>String(r[KI[p][k]]??"").trim();
+ const M=DB.machines,rft=M.filter(r=>g("machines",r,"RFT item")),stations=new Set(M.map(r=>g("machines",r,"Station name")).filter(Boolean)).size;
+ const F=DB.fxstatus,okF=F.filter(r=>["CAL","FAI","VAC"].every(k=>g("fxstatus",r,k)==="✓")).length;
+ const mt=DB.materials,qty=mt.reduce((a,r)=>a+(+g("materials",r,"Q'ty")||0),0),scr=mt.filter(r=>g("materials",r,"Current state")==="Scrap Completed").length;
+ const fc=DB.fcn,openF=fc.filter(r=>g("fcn",r,"FCN status")!=="Closed").length;
+ const dtw={};DB.downtime.forEach(r=>{const w=g("downtime",r,"Week");dtw[w]=(dtw[w]||0)+(+g("downtime",r,"Minutes")||0)});
+ const wks=Object.keys(dtw).sort((a,b)=>(+a.slice(1))-(+b.slice(1))),last=wks[wks.length-1];
  const pct=(a,b)=>b?Math.round(a/b*100):0;
  const card=(p,n,t,s)=>`<div class="card kpi"><a data-go="${p}"><b>${n}</b><span>${t}</span></a><span style="font-size:12px">${s}</span></div>`;
- const bars=(items)=>items.map(([l,a,b,txt])=>`<div class="br"><span class="l">${esc(l)}</span><span class="b"><i style="width:${pct(a,b)}%"></i></span><span class="v">${txt}</span></div>`).join("")||`<div class="empty">${T("noresult")}</div>`;
- const fxb=[["CAL",4],["PFILM",5],["FIT",6],["FAI",7],["VAC",8],["CPK",9],["GRR",10],["COR",11]].map(([n,j])=>[n,F.filter(r=>r[j]==="✓").length,F.length,F.filter(r=>r[j]==="✓").length+"/"+F.length]);
- const drb=[1,2,3,4,5].map(i=>{const a=DB.dri.filter(r=>r[4+i]==="✓").length;return["P"+i,a,DB.dri.length,pct(a,DB.dri.length)+"%"]});
- const cs={};mt.forEach(r=>{const k=r[14]||"—";cs[k]=(cs[k]||0)+1});const mb=Object.entries(cs).map(([k,v])=>[k,v,mt.length,v]);
- const fs={};fc.forEach(r=>{const k=r[13]||"—";fs[k]=(fs[k]||0)+1});
- const mx=Math.max(1,...wks.slice(-4).map(w=>dtw[w])),bw=wks.slice(-4);
+ const bars=items=>items.map(([l,a,b,txt])=>`<div class="br"><span class="l">${esc(l)}</span><span class="b"><i style="width:${pct(a,b)}%"></i></span><span class="v">${txt}</span></div>`).join("")||`<div class="empty">${T("noresult")}</div>`;
+ const fxb=["CAL","PFILM","FIT","FAI","VAC","CPK","GRR","COR"].map(n=>{const a=F.filter(r=>g("fxstatus",r,n)==="✓").length;return[n,a,F.length,a+"/"+F.length]});
+ const drb=[1,2,3,4,5].map(i=>{const a=DB.dri.filter(r=>g("dri",r,"P"+i)==="✓").length;return["P"+i,a,DB.dri.length,pct(a,DB.dri.length)+"%"]});
+ const cs={};mt.forEach(r=>{const k=g("materials",r,"Current state")||"—";cs[k]=(cs[k]||0)+1});const mb=Object.entries(cs).map(([k,v])=>[k,v,mt.length,v]);
+ const fs={};fc.forEach(r=>{const k=g("fcn",r,"FCN status")||"—";fs[k]=(fs[k]||0)+1});
+ const bw=wks.slice(-4),mx=Math.max(1,...bw.map(w=>dtw[w]));
  const svg=`<svg viewBox="0 0 ${Math.max(240,bw.length*90)} 170" width="100%">${bw.map((w,i)=>{const h=dtw[w]/mx*110,x=20+i*85;return `<rect x="${x}" y="${130-h}" width="46" height="${h}" rx="3" fill="#5ea0ff"/><text x="${x+23}" y="${122-h}" text-anchor="middle" font-size="11" fill="#445">${dtw[w]}</text><text x="${x+23}" y="150" text-anchor="middle" font-size="11" fill="#667">${esc(w)}</text>`}).join("")}</svg>`;
  return `<div class="head"><div><h2>${T("ov_title")}</h2><p>${T("ov_sub")}</p></div></div>
  <div class="grid kpis">
@@ -243,8 +344,8 @@ function renderOverview(){
   ${card("downtime",last?dtw[last]:0,T("k_d"),last||"—")}
  </div>
  <div class="card" style="margin-top:14px"><h3>${T("c_rft")}<a data-go="machines">${T("c_open")}</a></h3>
-  <div class="tw" style="max-height:260px;border:0"><table><thead><tr><th>Station</th><th>${L(["Thiết bị","设备","Equipment"])}</th><th>Vendor</th><th>RFT / New item</th><th>${L(["Lý do","原因","Reason"])}</th><th>${L(["Ghi chú","备注","Note"])}</th></tr></thead>
-  <tbody>${rft.length?rft.map(r=>`<tr><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><span class="pill">${esc(r[5])}</span></td><td>${esc(r[12])}</td><td>${esc(r[13])}</td><td>${esc(r[14])}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div></div>
+  <div class="tw" style="max-height:260px;border:0"><table><thead><tr><th>Station name</th><th>Equipment name</th><th>Vendor</th><th>RFT item</th><th>Reason</th><th>Remark</th></tr></thead>
+  <tbody>${rft.length?rft.map(r=>`<tr><td>${esc(g("machines",r,"Station name"))}</td><td>${esc(g("machines",r,"Equipment name"))}</td><td><span class="pill">${esc(g("machines",r,"Vendor"))}</span></td><td>${esc(g("machines",r,"RFT item"))}</td><td>${esc(g("machines",r,"Reason"))}</td><td>${esc(g("machines",r,"Remark"))}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div></div>
  <div class="grid row4">
   <div class="card"><h3>${T("c_fx")}<a data-go="fxstatus">${T("o")}</a></h3>${bars(fxb)}</div>
   <div class="card"><h3>${T("c_st")}<a data-go="dri">${T("o")}</a></h3>${bars(drb)}</div>
@@ -266,42 +367,75 @@ function render(){
  const c=$("content"),keep=c.scrollTop;c.innerHTML=cur==="overview"?renderOverview():renderTable(cur);c.scrollTop=keep}
 function go(p){cur=p;render();$("content").scrollTop=0}
 
-/* Sự kiện trong nội dung */
 $("content").addEventListener("click",e=>{
- const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);
+ const gg=e.target.closest("[data-go]");if(gg)return go(gg.dataset.go);
  const ck=e.target.closest("[data-ck]");if(ck){const[i,j]=ck.dataset.ck.split(",");DB[cur][i][j]=DB[cur][i][j]==="✓"?"":"✓";saveDB();return render()}
  const d1=e.target.closest("[data-del1]");if(d1){DB[cur].splice(+d1.dataset.del1,1);st(cur).sel.clear();saveDB();return render()}
  if(e.target.id==="docbtn")return $("docIn").click();
  const a=e.target.dataset.a;if(!a)return;const s=st(cur);
- if(a==="add"){DB[cur].push(SCHEMA[cur].cols.map(()=>""));saveDB();s.q="";s.col="";s.pg=Math.ceil(DB[cur].length/PS)-1;render()}
+ if(a==="add"){DB[cur].push(SCHEMA[cur].cols.map(()=>""));saveDB();s.q="";s.col="";s.err=false;s.pg=Math.ceil(DB[cur].length/PS)-1;render()}
  if(a==="prev"){s.pg--;render()}if(a==="next"){s.pg++;render()}
+ if(a==="errs"){s.err=!s.err;s.pg=0;render()}
+ if(a==="rules")showRules(cur);
  if(a==="delsel"&&s.sel.size&&confirm(T("delq",{n:s.sel.size}))){DB[cur]=DB[cur].filter((_,i)=>!s.sel.has(i));s.sel.clear();saveDB();render()}
  if(a==="exp")exportXlsx([cur]);
  if(a==="imp")$("fileIn").click();
- if(a==="copy"){const S=SCHEMA[cur],rows=visible(cur).map(o=>S.cols.map((c,j)=>cellText(c,o.r,j)).join("\t"));
+ if(a==="copy"){const S=SCHEMA[cur],rows=visible(cur).map(o=>S.cols.map((c,j)=>cellText(cur,c,o.r,j)).join("\t"));
   navigator.clipboard?.writeText([S.cols.map(c=>L(c.l)).join("\t"),...rows].join("\n")).then(()=>alert(T("copied")))}
  if(e.target.dataset.sel!==undefined){const i=+e.target.dataset.sel;e.target.checked?s.sel.add(i):s.sel.delete(i);render()}
  if(a==="all"){const on=e.target.checked;visible(cur).slice(s.pg*PS,s.pg*PS+PS).forEach(o=>on?s.sel.add(o.i):s.sel.delete(o.i));render()}
 });
 $("content").addEventListener("input",e=>{const a=e.target.dataset.a,s=st(cur);
  if(a==="q"){s.q=e.target.value;s.pg=0;const pos=e.target.selectionStart;render();const n=document.querySelector('[data-a="q"]');n.focus();n.setSelectionRange(pos,pos)}});
-$("content").addEventListener("change",e=>{const s=st(cur);if(e.target.dataset.a==="col"){s.col=e.target.value;s.pg=0;render()}});
-$("content").addEventListener("focusout",e=>{const d=e.target.dataset.e;if(!d)return;const[i,j]=d.split(",");const v=e.target.textContent.trim();
+$("content").addEventListener("change",e=>{const s=st(cur);
+ if(e.target.dataset.a==="col"){s.col=e.target.value;s.pg=0;render()}
+ if(e.target.dataset.ej){const[i,j]=e.target.dataset.ej.split(",");DB[cur][i][j]=e.target.value;saveDB();render()}});
+$("content").addEventListener("focusout",e=>{const d=e.target.dataset.e;if(!d)return;const[i,j]=d.split(",");const v=e.target.textContent.replace(/ /g," ").trim();
  if(DB[cur][i][j]!==v){DB[cur][i][j]=v;saveDB();render()}});
 
-/* Nhập / xuất Excel */
+/* ============ Nhập / xuất Excel (có chuẩn hóa theo quy tắc) ============ */
+const dstr=d=>new Date(d.getTime()+43200000).toISOString().slice(0,10);
+function normVal(col,v,fillPrev){
+ if(v instanceof Date)v=dstr(v);
+ if(typeof v==="number"){v=col.date&&v>20000&&v<80000?dstr(new Date(Math.round((v-25569)*864e5))):String(v)}
+ v=String(v??"");v=col.multi?v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join("\n"):v.replace(/\s+/g," ").trim();
+ if(col.t==="ck")return /^(✓|x|1|true|yes|y|ok|√)$/i.test(v)?"✓":"";
+ if(col.date&&/^\d{4}[\/.]\d{1,2}[\/.]\d{1,2}/.test(v)){const m=v.match(/^(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})/);v=`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`}
+ if(col.date&&/^\d{4}-\d{2}-\d{2}[ T]/.test(v))v=v.slice(0,10);
+ if(col.enum){const l=v.toLowerCase();const al=col.alias&&col.alias[l];if(al)return al;const f=col.enum.find(x=>x.toLowerCase()===l);if(f)return f;
+  if(col.enum.length===2&&col.enum[0]==="Y"){if(/^(yes|true|1)$/.test(l))return"Y";if(/^(no|false|0)$/.test(l))return"N"}}
+ if(col.pat&&col.pat.source.includes("A-Z")&&!col.pat.source.includes("a-z")&&!col.pat.source.includes("\\("))return v.toUpperCase();
+ return v}
+async function importInto(p,file){
+ const S=SCHEMA[p],norm=s=>String(s??"").toLowerCase().replace(/\s+/g," ").trim();
+ const names=S.cols.map(c=>[c.k,...(c.al||[]),...(Array.isArray(c.l)?c.l:[c.l])].map(norm).filter(Boolean));
+ const wb=XLSX.read(await file.arrayBuffer(),{cellDates:true});let best=null;
+ for(const sn of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",raw:true});
+  for(let h=0;h<Math.min(a.length,15);h++){const row=a[h].map(norm),used=new Set();
+   const map=S.cols.map((c,j)=>{if(c.t==="del"||c.t==="calc")return-1;const x=row.findIndex((v,ix)=>!used.has(ix)&&v&&names[j].includes(v));if(x>=0)used.add(x);return x});
+   const hits=map.filter(x=>x>=0).length;if(!best||hits>best.hits)best={hits,map,a,h}}}
+ if(!best||best.hits<2){best={hits:0,a:XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:true}),h:0,map:S.cols.map((c,j)=>c.t==="del"||c.t==="calc"?-1:j)}}
+ const out=[],prev={};
+ for(const r of best.a.slice(best.h+1)){
+  const vals=S.cols.map((c,j)=>best.map[j]>=0?normVal(c,r[best.map[j]]):"");
+  if(!vals.some(x=>x))continue;
+  const g=k=>vals[KI[p][k]];if(S.skip&&S.skip(g))continue;
+  if(vals.filter((v,j)=>v&&names[j].includes(norm(v))).length>=3)continue; // dòng tiêu đề lặp lại giữa bảng
+  S.cols.forEach((c,j)=>{if(c.fill){if(vals[j])prev[c.k]=vals[j];else if(prev[c.k])vals[j]=prev[c.k]}});
+  out.push(vals)}
+ const start=DB[p].length;DB[p].push(...out);saveDB();
+ let bad=0;for(let i=start;i<DB[p].length;i++)bad+=Object.keys(rowErrs(p,i)).length;
+ st(p).err=false;render();alert(T("impdone",{n:out.length})+(bad?T("impbad",{m:bad}):""));return{n:out.length,bad}}
 async function exportXlsx(pages){
- const sheets=pages.map(p=>{const S=SCHEMA[p];return[T(p).replace(/[\\\/\?\*\[\]:]/g,"-").slice(0,31),[S.cols.filter(c=>c.t!=="del").map(c=>L(c.l)),...DB[p].map(r=>S.cols.map((c,j)=>c.t==="del"?null:c.t==="calc"?c.fn(r):r[j]??"").filter((_,j)=>S.cols[j].t!=="del"))]]});
+ const sheets=pages.map(p=>{const S=SCHEMA[p],cs=S.cols.map((c,j)=>[c,j]).filter(([c])=>c.t!=="del");
+  return[T(p).replace(/[\\\/\?\*\[\]:]/g,"-").slice(0,31),[cs.map(([c])=>L(c.l)),...DB[p].map(r=>cs.map(([c,j])=>c.t==="calc"?c.fn(r,getter(p,r)):(c.t==="num"&&r[j]!==""&&!isNaN(+r[j])?+r[j]:r[j]??"")))]]});
  if(window.XLSX){const wb=XLSX.utils.book_new();sheets.forEach(([n,a])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),n));
   XLSX.writeFile(wb,pages.length>1?"91P_all.xlsx":`91P_${pages[0]}.xlsx`)}
  else{const csv=sheets[0][1].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=`91P_${pages[0]}.csv`;a.click()}}
 $("expall").onclick=()=>exportXlsx(Object.keys(SCHEMA));
-$("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!window.XLSX)return;
- try{const wb=XLSX.read(await f.arrayBuffer());const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}).slice(1).filter(r=>r.some(v=>String(v).trim()));
-  const S=SCHEMA[cur];const dels=S.cols.filter(c=>c.t!=="del");
-  a.forEach(r=>DB[cur].push(S.cols.map((c,j)=>{if(c.t==="del"||c.t==="calc")return"";let v=String(r[j]??"");if(c.t==="ck")v=/^(✓|x|1|true|yes|ok|y)$/i.test(v.trim())?"✓":"";return v})));
-  saveDB();render();alert(T("impdone",{n:a.length}))}catch(err){alert(T("imperr"))}};
-$("docIn").onchange=e=>{const t=$("doctype")?.value||"SOP";[...e.target.files].forEach(f=>DB.sop.push([f.name,t,f.size>1048576?(f.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(f.size/1024))+" KB","—",new Date().toISOString().slice(0,10),""]));e.target.value="";saveDB();render()};
+$("fileIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!window.XLSX)return;try{await importInto(cur,f)}catch(err){console.error(err);alert(T("imperr"))}};
+window.__importInto=importInto;
+$("docIn").onchange=e=>{const t=$("doctype")?.value||"SOP Thao tác";[...e.target.files].forEach(f=>DB.sop.push([f.name,t,f.size>1048576?(f.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(f.size/1024))+" KB","—",new Date().toISOString().slice(0,10),""]));e.target.value="";saveDB();render()};
 
 /* Tìm kiếm toàn cục */
 $("gs").addEventListener("input",()=>{const q=$("gs").value.trim().toLowerCase(),r=$("res");if(!q){r.hidden=true;return}
@@ -311,7 +445,7 @@ $("res").addEventListener("click",e=>{const d=e.target.closest("[data-h]");if(!d
 document.addEventListener("click",e=>{if(!e.target.closest(".gs"))$("res").hidden=true});
 $("nav").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a)go(a.dataset.go)});
 $("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("p91p_lang",lang);render()};
-$("reset").onclick=()=>{if(confirm(T("resetq"))){localStorage.removeItem("p91p_db");loadDB();for(const k in ST)delete ST[k];render()}};
+$("reset").onclick=()=>{if(confirm(T("resetq"))){localStorage.removeItem(DBKEY);loadDB();for(const k in ST)delete ST[k];render()}};
 render();
 </script>
 </body>
