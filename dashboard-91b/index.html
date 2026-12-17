@@ -87,6 +87,14 @@ td[class*="pe-"] select{background:transparent;border-color:transparent;font-wei
 .rep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}.rep h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .rep table{min-width:0}.rep th{position:static;background:#e9ecf1;text-align:center}.rep td{white-space:normal}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{from{background:#fff2a8}to{background:transparent}}
+.lr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(30,50,100,.06)}
+.lr h3{margin:0 0 10px;font-size:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lr h5{margin:16px 0 6px;font-size:14px}
+.lr table{min-width:0}.lr th{position:static;text-align:center;color:#fff;white-space:normal;padding:8px 6px;border:1px solid #fff}.lr td{text-align:center;padding:7px 8px;border:1px solid #e2e6ef;white-space:nowrap}
+.lr .h0{background:#19c2c2;color:#08333a}.lr .hP{background:#f2a63a;color:#3a2600}.lr .hA{background:#1b86c9}.lr .hG{background:#2e8b3d}.lr .hD{background:#8e3fc4}.lr .hR{background:#e0403a}
+.lr td.s-Approved,.lr td.cG{background:#2ea043;color:#fff;font-weight:600}.lr td.s-Pending{background:#f2a63a}.lr td.s-Available{background:#1b86c9;color:#fff}.lr td.s-Rejected{background:#e0403a;color:#fff}.lr td.s-Deviated{background:#8e3fc4;color:#fff}.lr td.s-{background:#eef0f4}
+.lr .lgd{display:grid;grid-template-columns:110px 1fr;gap:3px 10px;margin:12px 0;font-size:12.5px;align-items:center}.lr .lgd b{padding:3px 8px;text-align:center;color:#fff;border-radius:3px}
+.lr .st{display:inline-block;padding:1px 10px;border-radius:4px;font-weight:600}.st.ok{background:#4be06a}.st.no{background:#f5d9a6}
+.lr td.l{text-align:left}.lr .sel{margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lr .sel select{padding:8px 12px;border:1.5px solid #d5dcea;border-radius:12px;font-size:14px}
 /* ===== giao diện thân thiện ===== */
 body{background:linear-gradient(180deg,#f2f6ff,#f7f8fc 240px)}
 aside{background:linear-gradient(180deg,#14224a,#0f1a38)}
@@ -172,7 +180,13 @@ s_overview:["Tổng quan","总览","Overview"],s_fixture:["Fixture","治具","Fi
 t_lbu:["Lịch LBU theo line","各产线 LBU 排程","LBU schedule by line"],
 t_fx_list:["List","清单","List"],t_fx_rft:["RFT list","RFT 清单","RFT list"],t_fx_spare:["Spare part","备件","Spare part"],t_fx_cons:["Consumable","耗材","Consumable"],t_fx_bom:["BOM","BOM","BOM"],
 t_mt_list:["List (MIH / Moki)","清单 (MIH / Moki)","List (MIH / Moki)"],t_mt_track:["Theo dõi","跟踪","Tracking"],t_mt_borrow:["Mượn liệu","借料","Borrowing"],t_mt_sop:["SOP","SOP","SOP"],t_mt_scrap:["Báo phế","报废","Scrap"],
-t_fb_data:["Data list","数据清单","Data list"],t_fb_vendor:["Danh sách khách / vendor","客户 / 供应商名单","Customer / vendor list"],t_fb_prog:["Tiến độ","进度","Progress"],t_fb_rej:["Reject record","Reject 记录","Reject record"],t_fb_hc:["Nhân lực","人力","Manpower"],
+t_fb_data:["Data list","数据清单","Data list"],t_fb_vendor:["Danh sách khách / vendor","客户 / 供应商名单","Customer / vendor list"],t_fb_rpt:["Báo cáo theo dây chuyền","产线报告","Line report"],
+rpt_t:["Line Bring Up Status Report","Line Bring Up Status Report","Line Bring Up Status Report"],rpt_sel:["Chọn dây chuyền:","选择产线：","Select line:"],rpt_all:["Tất cả dây chuyền","全部产线","All lines"],
+rpt_note:["Báo cáo tự cập nhật từ Tổng quan, Fixture, Material, Escalation và Data list – không cần nhập thêm.","报告自动取自总览、治具、物料、升级与 Data list，无需重复录入。","The report updates itself from Overview, Fixture, Material, Escalation and Data list – no extra entry."],
+rpt_1:["1. Line schedule & LBU Summary","1. Line schedule & LBU Summary","1. Line schedule & LBU Summary"],rpt_2:["2. Escalation Status","2. Escalation Status","2. Escalation Status"],rpt_3:["3. Fixture EIH Status","3. Fixture EIH Status","3. Fixture EIH Status"],rpt_4:["4. LBU Material on hand status","4. LBU Material on hand status","4. LBU Material on hand status"],rpt_5:["5. LBU data collection progress status","5. LBU data collection progress status","5. LBU data collection progress status"],
+rpt_na:["NA (không có vấn đề đang mở)","NA（无未结问题）","NA (no open issue)"],rpt_done:["Done","Done","Done"],rpt_pend:["Chưa xong","未完成","Not done"],rpt_nodata:["Chưa có dữ liệu ở Data list cho dây chuyền này.","该产线在 Data list 中暂无数据。","No Data list rows for this line yet."],rpt_none:["Chưa có dây chuyền nào ở Tổng quan.","总览中还没有产线。","No line in the overview yet."],
+lg_Pending:["Chờ upload dữ liệu, ngày là ngày dự kiến upload","等待上传数据，日期为预计上传日期","Pending data upload, date is the expected upload date"],lg_Available:["Đã upload lên radar, chờ A-AME review","已上传至 radar，待 A-AME 审核","Data uploaded on radar, pending A-AME review"],lg_Approved:["Dữ liệu đã được duyệt","数据已批准","Data approved"],lg_Rejected:["Bị từ chối, cần thu thập lại và update lên radar","被拒绝，需重新收集并更新 radar","Data rejected, need re-collect and update to radar for A-AME review"],lg_Deviated:["Đã duyệt, cần tối ưu thêm","已批准，需进一步优化","Data approved, further optimization"],
+t_fb_prog:["Tiến độ","进度","Progress"],t_fb_rej:["Reject record","Reject 记录","Reject record"],t_fb_hc:["Nhân lực","人力","Manpower"],
 t_os_hc:["Vendor HC","供应商人数","Vendor HC"],t_os_list:["OSS list (Key person)","OSS 清单 (关键人员)","OSS list (Key person)"],t_os_esc:["Escalation","升级","Escalation"],
 t_sop_op:["SOP Thao tác","操作 SOP","Operation SOP"],t_sop_mt:["SOP Bảo dưỡng","保养 SOP","Maintenance SOP"],t_sop_fbu:["SOP FBU","FBU SOP","FBU SOP"],
 t_kho:["Kho","仓库","Warehouse"],
@@ -359,6 +373,7 @@ const SCHEMA={
   rows:[["1","M101P","C21","PRB","Trim Height Inspection_2","FX-745","Vendor A","Rejected","Approved","Approved","Pending","Available","","","","","","","","","","Paul Feng","Paul Feng","Paul Feng"]]},
  fb_vendor:{cols:[C("Name",["Tên","名称","Name"],"text",{req:1,uni:1}),ENUM("Type",["Loại","类型","Type"],["Vendor","Customer"],{req:1}),C("Contact",["Người liên hệ","联系人","Contact"]),pc("Phone",["Điện thoại","电话","Phone"],"phone"),pc("Email",null,"mail"),C("Site"),C("Remark",["Ghi chú","备注","Remark"])],
   rows:[["Vendor A","Vendor","Nguyen Van A","","","QCMT",""]]},
+ fb_rpt:{cols:[],rpt:1,view:{from:"lbu",keys:[],filter:()=>false}},
  fb_prog:{report:1,cols:[C("Task",["Hạng mục","事项","Task"],"text",{req:1}),pc("Project",null,"lproj",{req:1,...LPROJ}),pc("Line",null,"line",{req:1,...LLINE}),ENUM("Stage",null,STAGES),C("Owner",["Người phụ trách","负责人","Owner"],"text",DRI),DATE("Start",["Bắt đầu","开始","Start"]),DATE("End",["Kết thúc","结束","End"]),C("% done",["% hoàn thành","完成 %","% done"],"num",{min:0,max:100}),ENUM("Status",["Trạng thái","状态","Status"],["Not started","Ongoing","Done","Delayed"],{req:1}),C("Remark",["Ghi chú","备注","Remark"])],
   rr:g=>g("Start")&&g("End")&&g("End")<g("Start")?{End:["Ngày kết thúc phải ≥ ngày bắt đầu","结束日期不能早于开始日期","End must be on/after Start"]}:{},rrd:[["End ≥ Start","End ≥ Start","End ≥ Start"]],
   rows:[["Qual fixture CAL","M101P","C21","PRB","Paul Feng","2026-12-01","2026-12-12","40","Ongoing",""]]},
@@ -407,7 +422,7 @@ const SCHEMA={
 /* cấu trúc: trường lớn (sheet) → các sheet nhỏ (bảng) */
 const SECTIONS=[
  {id:"overview",ic:"📊",c:"#2160e8",tabs:["lbu"]},{id:"fixture",ic:"🔧",c:"#e8710a",tabs:["fx_list","fx_rft","fx_spare","fx_cons","fx_bom"]},
- {id:"material",ic:"📦",c:"#8e44ad",tabs:["mt_list","mt_track","mt_borrow","mt_sop","mt_scrap"]},{id:"fbu",ic:"🧪",c:"#0e9f6e",tabs:["fb_data","fb_vendor","fb_prog","fb_rej","fb_hc"]},
+ {id:"material",ic:"📦",c:"#8e44ad",tabs:["mt_list","mt_track","mt_borrow","mt_sop","mt_scrap"]},{id:"fbu",ic:"🧪",c:"#0e9f6e",tabs:["fb_data","fb_rpt","fb_vendor","fb_prog","fb_rej","fb_hc"]},
  {id:"oss",ic:"👥",c:"#d6336c",tabs:["os_hc","os_list","os_esc"]},{id:"sop",ic:"📘",c:"#0c8599",tabs:["sop_op","sop_mt","sop_fbu"]},{id:"kho",ic:"🏬",c:"#8a6d00",tabs:["kho"]},
  {id:"npi",ic:"🚀",c:"#c92a2a",tabs:["np_dt","np_fa","np_lesson","np_fcn","np_big"]},{id:"ame",ic:"🧑‍🔧",c:"#3b5bdb",tabs:["am_team","am_shift"]}];
 const SEC_OF={};SECTIONS.forEach(s=>s.tabs.forEach(t=>SEC_OF[t]=s.id));
@@ -542,6 +557,43 @@ function renderTable(p,o={}){
  <div class="tw"><table><thead><tr>${ro?"":`<th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>`}${S.cols.map(thc).join("")}<th class="act"></th></tr></thead>
  <tbody>${slice.length?slice.map(x=>{const er=ro?{}:rowErrs(p,x.i);return `<tr class="${s.sel.has(x.i)?"sel":""}">${ro?"":`<td class="cb"><input type="checkbox" data-sel="${x.i}" ${s.sel.has(x.i)?"checked":""}></td>`}${S.cols.map((c,j)=>cell(p,c,x.r[j]??"",x.r,x.i,j,er[j],ro)).join("")}<td class="act">${ro?`<button class="ib" data-src="${x.i}" title="${T("openSrc")}">✎</button>`:`<button class="ib" data-edit="${x.i}" title="${T("edit")}">✎</button><button class="ib" data-dup="${x.i}" title="${T("dup")}">⧉</button><button class="ib d" data-del1="${x.i}" title="${T("del")}">🗑</button>`}</td></tr>`}).join(""):`<tr><td colspan="${S.cols.length+2}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
  <div class="pager"><button class="btn sm" data-a="prev" ${s.pg<=0?"disabled":""}>${T("prev")}</button><span>${T("page",{a:s.pg+1,b:pages})}</span><button class="btn sm" data-a="next" ${s.pg>=pages-1?"disabled":""}>${T("next")}</button></div>`}
+
+/* ---- Báo cáo theo dây chuyền (theo ảnh mẫu) – tự cập nhật ---- */
+let RPT="";
+const lineKeys=()=>DB.lbu.map((r,i)=>{const g=getter("lbu",r);return{i,k:g("Project")+"|"+g("Line"),P:g("Project"),Ln:g("Line"),label:g("Project")+" · "+g("Line")+(g("Stage")?" · "+g("Stage"):"")}});
+const fmtD=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?(+v.slice(5,7))+"/"+(+v.slice(8)):v;
+const stTag=(ok,txt)=>`<span class="st ${ok?"ok":"no"}">${esc(txt||(ok?T("rpt_done"):T("rpt_pend")))}</span>`;
+function lineReport(i){
+ const g=getter("lbu",DB.lbu[i]),P=g("Project"),Ln=g("Line");
+ const same=(p,r)=>{const x=getter(p,r);return norm(x("Project"))===norm(P)&&norm(x("Line"))===norm(Ln)};
+ const cons=g("Construction"),pr=v=>v===""?"":v;
+ const H=[["Site","h0"],["Project","h0"],["Area","h0"],["Line","h0"],["Stage","h0"],["EIH","h0"],["MIH","h0"],["Construction","h0"],["LBU start","h0"],["LBU end","h0"],["Input Date","h0"],["Total Data","h0"],["Pending Data","hP"],["Available","hA"],["Approved","hG"],["Deviated","hD"],["Rejected","hR"],["LBU %","h0"]];
+ const vals=[g("Site"),P,g("Area"),Ln,g("Stage"),g("EIH")?T("rpt_done"):"",g("MIH")?T("rpt_done"):"",cons,fmtD(g("LBU Start")),fmtD(g("LBU end")),fmtD(g("Input Date")),g("Total Data"),g("Pending Data"),g("Available"),g("Approved"),g("Deviated"),g("Rejected"),g("LBU %")!==""?g("LBU %")+"%":""];
+ const okc=new Set([5,6]);
+ const t1=`<table><thead><tr>${H.map(h=>`<th class="${h[1]}">${h[0]}</th>`).join("")}</tr></thead><tbody><tr>${vals.map((v,j)=>`<td class="${okc.has(j)&&v?"cG":j===7&&cons==="Done"?"cG":""}">${esc(v)}</td>`).join("")}</tr></tbody></table>`;
+ const lg=[["Pending","#f2a63a"],["Available","#1b86c9"],["Approved","#2ea043"],["Rejected","#e0403a"],["Deviated","#8e3fc4"]];
+ const legend=`<div class="lgd">${lg.map(([k,c])=>`<b style="background:${c}">${k}</b><span>${T("lg_"+k)}</span>`).join("")}</div>`;
+ const esc2=DB.os_esc.filter(r=>same("os_esc",r)&&getter("os_esc",r)("Status")!=="Closed").map(r=>getter("os_esc",r));
+ const escH=esc2.length?`<table><thead><tr>${["Date","Level","Vendor","Issue","Owner","Status","Due"].map(x=>`<th class="hR">${x}</th>`).join("")}</tr></thead><tbody>${esc2.map(x=>`<tr>${["Date","Level","Vendor","Issue","Owner","Status","Due"].map(k=>`<td class="${k==="Issue"?"l":""}">${esc(x(k))}</td>`).join("")}</tr>`).join("")}</tbody></table>`:T("rpt_na");
+ const fx=DB.fx_list.filter(r=>norm(getter("fx_list",r)("Line"))===norm(Ln)).length;
+ const mt=DB.mt_track.filter(r=>getter("mt_track",r)("Current state")==="On hand").length;
+ const rows=DB.fb_data.filter(r=>same("fb_data",r)).map(r=>getter("fb_data",r));
+ const cols=["CAL","PFILM","FIT","FAI","VAC","CPK","GRR","COR"];
+ const t5=rows.length?`<table><thead><tr><th class="hG">ID</th><th class="hG">Fixture</th><th class="hG">Fixture ID</th><th class="hG">Vendor</th>${cols.map(c=>`<th class="hG">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x("ID"))}</td><td class="l">${esc(x("Fixture"))}</td><td>${esc(x("Fixture ID"))}</td><td>${esc(x("Vendor"))}</td>${cols.map(c=>`<td class="s-${esc(x(c))}">${esc(x(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<div class="empty">${T("rpt_nodata")}</div>`;
+ return `<div class="lr"><h3>🏭 ${esc(P)} · ${esc(Ln)} ${g("Stage")?`<span class="pill bl">${esc(g("Stage"))}</span>`:""}</h3>
+  <h5>${T("rpt_1")}</h5><div style="overflow:auto">${t1}</div>${legend}
+  <h5>${T("rpt_2")}: <span style="font-weight:400">${esc(esc2.length?"":"")}</span></h5>${escH}
+  <h5>${T("rpt_3")}: ${stTag(!!g("EIH"))} <small style="color:var(--mut);font-weight:400">${fx} fixture</small></h5>
+  <h5>${T("rpt_4")}: ${stTag(!!g("MIH"))} <small style="color:var(--mut);font-weight:400">${mt} On hand</small></h5>
+  <h5>${T("rpt_5")}</h5><div style="overflow:auto">${t5}</div></div>`}
+function lineReportBlock(full){
+ const ks=lineKeys();if(!ks.length)return `<div class="lr"><div class="empty">${T("rpt_none")}</div></div>`;
+ if(RPT!=="*"&&!ks.some(k=>k.k===RPT))RPT=ks[0].k;
+ const sel=`<div class="sel"><b>${T("rpt_sel")}</b><select data-a="rsel">${ks.map(k=>`<option value="${esc(k.k)}" ${k.k===RPT?"selected":""}>${esc(k.label)}</option>`).join("")}${ks.length>1?`<option value="*" ${RPT==="*"?"selected":""}>${T("rpt_all")}</option>`:""}</select><button class="btn sm" data-a="rprint">${T("rp_print")}</button>${full?"":`<button class="btn sm" data-go="fbu" data-tab="fb_rpt">↗ ${TT("fb_rpt")}</button>`}<span style="color:var(--mut);font-size:12.5px">${T("rpt_note")}</span></div>`;
+ const body=ks.filter(k=>RPT==="*"||k.k===RPT).map(k=>lineReport(k.i)).join("");
+ return `<div style="margin-bottom:6px"><h3 style="margin:0 0 8px;font-size:17px">📋 ${T("rpt_t")}</h3>${sel}${body}</div>`}
+function printLineReport(){const w=window.open("","_blank");if(!w)return;const ks=lineKeys().filter(k=>RPT==="*"||k.k===RPT);
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${T("rpt_t")}</title><style>body{font:12px Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%;margin-bottom:6px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:center}th{background:#19c2c2}.hP{background:#f2a63a}.hA{background:#1b86c9;color:#fff}.hG{background:#2e8b3d;color:#fff}.hD{background:#8e3fc4;color:#fff}.hR{background:#e0403a;color:#fff}.cG,.s-Approved{background:#2ea043;color:#fff}.s-Pending{background:#f2a63a}.s-Available{background:#1b86c9;color:#fff}.s-Rejected{background:#e0403a;color:#fff}.s-Deviated{background:#8e3fc4;color:#fff}.l{text-align:left}.lgd{display:grid;grid-template-columns:90px 1fr;gap:2px 8px;margin:8px 0}.lgd b{color:#fff;padding:2px 6px;text-align:center}.st.ok{background:#4be06a;padding:0 8px}.lr{page-break-after:always}h5{margin:12px 0 4px;font-size:13px}</style></head><body>${ks.map(k=>lineReport(k.i)).join("")}</body></html>`);w.document.close();setTimeout(()=>w.print(),300)}
 
 /* ---- Báo cáo Line Bring Up Status (theo ảnh mẫu) ---- */
 function reportData(){
@@ -687,8 +739,8 @@ function renderNav(){
 function renderSection(){
  const s=SEC(cur),t=curT();
  if(cur==="overview")return renderOverview();
- const tabs=s.tabs.length>1?`<div class="stabs">${s.tabs.map(x=>`<button data-tab="${x}" class="${x===t?"on":""}">${TT(x)}<b>${DB[x].length}</b></button>`).join("")}</div>`:"";
- return `<div class="sechead" style="--acc:${s.c}"><div class="big">${s.ic}</div><div><h2>${T("s_"+cur)}</h2><p>${T("d_"+cur)}</p></div><button class="btn bk" data-go="overview">${T("back_ov")}</button></div><div style="--acc:${s.c}">${tabs}</div>${renderTable(t)}`}
+ const tabs=s.tabs.length>1?`<div class="stabs">${s.tabs.map(x=>`<button data-tab="${x}" class="${x===t?"on":""}">${TT(x)}<b>${SCHEMA[x].rpt?"📋":DB[x].length}</b></button>`).join("")}</div>`:"";
+ return `<div class="sechead" style="--acc:${s.c}"><div class="big">${s.ic}</div><div><h2>${T("s_"+cur)}</h2><p>${T("d_"+cur)}</p></div><button class="btn bk" data-go="overview">${T("back_ov")}</button></div><div style="--acc:${s.c}">${tabs}</div>${SCHEMA[t].rpt?lineReportBlock(true):(t==="fb_data"?lineReportBlock(false):"")}${SCHEMA[t].rpt?"":renderTable(t)}`}
 function render(){
  document.documentElement.lang=lang;refreshViews();
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));
@@ -703,6 +755,7 @@ const activeT=()=>cur==="overview"?"lbu":curT();
 /* ============ Sự kiện ============ */
 $("content").addEventListener("click",async e=>{
  const X=e.target;
+ if(X.dataset.a==="rprint")return printLineReport();
  const g2=X.closest("[data-go2]");if(g2){const[p,c,v]=g2.dataset.go2.split("|");return goLink(p,c,v)}
  const rb=X.closest("[data-refs]");if(rb){const[t,k,v]=rb.dataset.refs.split("|");return showRefs(t,k,v)}
  const lk=X.closest("[data-lnk]");if(lk){const[t,k,v]=lk.dataset.lnk.split("|");return goLink(t,k,v)}
@@ -732,7 +785,7 @@ $("content").addEventListener("click",async e=>{
 $("content").addEventListener("dblclick",e=>{const d=e.target.closest("[data-dbl]");if(d&&!e.target.closest("[data-lnk]"))openForm(activeT(),+d.dataset.dbl)});
 $("content").addEventListener("input",e=>{const a=e.target.dataset.a,s=st(activeT());
  if(a==="q"){s.q=e.target.value;s.pg=0;const pos=e.target.selectionStart;render();const n=document.querySelector('[data-a="q"]');n.focus();n.setSelectionRange(pos,pos)}});
-$("content").addEventListener("change",e=>{const p=activeT(),s=st(p);
+$("content").addEventListener("change",e=>{if(e.target.dataset.a==="rsel"){RPT=e.target.value;return render()}const p=activeT(),s=st(p);
  if(e.target.dataset.a==="col"){s.col=e.target.value;s.pg=0;render()}
  if(e.target.dataset.ej){const[i,j]=e.target.dataset.ej.split(",");DB[p][i][j]=e.target.value;saveDB();render()}});
 $("content").addEventListener("focusout",e=>{const d=e.target.dataset.e;if(!d)return;const p=activeT(),[i,j]=d.split(",");let v=e.target.textContent.replace(/ /g," ").trim();
