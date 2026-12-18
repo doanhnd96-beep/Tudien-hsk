@@ -87,6 +87,14 @@ td[class*="pe-"] select{background:transparent;border-color:transparent;font-wei
 .rep{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}.rep h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .rep table{min-width:0}.rep th{position:static;background:#e9ecf1;text-align:center}.rep td{white-space:normal}
 .hl{animation:hl 1.6s ease-out}@keyframes hl{from{background:#fff2a8}to{background:transparent}}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;color:var(--mut);font-size:13px}
+.chip{border:1.5px solid #d5dcea;background:#fff;border-radius:20px;padding:4px 14px;cursor:pointer;font-size:13px}.chip:hover{background:#eef3ff}.chip.on{background:var(--acc,var(--pri));border-color:var(--acc,var(--pri));color:#fff;font-weight:600}
+.cmp{min-width:0}.cmp th{position:static;text-align:center}.cmp td{text-align:center;white-space:nowrap}.cmp .l{text-align:left}
+.sb{display:flex;height:22px;background:#eef0f4;border-radius:6px;overflow:hidden}.sb i{font-style:normal;color:#fff;font-size:11px;display:grid;place-items:center;min-width:0;overflow:hidden}
+.hb{height:8px;background:#e8ecf4;border-radius:5px;overflow:hidden;margin:0 0 3px}.hb i{display:block;height:100%}
+.cmpleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}.cmpleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.scan{display:flex;gap:8px;flex-wrap:wrap}.scan input,.scan select{padding:10px 14px;border:1.5px solid #d5dcea;border-radius:12px;font-size:15px}.scan #scanQ{flex:1;min-width:240px}
+.pe-planned{background:#fdf0c4}.pe-in{background:#dfeafd}.pe-delivered{background:#dcf4e6}.pe-delayed{background:#fde0dd}.pe-requested{background:#fdf0c4}.pe-issued{background:#dfeafd}.pe-received{background:#dcf4e6}.pe-return{background:#ece4fa}.pe-returned{background:#eceff5}
 .lr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(30,50,100,.06)}
 .lr h3{margin:0 0 10px;font-size:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lr h5{margin:16px 0 6px;font-size:14px}
 .lr table{min-width:0}.lr th{position:static;text-align:center;color:#fff;white-space:normal;padding:8px 6px;border:1px solid #fff}.lr td{text-align:center;padding:7px 8px;border:1px solid #e2e6ef;white-space:nowrap}
@@ -177,6 +185,11 @@ rpt_note:["Báo cáo tự cập nhật từ Tổng quan, Fixture, Material, Esca
 rpt_1:["1. Line schedule & LBU Summary","1. Line schedule & LBU Summary","1. Line schedule & LBU Summary"],rpt_2:["2. Escalation Status","2. Escalation Status","2. Escalation Status"],rpt_3:["3. Fixture EIH Status","3. Fixture EIH Status","3. Fixture EIH Status"],rpt_4:["4. LBU Material on hand status","4. LBU Material on hand status","4. LBU Material on hand status"],rpt_5:["5. LBU data collection progress status","5. LBU data collection progress status","5. LBU data collection progress status"],
 rpt_na:["NA (không có vấn đề đang mở)","NA（无未结问题）","NA (no open issue)"],rpt_done:["Done","Done","Done"],rpt_pend:["Chưa xong","未完成","Not done"],rpt_nodata:["Chưa có dữ liệu ở Data list cho dây chuyền này.","该产线在 Data list 中暂无数据。","No Data list rows for this line yet."],rpt_none:["Chưa có dây chuyền nào ở Tổng quan.","总览中还没有产线。","No line in the overview yet."],
 lg_Pending:["Chờ upload dữ liệu, ngày là ngày dự kiến upload","等待上传数据，日期为预计上传日期","Pending data upload, date is the expected upload date"],lg_Available:["Đã upload lên radar, chờ A-AME review","已上传至 radar，待 A-AME 审核","Data uploaded on radar, pending A-AME review"],lg_Approved:["Dữ liệu đã được duyệt","数据已批准","Data approved"],lg_Rejected:["Bị từ chối, cần thu thập lại và update lên radar","被拒绝，需重新收集并更新 radar","Data rejected, need re-collect and update to radar for A-AME review"],lg_Deviated:["Đã duyệt, cần tối ưu thêm","已批准，需进一步优化","Data approved, further optimization"],
+t_fx_ship:["Fixture shipping list","治具发货清单","Fixture shipping list"],d_fx_ship:["Danh sách fixture gửi đi / về theo dự án và line.","按项目和产线的治具发货清单。","Fixtures shipped in / out per project and line."],
+t_kho_in:["Nhập kho","入库","Stock in"],d_kho_in:["Mỗi lần nhập là một dòng có giờ tự động. Quét mã hoặc nhập tay ở khung phía trên.","每次入库一条记录，自动记录时间。可在上方扫码或手动输入。","Each receipt is one row with an automatic timestamp. Scan or type above."],
+t_kho_out:["Xuất kho","出库","Stock out"],d_kho_out:["Mỗi lần xuất là một dòng có giờ tự động; tồn kho tự trừ.","每次出库一条记录，库存自动扣减。","Each issue is one row with a timestamp; stock is deducted automatically."],
+d_kho:["Tồn kho tự tính = Tồn đầu + Tổng nhập − Tổng xuất; cảnh báo khi chạm Safety stock.","库存自动计算 = 期初 + 累计入库 − 累计出库；低于安全库存时预警。","Stock is calculated = Opening + Total in − Total out; warns at Safety stock."],
+d_mt_borrow:["Phát liệu và trả liệu có xác nhận hai bên (kho và người mượn), tự ghi thời gian.","发料与还料由双方（仓库和借用人）确认，自动记录时间。","Issue and return are confirmed by both sides (warehouse and borrower) with automatic timestamps."],
 t_fb_prog:["Tiến độ","进度","Progress"],t_fb_rej:["Reject record","Reject 记录","Reject record"],t_fb_hc:["Nhân lực","人力","Manpower"],
 t_os_hc:["Vendor HC","供应商人数","Vendor HC"],t_os_list:["OSS list (Key person)","OSS 清单 (关键人员)","OSS list (Key person)"],t_os_esc:["Escalation","升级","Escalation"],
 t_sop_op:["SOP Thao tác","操作 SOP","Operation SOP"],t_sop_mt:["SOP Bảo dưỡng","保养 SOP","Maintenance SOP"],t_sop_fbu:["SOP FBU","FBU SOP","FBU SOP"],
@@ -191,7 +204,7 @@ d_fx_cons:["Vật tư tiêu hao theo máy. Tên máy liên kết với List.","�
 d_fx_bom:["BOM của từng máy / fixture. Tên máy liên kết với List, QPN liên kết với Material List.","各机台/治具的 BOM。机台名与清单关联，QPN 与物料清单关联。","BOM per machine / fixture. Equipment links to List, QPN links to the Material list."],
 d_mt_list:["Danh sách vật tư theo chương trình, process, stage (CR material). Chọn nguồn MIH hoặc Moki. Cột chữ đỏ điền tay.","按项目、制程、阶段的物料清单（CR material）。来源选 MIH 或 Moki。红字列手动填写。","Material list by program, process and stage (CR material). Pick source MIH or Moki. Red columns are entered by hand."],
 d_mt_track:["Bảng theo dõi vật tư theo mẫu ảnh. Chữ đỏ (WO, Sales, PPID) điền tay; chọn QPN để tự điền APN, Name, Color từ Material List.","按示例图的物料跟踪表。红字（WO、Sales、PPID）手动填写；选择 QPN 会自动带出 APN、Name、Color。","Material tracking following the sample image. Red (WO, Sales, PPID) is entered by hand; picking a QPN fills APN, Name and Color from the Material list."],
-d_mt_borrow:["Các nhóm TFT, DHA, EPA, Housing, Robot, R&E mượn liệu. Nhập tay theo ngày.","TFT、DHA、EPA、Housing、Robot、R&E 各组借料。按日手动输入。","TFT, DHA, EPA, Housing, Robot and R&E borrow material. Enter by hand, daily."],
+
 d_mt_sop:["SOP và biểu mẫu của Material. Tải lên Excel, PPT, Word, PDF hoặc ảnh.","物料相关 SOP 与表单。可上传 Excel、PPT、Word、PDF 或图片。","Material SOPs and forms. Upload Excel, PPT, Word, PDF or images."],
 d_mt_scrap:["Báo phế vật tư (theo file Theo dõi Material). Scrap Completed thì Scrap process phải là Done.","物料报废（依据 Theo dõi Material）。Scrap Completed 时 Scrap process 必须为 Done。","Material scrap (from the Material tracking file). Scrap process must be Done once Scrap Completed."],
 d_fb_data:["Kết quả xác nhận từng fixture: mỗi mục chọn Pending / Available / Approved / Rejected / Deviated. Số liệu này tự đổ về bảng Lịch LBU ở Tổng quan.","每个治具的确认结果：每项选择 Pending / Available / Approved / Rejected / Deviated。这些数据自动汇总到总览的 LBU 表。","Qualification result per fixture: each item is Pending / Available / Approved / Rejected / Deviated. These feed the LBU table on the Overview."],
@@ -205,7 +218,7 @@ d_os_esc:["Các vấn đề cần escalate. Vendor liên kết với danh sách 
 d_sop_op:["SOP thao tác. Tải lên Excel, PPT, Word, PDF hoặc ảnh.","操作 SOP。可上传 Excel、PPT、Word、PDF 或图片。","Operation SOPs. Upload Excel, PPT, Word, PDF or images."],
 d_sop_mt:["SOP bảo dưỡng. Tải lên Excel, PPT, Word, PDF hoặc ảnh.","保养 SOP。可上传 Excel、PPT、Word、PDF 或图片。","Maintenance SOPs. Upload Excel, PPT, Word, PDF or images."],
 d_sop_fbu:["SOP FBU. Tải lên Excel, PPT, Word, PDF hoặc ảnh.","FBU SOP。可上传 Excel、PPT、Word、PDF 或图片。","FBU SOPs. Upload Excel, PPT, Word, PDF or images."],
-d_kho:["Kho – đang chờ bảng riêng của kho nên tạm dùng khung cơ bản. QPN liên kết với Material List.","仓库——等待仓库专用表，暂用基础框架。QPN 与物料清单关联。","Warehouse – waiting for the warehouse's own sheet, so a basic frame for now. QPN links to the Material list."],
+
 d_np_dt:["Tổng thời gian dừng máy theo tuần và nhóm. Nhập tay hằng tuần, không cần theo ngày.","按周和组别汇总停机时间。每周手动输入，无需按日。","Total machine stop time by week and group. Enter weekly, no need for daily."],
 d_np_fa:["Phân tích hỏng hóc (FA). Fixture liên kết với Data list, Owner liên kết với AME DRI.","失效分析 (FA)。Fixture 与 Data list 关联，负责人与 AME DRI 关联。","Failure analysis (FA). Fixture links to the Data list, Owner links to AME DRI."],
 d_np_lesson:["Lesson learnt. Nhập tay hoặc dán từ Excel.","经验教训。可手动输入或从 Excel 粘贴。","Lessons learnt. Enter by hand or paste from Excel."],
@@ -253,7 +266,7 @@ d_material:["Theo dõi vật tư, mượn trả, SOP và phế liệu.","物料�
 d_fbu:["Trạng thái chất lượng FBU, vendor, tiến độ line bring-up và hàng reject.","FBU 质量状态、供应商、Line Bring Up 进度与不良品。","FBU quality status, vendors, line bring-up progress and rejects."],
 d_oss:["Nhân sự vendor, danh bạ và các vấn đề leo thang.","供应商人力、通讯录与升级问题。","Vendor headcount, contacts and escalations."],
 d_sop:["Tài liệu SOP theo vận hành, vật tư và FBU.","操作、物料与 FBU 的 SOP 文件。","SOP documents for operation, material and FBU."],
-d_kho:["Tồn kho, vị trí và số lượng.","库存、位置与数量。","Stock, location and quantity."],
+
 d_npi:["Downtime, FA, lesson learned, FCN và big issue.","停机、FA、经验教训、FCN 与重大问题。","Downtime, FA, lessons learned, FCN and big issues."],
 d_ame:["Danh sách DRI và lịch ca / phân công.","DRI 名单与排班。","DRI list and shift schedule."],
 ov_sub:["Số liệu tự cập nhật từ các trường bên trái. Nhấn vào thẻ hoặc tiêu đề để mở bảng chi tiết.","数据自动取自左侧各栏目。点击卡片或标题可打开详细表格。","Figures update automatically from the sections on the left. Click a card or title to open the detail table."],
@@ -411,10 +424,35 @@ const SCHEMA={
 /* bảng tệp (SOP) dùng chung cột */
 ["mt_sop","sop_op","sop_mt","sop_fbu"].forEach(id=>{SCHEMA[id].cols=[C("Name",["Tên file","文件名","File name"],"text",{req:1}),C("Version",["Phiên bản","版本","Version"]),C("Size",["Dung lượng","大小","Size"]),C("By",["Người tải","上传人","Uploaded by"]),DATE("Date",["Ngày","日期","Date"],{req:1})]});
 /* cấu trúc: trường lớn (sheet) → các sheet nhỏ (bảng) */
+/* ===== Mở rộng theo yêu cầu: chia theo dự án / line, kho nhập-xuất, mượn-trả 2 bên ===== */
+R.dt=/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/;HINT.dt=["dạng 2026-12-18 14:30:00 (tự điền giờ hiện tại)","格式 2026-12-18 14:30:00（默认当前时间）","like 2026-12-18 14:30:00 (current time by default)"];
+const PRJ=()=>pc("Project",null,"lproj",{...LPROJ});
+const ins=(p,after,col,val)=>{const S=SCHEMA[p];const i=S.cols.findIndex(c=>c.k===after)+1;S.cols.splice(i,0,col);S.rows.forEach(r=>r.splice(i,0,val))};
+ins("fx_list","Sites",PRJ(),"M101P");ins("fx_cons","Item",PRJ(),"M101P");ins("fx_spare","Part name",PRJ(),"M101P");ins("fx_bom","Equipment name",PRJ(),"M101P");
+ins("os_hc","Date",PRJ(),"M101P");ins("os_list","Vendor",PRJ(),"M101P");ins("fb_hc","Date",PRJ(),"M101P");ins("np_dt","Week",PRJ(),"M101P");
+const nowStr=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+SCHEMA.fx_ship={cols:[PRJ(),pc("Line",null,"line",{req:1,...LLINE}),C("Equipment name",null,"text",{req:1,...EQL}),INT("Qty",["SL","数量","Qty"],{min:1}),DATE("Ship date",["Ngày gửi","发货日","Ship date"]),DATE("ETA",["Dự kiến đến","预计到达","ETA"]),C("AWB",["Vận đơn / hãng","运单","AWB / carrier"]),ENUM("Status",["Trạng thái","状态","Status"],["Planned","In transit","Delivered","Delayed"],{req:1,pe:1}),C("Remark",["Ghi chú","备注","Remark"])],
+ rows:[["M101P","C21","Dán LED #1","1","2026-12-01","2026-12-08","DHL 123456","In transit",""]]};
+const khoSum=(t,q)=>DB[t].filter(r=>norm(r[KI[t].QPN])===norm(q)).reduce((a,r)=>a+(+r[KI[t].Qty]||0),0);
+const khoStock=(g)=>(+g("Opening")||0)+khoSum("kho_in",g("QPN"))-khoSum("kho_out",g("QPN"));
+const khoState=g=>{const on=khoStock(g),sf=+g("Safety stock")||0;return on<=0?"🔴 Hết hàng":on<=sf?"🔴 High risk":on<=sf*1.5?"🟡 Gần mức an toàn":"🟢 OK"};
+SCHEMA.kho={cols:[C("Item",["Vật tư","物料","Item"],"text",{req:1}),pc("QPN",null,"qpn",{req:1,uni:1,...QPL({Item:"DES"})}),PRJ(),C("Owner",["Người phụ trách","负责人","Owner"],"text",DRI),INT("Opening",["Tồn đầu","期初库存","Opening stock"]),INT("Safety stock",["Safety stock","安全库存","Safety stock"]),C("Location",["Vị trí","位置","Location"]),C("Remark",["Ghi chú","备注","Remark"]),
+  C("Total in","Tổng nhập|累计入库|Total in","calc",{fn:(r,g)=>khoSum("kho_in",g("QPN"))}),C("Total out","Tổng xuất|累计出库|Total out","calc",{fn:(r,g)=>khoSum("kho_out",g("QPN"))}),C("On hand","Tồn kho|当前库存|On hand","calc",{fn:(r,g)=>khoStock(g)}),C("Stock status","Trạng thái|状态|Status","calc",{fn:(r,g)=>khoState(g)})],
+ rows:[["ASSY,DSPL HSG","53PWYHA13G0","M101P","Paul Feng","120","30","Kệ A1","","","","",""]]};
+const KL={lk:["kho","QPN",{Item:"Item",Project:"Project"}]};
+const KMOV=(note)=>({cols:[pc("Time","Thời gian|时间|Time","dt",{req:1}),pc("QPN",null,"qpn",{req:1,...KL}),C("Item",["Vật tư","物料","Item"]),INT("Qty",["SL","数量","Qty"],{min:1,req:1}),PRJ(),C("By",["Người thực hiện","经办人","By"],"text",DRI),ENUM("Method",["Cách ghi","方式","Method"],["Scan","Manual"]),C("Ref",["Chứng từ / ghi chú","单据 / 备注","Ref / note"]),C("Remark",["Ghi chú","备注","Remark"])],
+ rows:[[note[0],"53PWYHA13G0","ASSY,DSPL HSG",note[1],"M101P","Paul Feng","Scan",note[2],""]]});
+SCHEMA.kho_in=KMOV(["2026-12-15 09:30:00","50","PO 4500001234"]);SCHEMA.kho_out=KMOV(["2026-12-16 14:05:10","20","Line C21"]);
+{const S=SCHEMA.mt_borrow,en=["Requested","Issued","Received","Return pending","Returned"];
+ S.cols=[DATE("Date",["Ngày","日期","Date"],{req:1}),ENUM("Group",["Nhóm","组别","Group"],TEAMS,{req:1}),PRJ(),pc("QPN",null,"qpn",QPL({Name:"DES"})),C("Name",["Tên liệu","物料名称","Material"],"text",{req:1}),INT("Qty",["SL","数量","Qty"],{min:1,req:1}),C("Borrower",["Người mượn","借用人","Borrower"],"text",{req:1}),C("Issuer",["Người phát (kho)","发料人","Issuer (warehouse)"],"text",DRI),DATE("Due",["Hạn trả","应还日期","Due date"]),
+  ENUM("Status",["Trạng thái","状态","Status"],en,{req:1,pe:1}),pc("Issued at","Giờ phát|发料时间|Issued at","dt",{}),pc("Received at","Giờ người mượn nhận|借用人签收时间|Received at","dt",{}),pc("Return at","Giờ trả|归还时间|Returned at","dt",{}),pc("Return confirmed at","Giờ kho xác nhận|仓库确认时间|Warehouse confirmed","dt",{}),C("Note",["Ghi chú","备注","Note"])];
+ S.rows=[["2026-12-10","EPA","M101P","53PWYHA13G0","ASSY,DSPL HSG","17","Người mượn 7","Paul Feng","2026-12-20","Issued","2026-12-10 09:00:00","","","",""]];
+ S.flow=[["Requested","Issued","Issued at",["✔ Xác nhận phát","✔ 确认发料","✔ Confirm issue"]],["Issued","Received","Received at",["✔ Đã nhận","✔ 已签收","✔ Received"]],["Received","Return pending","Return at",["↩ Trả liệu","↩ 还料","↩ Return"]],["Return pending","Returned","Return confirmed at",["✔ Xác nhận nhận lại","✔ 确认收回","✔ Confirm return"]]]}
+const SECTIONS_FIX=1;
 const SECTIONS=[
- {id:"overview",ic:"📊",c:"#2160e8",tabs:["lbu"]},{id:"fixture",ic:"🔧",c:"#e8710a",tabs:["fx_list","fx_rft","fx_spare","fx_cons","fx_bom"]},
+ {id:"overview",ic:"📊",c:"#2160e8",tabs:["lbu"]},{id:"fixture",ic:"🔧",c:"#e8710a",tabs:["fx_list","fx_ship","fx_rft","fx_cons"]},
  {id:"material",ic:"📦",c:"#8e44ad",tabs:["mt_list","mt_track","mt_borrow","mt_sop","mt_scrap"]},{id:"fbu",ic:"🧪",c:"#0e9f6e",tabs:["fb_data","fb_rpt","fb_vendor","fb_prog","fb_rej","fb_hc"]},
- {id:"oss",ic:"👥",c:"#d6336c",tabs:["os_hc","os_list","os_esc"]},{id:"sop",ic:"📘",c:"#0c8599",tabs:["sop_op","sop_mt","sop_fbu"]},{id:"kho",ic:"🏬",c:"#8a6d00",tabs:["kho"]},
+ {id:"oss",ic:"👥",c:"#d6336c",tabs:["os_hc","os_list","os_esc"]},{id:"sop",ic:"📘",c:"#0c8599",tabs:["sop_op","sop_mt","sop_fbu"]},{id:"kho",ic:"🏬",c:"#8a6d00",tabs:["kho","kho_in","kho_out","fx_spare","fx_bom"]},
  {id:"npi",ic:"🚀",c:"#c92a2a",tabs:["np_dt","np_fa","np_lesson","np_fcn","np_big"]},{id:"ame",ic:"🧑‍🔧",c:"#3b5bdb",tabs:["am_team","am_shift"]}];
 const SEC_OF={};SECTIONS.forEach(s=>s.tabs.forEach(t=>SEC_OF[t]=s.id));
 const KI={};for(const p in SCHEMA){KI[p]={};SCHEMA[p].cols.forEach((c,j)=>KI[p][c.k]=j)}
@@ -519,21 +557,78 @@ function cell(p,col,v,r,i,j,err,ro){
  return `<td class="${cls}"${tt} contenteditable="plaintext-only" data-e="${i},${j}" style="${col.multi?"white-space:pre-line":""}">${inner}</td>`}
 
 /* ============ Bảng ============ */
-function visible(p){const s=st(p),S=SCHEMA[p],q=s.q.toLowerCase();
+let PF="",LF="";
+function visible(p){const s=st(p),S=SCHEMA[p],q=s.q.toLowerCase(),jp=p==="lbu"?undefined:KI[p].Project,jl=p==="lbu"?undefined:KI[p].Line;
  return DB[p].map((r,i)=>({r,i})).filter(o=>{
+  if(PF&&jp!=null&&norm(o.r[jp])!==norm(PF))return false;
+  if(LF&&jl!=null&&norm(o.r[jl])!==norm(LF))return false;
   if(s.err&&!Object.keys(rowErrs(p,o.i)).length)return false;
   if(!q)return true;
   if(s.col!==""){const j=+s.col;return String(cellText(p,S.cols[j],o.r,j)).toLowerCase().includes(q)}
   return S.cols.some((c,j)=>String(cellText(p,c,o.r,j)).toLowerCase().includes(q))})}
+const flowBtn=(p,r,i)=>{const fl=SCHEMA[p].flow;if(!fl)return"";const st0=r[KI[p].Status],f=fl.find(x=>x[0]===st0);return f?`<button class="btn sm p" data-flow="${i}" style="margin-right:4px">${L(f[3])}</button>`:""};
+function borrowSummary(){const J=KI.mt_borrow,rows=DB.mt_borrow.map(r=>getter("mt_borrow",r));
+ const by=k=>rows.filter(g=>g("Status")===k);const out=rows.filter(g=>["Issued","Received","Return pending"].includes(g("Status")));
+ const grp={};out.forEach(g=>{const k=g("Group");grp[k]=(grp[k]||0)+(+g("Qty")||0)});
+ const today=new Date().toISOString().slice(0,10),late=out.filter(g=>g("Due")&&g("Due")<today).length;
+ const chip=(k,c,e)=>`<div class="card" style="padding:10px 16px;min-width:130px;border-top:4px solid ${c}"><b style="font-size:24px;display:block">${by(k).length}</b><span style="color:var(--mut);font-size:12px">${e} ${k}</span></div>`;
+ return `<div class="card" style="margin-bottom:14px"><h3>${L(["Tổng hợp mượn / trả liệu (hai bên xác nhận)","借还料汇总（双方确认）","Borrow / return summary (confirmed by both sides)"])}</h3>
+ <div class="borrow">${chip("Requested","#f2a63a","📝")}${chip("Issued","#1b86c9","📤")}${chip("Received","#2ea043","✅")}${chip("Return pending","#8e3fc4","↩")}${chip("Returned","#999","📥")}<div class="card" style="padding:10px 16px;min-width:130px;border-top:4px solid #e0403a"><b style="font-size:24px;display:block">${late}</b><span style="color:var(--mut);font-size:12px">⏰ ${L(["Quá hạn trả","逾期未还","Overdue"])}</span></div></div>
+ <p style="margin:10px 0 0;color:var(--mut);font-size:13px">${L(["Đang ở ngoài kho theo nhóm: ","各组未归还：","Currently out by group: "])}${Object.entries(grp).map(([k,v])=>`<span class="pill bl">${esc(k)}: ${v}</span>`).join(" ")||"—"}</p></div>`}
+function khoPanel(){
+ const g=DB.kho.map(r=>getter("kho",r)),mon=nowStr().slice(0,7);
+ const sumM=t=>DB[t].filter(r=>String(r[KI[t].Time]).startsWith(mon)).reduce((a,r)=>a+(+r[KI[t].Qty]||0),0);
+ const risk=g.filter(x=>khoState(x).startsWith("🔴")||khoState(x).startsWith("🟡"));
+ const k=(n,t,c)=>`<div class="card kpi" style="--k:${c}"><a><b>${n}</b><span>${t}</span></a></div>`;
+ return `<div class="card" style="margin-bottom:14px"><h3>📷 ${L(["Quét mã để nhập / xuất kho","扫码入库 / 出库","Scan a code to receive / issue"])}</h3>
+ <div class="scan"><select id="scanM"><option value="in">⬇ ${L(["Nhập kho","入库","Stock in"])}</option><option value="out">⬆ ${L(["Xuất kho","出库","Stock out"])}</option></select>
+ <input id="scanQ" placeholder="${esc(L(["Quét mã vạch hoặc gõ QPN rồi Enter…","扫描条码或输入 QPN 后回车…","Scan barcode or type QPN, then Enter…"]))}" autocomplete="off">
+ <input id="scanN" type="number" min="1" value="1" title="Qty" style="width:90px"><button class="btn p" data-a="scan">${L(["Ghi","记录","Record"])}</button>
+ <label class="btn">📷 ${L(["Chụp ảnh mã","拍摄条码","Photo of code"])}<input type="file" id="scanImg" accept="image/*" capture="environment" hidden></label></div>
+ <p style="margin:8px 0 0;color:var(--mut);font-size:12.5px">${L(["Máy quét mã vạch hoạt động như bàn phím: bấm vào ô rồi quét, hệ thống tự ghi giờ và tự cộng / trừ tồn. Chưa có máy quét thì nhập tay.","条码枪相当于键盘：点击输入框后扫描，系统自动记录时间并增减库存。没有条码枪可手动输入。","A barcode scanner works like a keyboard: click the box and scan; the time is stamped and stock updated automatically. No scanner? Type it."])}</p></div>
+ <div class="grid kpis" style="margin-bottom:14px">${k(g.length,L(["Mã vật tư","物料编号","Items"]),"#2160e8")}${k(g.reduce((a,x)=>a+khoStock(x),0),L(["Tổng tồn","库存合计","Total on hand"]),"#0e9f6e")}${k(sumM("kho_in"),L(["Nhập trong tháng","本月入库","In this month"]),"#1b86c9")}${k(sumM("kho_out"),L(["Xuất trong tháng","本月出库","Out this month"]),"#e8710a")}${k(risk.length,L(["Cần mua thêm / high risk","需补货 / 高风险","Need reorder / high risk"]),"#e0403a")}</div>
+ ${risk.length?`<div class="card" style="margin-bottom:14px;border-left:5px solid #e0403a"><h3>⚠ ${L(["Đang chạm Safety stock","已触及安全库存","At safety stock"])}</h3><div class="chips">${risk.map(x=>`<span class="pill ${khoState(x).startsWith("🔴")?"rd":"am"}"><a class="lnk" data-go2="kho|QPN|${esc(x("QPN"))}">${esc(x("Item"))}</a> · ${khoStock(x)}/${esc(x("Safety stock"))}</span>`).join("")}</div></div>`:""}`}
+function khoRecord(mode,code,qty,method){
+ code=String(code).trim();if(!code)return toast(L(["Chưa có mã","请输入编码","Enter a code first"]),null,"err");
+ const J=KI.kho,it=DB.kho.find(r=>norm(r[J.QPN])===norm(code)||norm(r[J.Item])===norm(code));
+ if(!it)return toast(L(["Mã chưa có ở Tồn kho – hãy thêm vật tư trước","库存中没有该编码——请先添加物料","Code not in stock list – add the item first"])+": "+code,null,"err");
+ qty=Math.max(1,Math.floor(+qty||1));const t=mode==="in"?"kho_in":"kho_out",K=KI[t],row=SCHEMA[t].cols.map(()=>"");
+ const g=getter("kho",it);
+ if(mode==="out"&&khoStock(g)<qty)toast(L(["Cảnh báo: xuất vượt tồn hiện có","警告：出库超过现有库存","Warning: issue exceeds stock on hand"]),null,"err");
+ row[K.Time]=nowStr();row[K.QPN]=it[J.QPN];row[K.Item]=it[J.Item];row[K.Qty]=String(qty);row[K.Project]=it[J.Project];row[K.By]=it[J.Owner];row[K.Method]=method;
+ DB[t].push(row);saveDB();const on=khoStock(getter("kho",it));render();
+ toast(`${mode==="in"?"⬇":"⬆"} ${it[J.Item]} ×${qty} → ${L(["tồn","库存","on hand"])} ${on}${khoState(getter("kho",it)).startsWith("🔴")?" ⚠":""}`)}
+function filterBar(t){const S=SCHEMA[t],hasP=S.cols.some(c=>c.k==="Project"),hasL=S.cols.some(c=>c.k==="Line");if(!hasP&&!hasL||t==="lbu")return"";
+ const ps=[...new Set(DB.lbu.map(r=>getter("lbu",r)("Project")))].filter(Boolean);
+ const ls=[...new Set(DB.lbu.map(r=>getter("lbu",r)).filter(g=>!PF||norm(g("Project"))===norm(PF)).map(g=>g("Line")))].filter(Boolean);
+ const ch=(a,v,cur,lab)=>`<button class="chip ${norm(cur)===norm(v)?"on":""}" data-${a}="${esc(v)}">${esc(lab||v)}</button>`;
+ return `<div class="fbar">${hasP?`<span>📁 ${L(["Dự án","项目","Project"])}:</span>${ch("pf","",PF,L(["Tất cả","全部","All"]))}${ps.map(p=>ch("pf",p,PF)).join("")}`:""}${hasL?`<span style="margin-left:12px">🏭 Line:</span>${ch("lf","",LF,L(["Tất cả","全部","All"]))}${ls.map(l=>ch("lf",l,LF)).join("")}`:""}</div>`}
+function ossSummary(){const ps=[...new Set(DB.lbu.map(r=>getter("lbu",r)("Project")))].filter(Boolean);
+ const hc=DB.os_hc.map(r=>getter("os_hc",r)),ppl=DB.os_list.map(r=>getter("os_list",r)),es=DB.os_esc.map(r=>getter("os_esc",r));
+ if(hc.some(g=>!g("Project"))||ppl.some(g=>!g("Project")))ps.push("");
+ const rows=ps.map(P=>{const m=hc.filter(g=>norm(g("Project"))===norm(P)),d=m.map(g=>g("Date")).sort().pop(),l=m.filter(g=>g("Date")===d);
+  return[P||L(["(chưa gán dự án)","(未分配项目)","(no project)"]),l.reduce((a,g)=>a+(+g("Planned HC")||0),0),l.reduce((a,g)=>a+(+g("Actual HC")||0),0),ppl.filter(g=>norm(g("Project"))===norm(P)).length,es.filter(g=>norm(g("Project"))===norm(P)&&g("Status")!=="Closed").length]});
+ const tot=rows.reduce((a,r)=>a.map((x,i)=>i?x+r[i]:x),["Σ",0,0,0,0]);const mx=Math.max(1,...rows.map(r=>Math.max(r[1],r[2])));
+ const tr=(r,b)=>`<tr${b?' style="font-weight:700;background:#f3f6fc"':""}><td class="l">${esc(r[0])}</td><td><div class="hb"><i style="width:${r[1]/mx*100}%;background:#9db8ee"></i></div>${r[1]}</td><td><div class="hb"><i style="width:${r[2]/mx*100}%;background:#2160e8"></i></div>${r[2]}</td><td style="color:${r[2]-r[1]<0?"#e0403a":"#2ea043"}">${r[2]-r[1]>0?"+":""}${r[2]-r[1]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`;
+ return `<div class="card" style="margin-bottom:14px"><h3>${L(["Tổng hợp OSS theo dự án (kèm tổng chung)","各项目 OSS 汇总（含总计）","OSS summary by project (with grand total)"])}</h3><table class="cmp"><thead><tr><th class="l">${L(["Dự án","项目","Project"])}</th><th>${L(["Kế hoạch HC","计划人数","Planned HC"])}</th><th>${L(["Thực tế HC","实际人数","Actual HC"])}</th><th>Δ</th><th>${L(["Nhân sự","人员","People"])}</th><th>${L(["Escalation mở","未结升级","Open esc."])}</th></tr></thead><tbody>${rows.map(r=>tr(r)).join("")}${tr(tot,1)}</tbody></table></div>`}
+function compareHTML(){const rows=DB.lbu.map(r=>getter("lbu",r));if(!rows.length)return"";
+ const groups={};rows.forEach(g=>{(groups[g("Project")]=groups[g("Project")]||[]).push(g)});
+ const SC=[["Approved","#2ea043"],["Deviated","#8e3fc4"],["Available","#1b86c9"],["Pending Data","#f2a63a"],["Rejected","#e0403a"]];
+ const es=DB.os_esc.map(r=>getter("os_esc",r)),dt=DB.np_dt.map(r=>getter("np_dt",r)),fx=DB.fx_list.map(r=>getter("fx_list",r));
+ const mxD=Math.max(1,...dt.map(g=>+g("Minutes")||0));
+ return `<div class="card" style="margin-top:14px"><h3>📊 ${L(["So sánh giữa các line","产线对比","Line comparison"])}</h3><div class="cmpleg">${SC.map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join("")}</div>`+
+ Object.entries(groups).map(([P,ls])=>{const mx=Math.max(1,...ls.map(g=>+g("Total Data")||0));
+  return `<h5 style="margin:14px 0 6px">📁 ${esc(P)} <small style="color:var(--mut);font-weight:400">· ${ls.length} line</small></h5><table class="cmp"><thead><tr><th class="l">Line</th><th class="l" style="width:34%">${L(["Tiến độ dữ liệu","数据进度","Data progress"])}</th><th class="l" style="width:16%">LBU %</th><th>Rejected</th><th>Escalation</th><th>Downtime</th><th>Fixture</th></tr></thead><tbody>${ls.map(g=>{
+   const Ln=g("Line"),pc=+g("LBU %")||0,e=es.filter(x=>norm(x("Project"))===norm(P)&&norm(x("Line"))===norm(Ln)&&x("Status")!=="Closed").length,d=dt.filter(x=>norm(x("Line"))===norm(Ln)).reduce((a,x)=>a+(+x("Minutes")||0),0),nf=fx.filter(x=>norm(x("Line"))===norm(Ln)).length;
+   return `<tr><td class="l"><a class="lnk" data-go2="lbu|Line|${esc(Ln)}"><b>${esc(Ln)}</b></a><br><small style="color:var(--mut)">${esc(g("Stage"))}</small></td><td><div class="sb" title="Total ${g("Total Data")}">${SC.map(([k,c])=>{const n=+g(k)||0;return n?`<i style="width:${n/mx*100}%;background:${c}" title="${k}: ${n}">${n}</i>`:""}).join("")}</div></td><td><div class="hb"><i style="width:${pc}%;background:#2160e8"></i></div><b>${pc}%</b></td><td>${g("Rejected")||0}</td><td>${e||"–"}</td><td><div class="hb"><i style="width:${d/mxD*100}%;background:#e8710a"></i></div>${d}′</td><td>${nf}</td></tr>`}).join("")}</tbody></table>`}).join("")+`</div>`}
 function renderTable(p,o={}){
  const S=SCHEMA[p],s=st(p),ro=!!S.view,vis=visible(p),pages=Math.max(1,Math.ceil(vis.length/PS));if(s.pg>=pages)s.pg=pages-1;
  const slice=vis.slice(s.pg*PS,s.pg*PS+PS),all=slice.length&&slice.every(x=>s.sel.has(x.i)),errN=errCount(p);
  let extra="";
  if(S.report)extra=reportHTML();
  if(S.files)extra=`<div class="drop"><div>${T("sopnote")}</div><br>${T("drop")} <button class="btn p" id="docbtn">${T("choose")}</button><div style="margin-top:8px;font-size:12px">${T("types")}</div></div>`;
- if(p==="mt_borrow"){const g={};TEAMS.forEach(x=>g[x]=[0,0]);
-  DB.mt_borrow.forEach(r=>{if(r[6]!=="Borrowed")return;g[r[1]]=g[r[1]]||[0,0];g[r[1]][0]+=+r[4]||0;g[r[1]][1]++});
-  extra=`<div class="card" style="margin-bottom:14px"><h3>${L(["Tổng hợp: liệu đang mượn chưa trả theo nhóm","汇总：各组未归还的借料","Summary: borrowed material not yet returned, by group"])}</h3><div class="borrow">${Object.entries(g).map(([k,v])=>`<div class="card"><b>${v[0]}</b><span>${esc(k)} · ${v[1]} ${L(["phiếu","张","slips"])}</span></div>`).join("")}</div></div>`}
+ if(p==="mt_borrow")extra=borrowSummary();
+ if(p==="kho"||p==="kho_in"||p==="kho_out")extra=khoPanel();
  const hasMan=S.cols.some(c=>c.man),hasAuto=S.cols.some(c=>c.auto),hasLk=S.cols.some(c=>c.lk);
  const legend=(hasMan||hasAuto||hasLk)?`<div class="legend">${hasMan?`<span><span class="r">●</span> ${T("lg_man")}</span>`:""}${hasAuto?`<span>${T("lg_lnk")}</span>`:""}${hasLk?`<span><span class="l">↗</span> ${T("lg_link")}</span>`:""}</div>`:"";
  const acts=ro?"":`<button class="btn" data-a="rules">${T("rules")}</button><button class="btn" data-a="copy">${T("copy")}</button>${S.files?"":`<button class="btn" data-a="imp">${T("imp")}</button>`}<button class="btn" data-a="exp">${T("exp")}</button><button class="btn p" data-a="add">${T("add")}</button>`;
@@ -546,7 +641,7 @@ function renderTable(p,o={}){
   ${errN?`<button class="btn errb" data-a="errs">⚠ ${s.err?T("showall"):T("nerr",{n:errN})}</button>`:""}
   <span class="cnt">${s.sel.size?T("selcnt",{n:s.sel.size})+" · ":""}${T("rows",{n:vis.length})}</span></div>
  <div class="tw"><table><thead><tr>${ro?"":`<th class="cb"><input type="checkbox" data-a="all" ${all?"checked":""}></th>`}${S.cols.map(thc).join("")}<th class="act"></th></tr></thead>
- <tbody>${slice.length?slice.map(x=>{const er=ro?{}:rowErrs(p,x.i);return `<tr class="${s.sel.has(x.i)?"sel":""}">${ro?"":`<td class="cb"><input type="checkbox" data-sel="${x.i}" ${s.sel.has(x.i)?"checked":""}></td>`}${S.cols.map((c,j)=>cell(p,c,x.r[j]??"",x.r,x.i,j,er[j],ro)).join("")}<td class="act">${ro?`<button class="ib" data-src="${x.i}" title="${T("openSrc")}">✎</button>`:`<button class="ib" data-edit="${x.i}" title="${T("edit")}">✎</button><button class="ib" data-dup="${x.i}" title="${T("dup")}">⧉</button><button class="ib d" data-del1="${x.i}" title="${T("del")}">🗑</button>`}</td></tr>`}).join(""):`<tr><td colspan="${S.cols.length+2}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
+ <tbody>${slice.length?slice.map(x=>{const er=ro?{}:rowErrs(p,x.i);return `<tr class="${s.sel.has(x.i)?"sel":""}">${ro?"":`<td class="cb"><input type="checkbox" data-sel="${x.i}" ${s.sel.has(x.i)?"checked":""}></td>`}${S.cols.map((c,j)=>cell(p,c,x.r[j]??"",x.r,x.i,j,er[j],ro)).join("")}<td class="act">${ro?`<button class="ib" data-src="${x.i}" title="${T("openSrc")}">✎</button>`:`${flowBtn(p,x.r,x.i)}<button class="ib" data-edit="${x.i}" title="${T("edit")}">✎</button><button class="ib" data-dup="${x.i}" title="${T("dup")}">⧉</button><button class="ib d" data-del1="${x.i}" title="${T("del")}">🗑</button>`}</td></tr>`}).join(""):`<tr><td colspan="${S.cols.length+2}" class="empty">${T("noresult")}</td></tr>`}</tbody></table></div>
  <div class="pager"><button class="btn sm" data-a="prev" ${s.pg<=0?"disabled":""}>${T("prev")}</button><span>${T("page",{a:s.pg+1,b:pages})}</span><button class="btn sm" data-a="next" ${s.pg>=pages-1?"disabled":""}>${T("next")}</button></div>`}
 
 /* ---- Báo cáo theo dây chuyền (theo ảnh mẫu) – tự cập nhật ---- */
@@ -622,7 +717,7 @@ function openForm(p,idx,dup){
  const base=r=>S.cols.map((c,j)=>{
   if(r)return dup&&c.uni?"":(r[j]??"");
   if(c.date&&/^(Date|Requested date|Input Date)$/.test(c.k))return today;
-  if(c.uni&&c.t==="num"&&c.int)return String(DB[p].reduce((a,x)=>Math.max(a,+x[j]||0),0)+1);return""});
+  if(c.uni&&c.t==="num"&&c.int)return String(DB[p].reduce((a,x)=>Math.max(a,+x[j]||0),0)+1);if(c.k==="Project"&&PF)return PF;if(c.k==="Line"&&LF)return LF;if(c.k==="Time")return nowStr();return""});
  let vals=base(idx!=null?DB[p][idx]:null);
  const fields=S.cols.map((c,j)=>[c,j]);
  const m=document.createElement("div");m.className="modal";
@@ -693,7 +788,7 @@ function renderOverview(){
  const rft=DB.fx_rft;
  const ring=(p,sz,col,bg)=>{const r=sz/2-8,c=2*Math.PI*r;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${bg}" stroke-width="9"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*Math.min(p,100)/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`};
  const maps=DB.lbu.map(r=>{const g=getter("lbu",r),P=g("Project"),Ln=g("Line");
-  const byT={};refsOf("lbu","Project",P).concat(refsOf("lbu","Line",Ln)).filter(x=>!x[3]).forEach(x=>{const k=x[0]+"|"+x[1];byT[k]=x});
+  const byT={};refsOf("lbu","Project",P).concat(refsOf("lbu","Line",Ln)).filter(x=>!x[3]).forEach(x=>{const k=x[0];if(!byT[k])byT[k]=x});
   const chips=Object.values(byT).map(([p,c,n])=>`<a data-go2="${p}|${c}|${esc(c==="Project"?P:Ln)}" title="${esc(c)}"><i style="background:${SEC(SEC_OF[p]).c}">${SEC(SEC_OF[p]).ic}</i>${esc(TT(p))} <b>${n}</b></a>`).join("")||`<span style="color:var(--mut)">${T("refs_none")}</span>`;
   const pc=+g("LBU %")||0;
   return `<div class="mp"><div class="mh">${ring(pc,52,"#2160e8","#e3e9f6")}<div><b>${esc(P)} · ${esc(Ln)}</b><small>${esc(g("Stage")||"")} · ${pc}%</small></div></div><div class="mc">${chips}</div></div>`}).join("");
@@ -710,6 +805,7 @@ function renderOverview(){
   ${card("npi","np_fcn",fcnOpen,T("k_c"),T("k_cs",{n:DB.np_fcn.length}))}
   ${card("npi","np_dt",last?dtw[last]:0,T("k_d"),last||"—")}
  </div>
+ ${compareHTML()}
  <div class="grid row4">
   <div class="card"><h3>${T("c_qs")}<a data-go="fbu" data-tab="fb_data">${T("o")}</a></h3>${bars(QS.map(s=>[s,cnt[s],totalQ,cnt[s]]))}</div>
   <div class="card"><h3>${T("c_qi")}<a data-go="fbu" data-tab="fb_data">${T("o")}</a></h3>${bars(QI.map(q=>[q,perQ[q][0],perQ[q][1],perQ[q][0]+"/"+perQ[q][1]]))}</div>
@@ -731,7 +827,7 @@ function renderSection(){
  const s=SEC(cur),t=curT();
  if(cur==="overview")return renderOverview();
  const tabs=s.tabs.length>1?`<div class="stabs">${s.tabs.map(x=>`<button data-tab="${x}" class="${x===t?"on":""}">${TT(x)}<b>${SCHEMA[x].rpt?"📋":DB[x].length}</b></button>`).join("")}</div>`:"";
- return `<div class="sechead" style="--acc:${s.c}"><div class="big">${s.ic}</div><div><h2>${T("s_"+cur)}</h2><p>${T("d_"+cur)}</p></div><button class="btn bk" data-go="overview">${T("back_ov")}</button></div><div style="--acc:${s.c}">${tabs}</div>${SCHEMA[t].rpt?lineReportBlock(true):(t==="fb_data"?lineReportBlock(false):"")}${SCHEMA[t].rpt?"":renderTable(t)}`}
+ return `<div class="sechead" style="--acc:${s.c}"><div class="big">${s.ic}</div><div><h2>${T("s_"+cur)}</h2><p>${T("d_"+cur)}</p></div><button class="btn bk" data-go="overview">${T("back_ov")}</button></div><div style="--acc:${s.c}">${tabs}</div>${SCHEMA[t].rpt?"":filterBar(t)}${cur==="oss"?ossSummary():""}${SCHEMA[t].rpt?lineReportBlock(true):(t==="fb_data"?lineReportBlock(false):"")}${SCHEMA[t].rpt?"":renderTable(t)}`}
 function render(){
  document.documentElement.lang=lang;refreshViews();
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));
@@ -747,6 +843,10 @@ const activeT=()=>cur==="overview"?"lbu":curT();
 $("content").addEventListener("click",async e=>{
  const X=e.target;
  if(X.dataset.a==="rprint")return printLineReport();
+ const pfb=X.closest("[data-pf]");if(pfb){PF=pfb.dataset.pf;LF="";Object.values(ST||{}).forEach(x=>x.pg=0);return render()}
+ const lfb=X.closest("[data-lf]");if(lfb){LF=lfb.dataset.lf;return render()}
+ const fl=X.closest("[data-flow]");if(fl){const pp=activeT(),i=+fl.dataset.flow,S=SCHEMA[pp],K=KI[pp],r=DB[pp][i],f=S.flow.find(x=>x[0]===r[K.Status]);if(f){r[K.Status]=f[1];r[K[f[2]]]=nowStr();saveDB();render();toast(L(f[3])+" ✓ "+r[K[f[2]]])}return}
+ if(X.dataset.a==="scan"){const m=$("scanM").value;return khoRecord(m,$("scanQ").value,$("scanN").value,"Manual")}
  const g2=X.closest("[data-go2]");if(g2){const[p,c,v]=g2.dataset.go2.split("|");return goLink(p,c,v)}
  const rb=X.closest("[data-refs]");if(rb){const[t,k,v]=rb.dataset.refs.split("|");return showRefs(t,k,v)}
  const lk=X.closest("[data-lnk]");if(lk){const[t,k,v]=lk.dataset.lnk.split("|");return goLink(t,k,v)}
@@ -773,6 +873,11 @@ $("content").addEventListener("click",async e=>{
  if(a==="copy"){const S=SCHEMA[p],rows=visible(p).map(o=>S.cols.map((c,j)=>cellText(p,c,o.r,j)).join("\t"));
   try{await navigator.clipboard.writeText([S.cols.map(c=>L(c.l)).join("\t"),...rows].join("\n"));toast(T("copied"))}catch(err){toast(T("imperr"),null,"err")}}
 });
+$("content").addEventListener("keydown",e=>{if(e.target.id==="scanQ"&&e.key==="Enter"){e.preventDefault();khoRecord($("scanM").value,e.target.value,$("scanN").value,"Scan")}});
+$("content").addEventListener("change",async e=>{if(e.target.id!=="scanImg"||!e.target.files[0])return;
+ if(!("BarcodeDetector" in window))return toast(L(["Trình duyệt này chưa đọc được mã từ ảnh – dùng máy quét mã vạch hoặc nhập tay","此浏览器暂不支持从图片识别条码——请用条码枪或手动输入","This browser cannot read codes from photos – use a barcode scanner or type it"]),null,"err");
+ try{const bm=await createImageBitmap(e.target.files[0]),r=await new BarcodeDetector().detect(bm);if(!r.length)return toast(L(["Không đọc được mã trong ảnh","未能识别条码","No code found in the photo"]),null,"err");
+  khoRecord($("scanM").value,r[0].rawValue,$("scanN").value,"Scan")}catch(err){toast(String(err),null,"err")}});
 $("content").addEventListener("dblclick",e=>{const d=e.target.closest("[data-dbl]");if(d&&!e.target.closest("[data-lnk]"))openForm(activeT(),+d.dataset.dbl)});
 $("content").addEventListener("input",e=>{const a=e.target.dataset.a,s=st(activeT());
  if(a==="q"){s.q=e.target.value;s.pg=0;const pos=e.target.selectionStart;render();const n=document.querySelector('[data-a="q"]');n.focus();n.setSelectionRange(pos,pos)}});
